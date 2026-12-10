@@ -1,9 +1,9 @@
 {
   "persona": {
-    "name": "【要設定】表示名｜30代で転職を経験",
-    "threads_handle": "@your_career_account",
-    "threads_url": "https://www.threads.com/@your_career_account",
-    "tagline": "30代で転職を経験した立場から、転職エージェントの選び方・比較の考え方を整理しています。",
+    "name": "わきも｜元車営業→ITコンサル",
+    "threads_handle": "@wakimo_consultant",
+    "threads_url": "https://www.threads.com/@wakimo_consultant",
+    "tagline": "自動車営業9年→30歳で未経験SE→ITコンサル。遠回りした経験から、30代の転職で後悔しないための考え方を発信しています。",
     "tone": "落ち着いた等身大の口調。煽らず、断定しすぎず、読み手の状況に寄り添う。転職を無理に勧めず「今の職場に残る」選択肢も否定しない。",
     "real_experience_notes": [
       "新卒から約9年、自動車販売会社で営業職として働いた",
@@ -45,6 +45,62 @@
     { "id": "30s", "label": "30代" },
     { "id": "40s", "label": "40代" }
   ],
+  "offer_tags": [
+    { "id": "consult", "label": "じっくり相談できる" },
+    { "id": "line", "label": "LINEで気軽に相談" },
+    { "id": "self_search", "label": "自分で求人を探せる" },
+    { "id": "scout", "label": "スカウトが届く" },
+    { "id": "inexperienced", "label": "未経験向けの求人" },
+    { "id": "it", "label": "IT・Web特化" },
+    { "id": "salary", "label": "年収交渉のサポート" },
+    { "id": "flexible", "label": "リモート・時短など柔軟な働き方" }
+  ],
+  "diagnosis": {
+    "_comment": "おすすめ診断の質問。各選択肢の weights で、age（年代が合わない案件は大きく減点）・categories（得意な悩み）・tags（案件の特徴タグ）に点数を足し、合計点の高い順に最大3件を表示する。",
+    "questions": [
+      {
+        "text": "いまの年代は？",
+        "options": [
+          { "label": "20代", "weights": { "age": "20s" } },
+          { "label": "30代", "weights": { "age": "30s" } },
+          { "label": "40代以上", "weights": { "age": "40s" } }
+        ]
+      },
+      {
+        "text": "転職でいちばん叶えたいことは？",
+        "options": [
+          { "label": "年収を上げたい", "weights": { "categories": { "career_up": 4, "high_class": 2 }, "tags": { "salary": 2 } } },
+          { "label": "未経験の仕事に挑戦したい", "weights": { "categories": { "first_change": 4, "it_web": 2 }, "tags": { "inexperienced": 2 } } },
+          { "label": "残業を減らす・働き方を変えたい", "weights": { "categories": { "work_style": 4 }, "tags": { "flexible": 3 } } },
+          { "label": "経験を活かして上のポジションへ", "weights": { "categories": { "high_class": 4, "career_up": 2 }, "tags": { "scout": 1 } } }
+        ]
+      },
+      {
+        "text": "気になっている業界は？",
+        "options": [
+          { "label": "IT・Web業界", "weights": { "categories": { "it_web": 3 }, "tags": { "it": 3 } } },
+          { "label": "今と同じ業界", "weights": { "categories": { "career_up": 1, "high_class": 1 } } },
+          { "label": "まだ決めていない", "weights": { "categories": { "first_change": 1 }, "tags": { "consult": 1 } } }
+        ]
+      },
+      {
+        "text": "転職活動はどう進めたい？",
+        "options": [
+          { "label": "プロに相談しながらじっくり", "weights": { "tags": { "consult": 3, "line": 1 } } },
+          { "label": "自分のペースで求人を探したい", "weights": { "tags": { "self_search": 3 } } },
+          { "label": "良い話があればスカウトで", "weights": { "tags": { "scout": 3 } } }
+        ]
+      },
+      {
+        "text": "転職の経験は？",
+        "options": [
+          { "label": "はじめて", "weights": { "categories": { "first_change": 2 }, "tags": { "consult": 1 } } },
+          { "label": "1回ある", "weights": {} },
+          { "label": "2回以上ある", "weights": { "categories": { "high_class": 1 } } }
+        ]
+      }
+    ]
+  },
   "categories": [
     {
       "id": "career_up",
