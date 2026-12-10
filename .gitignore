@@ -8,3 +8,7 @@ HANDOFF_*.md
 
 __pycache__/
 *.pyc
+
+# プロフィール画像の候補・Threadsアップロード用（サイトには不要）
+assets/profile_candidates/
+assets/profile_threads.png
