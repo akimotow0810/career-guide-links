@@ -34,69 +34,336 @@
     "url": "https://akimotow0810.github.io/career-guide-links/",
     "title": "30代の転職、遠回りしないための比較メモ",
     "description": "悩み別・年代別に転職エージェント／転職サービスの特徴を整理した比較まとめです。",
-    "asp_names": ["A8.net", "afb", "もしもアフィリエイト", "アクセストレード"]
+    "asp_names": [
+      "A8.net",
+      "afb",
+      "もしもアフィリエイト",
+      "アクセストレード"
+    ]
   },
   "rotation": {
     "offer_cooldown_days": 7,
     "topic_cooldown_count": 6
   },
   "age_groups": [
-    { "id": "20s", "label": "20代" },
-    { "id": "30s", "label": "30代" },
-    { "id": "40s", "label": "40代" }
+    {
+      "id": "20s",
+      "label": "20代"
+    },
+    {
+      "id": "30s",
+      "label": "30代"
+    },
+    {
+      "id": "40s",
+      "label": "40代"
+    }
   ],
   "offer_tags": [
-    { "id": "consult", "label": "じっくり相談できる" },
-    { "id": "line", "label": "LINEで気軽に相談" },
-    { "id": "self_search", "label": "自分で求人を探せる" },
-    { "id": "scout", "label": "スカウトが届く" },
-    { "id": "inexperienced", "label": "未経験向けの求人" },
-    { "id": "it", "label": "IT・Web特化" },
-    { "id": "salary", "label": "年収交渉のサポート" },
-    { "id": "flexible", "label": "リモート・時短など柔軟な働き方" }
+    {
+      "id": "consult",
+      "label": "担当者に相談しながら進める"
+    },
+    {
+      "id": "coaching",
+      "label": "キャリアの棚卸し・設計から相談"
+    },
+    {
+      "id": "scout",
+      "label": "企業からスカウトが届く"
+    },
+    {
+      "id": "self_search",
+      "label": "口コミ・選考情報を自分で調べられる"
+    },
+    {
+      "id": "line",
+      "label": "LINEで相談できる"
+    },
+    {
+      "id": "prep",
+      "label": "書類・面接対策が手厚い"
+    },
+    {
+      "id": "inexperienced",
+      "label": "未経験からの挑戦に対応"
+    },
+    {
+      "id": "engineer",
+      "label": "エンジニア経験を活かす"
+    },
+    {
+      "id": "it",
+      "label": "IT・Web業界"
+    },
+    {
+      "id": "sales",
+      "label": "営業職"
+    },
+    {
+      "id": "consulting",
+      "label": "コンサル業界"
+    },
+    {
+      "id": "growth",
+      "label": "成長企業・ベンチャー"
+    },
+    {
+      "id": "highclass",
+      "label": "ハイクラス・管理職"
+    },
+    {
+      "id": "salary",
+      "label": "年収アップを目指す支援"
+    },
+    {
+      "id": "broad",
+      "label": "幅広い業界・職種"
+    },
+    {
+      "id": "remote",
+      "label": "リモート可の求人も扱う"
+    }
   ],
   "diagnosis": {
-    "_comment": "おすすめ診断の質問。各選択肢の weights で、age（年代が合わない案件は大きく減点）・categories（得意な悩み）・tags（案件の特徴タグ）に点数を足し、合計点の高い順に最大3件を表示する。",
+    "_comment": "おすすめ診断の質問。各選択肢の weights（age=年代、tags=案件の特徴タグへの加点、categories=カテゴリへの加点）で点数をつけ、合計点の高い順に最大3件を表示する。案件側の exclude（例: {\"age\": [\"40s\"]}）に回答がすべて一致した案件は候補から外す。question.id と option.value は exclude と対応させる。",
     "questions": [
       {
+        "id": "age",
         "text": "いまの年代は？",
         "options": [
-          { "label": "20代", "weights": { "age": "20s" } },
-          { "label": "30代", "weights": { "age": "30s" } },
-          { "label": "40代以上", "weights": { "age": "40s" } }
+          {
+            "value": "20s",
+            "label": "20代",
+            "weights": {
+              "age": "20s"
+            }
+          },
+          {
+            "value": "30s",
+            "label": "30代",
+            "weights": {
+              "age": "30s"
+            }
+          },
+          {
+            "value": "40s",
+            "label": "40代以上",
+            "weights": {
+              "age": "40s"
+            }
+          }
         ]
       },
       {
+        "id": "goal",
         "text": "転職でいちばん叶えたいことは？",
         "options": [
-          { "label": "年収を上げたい", "weights": { "categories": { "career_up": 4, "high_class": 2 }, "tags": { "salary": 2 } } },
-          { "label": "未経験の仕事に挑戦したい", "weights": { "categories": { "first_change": 4, "it_web": 2 }, "tags": { "inexperienced": 2 } } },
-          { "label": "残業を減らす・働き方を変えたい", "weights": { "categories": { "work_style": 4 }, "tags": { "flexible": 3 } } },
-          { "label": "経験を活かして上のポジションへ", "weights": { "categories": { "high_class": 4, "career_up": 2 }, "tags": { "scout": 1 } } }
+          {
+            "value": "salary",
+            "label": "年収を上げたい",
+            "weights": {
+              "tags": {
+                "salary": 3
+              },
+              "categories": {
+                "career_up": 1
+              }
+            }
+          },
+          {
+            "value": "challenge",
+            "label": "未経験の業界・職種に挑戦したい",
+            "weights": {
+              "tags": {
+                "inexperienced": 4
+              }
+            }
+          },
+          {
+            "value": "stepup",
+            "label": "経験を活かして、より上のポジションへ",
+            "weights": {
+              "tags": {
+                "highclass": 3,
+                "engineer": 2,
+                "consulting": 1
+              }
+            }
+          },
+          {
+            "value": "sort",
+            "label": "まずは自分の強みや方向性を整理したい",
+            "weights": {
+              "tags": {
+                "coaching": 4
+              }
+            }
+          }
         ]
       },
       {
-        "text": "気になっている業界は？",
+        "id": "field",
+        "text": "興味のある分野は？",
         "options": [
-          { "label": "IT・Web業界", "weights": { "categories": { "it_web": 3 }, "tags": { "it": 3 } } },
-          { "label": "今と同じ業界", "weights": { "categories": { "career_up": 1, "high_class": 1 } } },
-          { "label": "まだ決めていない", "weights": { "categories": { "first_change": 1 }, "tags": { "consult": 1 } } }
+          {
+            "value": "it",
+            "label": "IT・Web業界",
+            "weights": {
+              "tags": {
+                "it": 3
+              },
+              "categories": {
+                "it_web": 1
+              }
+            }
+          },
+          {
+            "value": "consulting",
+            "label": "コンサル業界",
+            "weights": {
+              "tags": {
+                "consulting": 4
+              }
+            }
+          },
+          {
+            "value": "sales",
+            "label": "営業職",
+            "weights": {
+              "tags": {
+                "sales": 4
+              }
+            }
+          },
+          {
+            "value": "growth",
+            "label": "成長企業・ベンチャー",
+            "weights": {
+              "tags": {
+                "growth": 4
+              }
+            }
+          },
+          {
+            "value": "undecided",
+            "label": "まだ決めていない・幅広く見たい",
+            "weights": {
+              "tags": {
+                "broad": 3,
+                "coaching": 1
+              }
+            }
+          }
         ]
       },
       {
+        "id": "job",
+        "text": "いまの仕事に近いのは？",
+        "options": [
+          {
+            "value": "sales",
+            "label": "営業・販売・接客",
+            "weights": {
+              "tags": {
+                "sales": 1
+              }
+            }
+          },
+          {
+            "value": "engineer",
+            "label": "エンジニア・クリエイター",
+            "weights": {
+              "tags": {
+                "engineer": 4,
+                "it": 1
+              }
+            }
+          },
+          {
+            "value": "office",
+            "label": "企画・事務・管理部門",
+            "weights": {
+              "tags": {
+                "broad": 1,
+                "consulting": 1
+              }
+            }
+          },
+          {
+            "value": "other",
+            "label": "その他",
+            "weights": {}
+          }
+        ]
+      },
+      {
+        "id": "income",
+        "text": "いまの年収は？",
+        "options": [
+          {
+            "value": "under400",
+            "label": "400万円未満",
+            "weights": {}
+          },
+          {
+            "value": "400_600",
+            "label": "400〜600万円",
+            "weights": {}
+          },
+          {
+            "value": "over600",
+            "label": "600万円以上",
+            "weights": {
+              "tags": {
+                "highclass": 2
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "style",
         "text": "転職活動はどう進めたい？",
         "options": [
-          { "label": "プロに相談しながらじっくり", "weights": { "tags": { "consult": 3, "line": 1 } } },
-          { "label": "自分のペースで求人を探したい", "weights": { "tags": { "self_search": 3 } } },
-          { "label": "良い話があればスカウトで", "weights": { "tags": { "scout": 3 } } }
-        ]
-      },
-      {
-        "text": "転職の経験は？",
-        "options": [
-          { "label": "はじめて", "weights": { "categories": { "first_change": 2 }, "tags": { "consult": 1 } } },
-          { "label": "1回ある", "weights": {} },
-          { "label": "2回以上ある", "weights": { "categories": { "high_class": 1 } } }
+          {
+            "value": "consult",
+            "label": "プロに相談しながら進めたい",
+            "weights": {
+              "tags": {
+                "consult": 2,
+                "prep": 1
+              }
+            }
+          },
+          {
+            "value": "line",
+            "label": "LINEで気軽に相談したい",
+            "weights": {
+              "tags": {
+                "line": 3,
+                "consult": 1
+              }
+            }
+          },
+          {
+            "value": "scout",
+            "label": "スカウトを待ちながら自分のペースで",
+            "weights": {
+              "tags": {
+                "scout": 4
+              }
+            }
+          },
+          {
+            "value": "self",
+            "label": "口コミや情報を見て自分で調べたい",
+            "weights": {
+              "tags": {
+                "self_search": 4
+              }
+            }
+          }
         ]
       }
     ]
@@ -150,6 +417,26 @@
         "スカウト型サービスに登録したあと、どう返信を判断するか",
         "管理職求人で見られやすい実績の書き方",
         "ハイクラス転職サービスと一般的なエージェントの違い"
+      ]
+    },
+    {
+      "id": "sales",
+      "label": "営業職の転職",
+      "worry_topics": [
+        "営業職のまま会社を変えるときに、扱う商材と売り方のどちらを優先して選ぶか",
+        "ノルマや数字のプレッシャーがしんどいと感じたときに、辞める前に整理しておきたいこと",
+        "営業経験を職務経歴書でどう書けば、数字以外の強みまで伝わるか",
+        "法人営業と個人営業、それぞれの経験が次の転職でどう見られるか"
+      ]
+    },
+    {
+      "id": "consulting",
+      "label": "コンサル業界への転職",
+      "worry_topics": [
+        "コンサル業界に未経験から挑戦するときに、事前に知っておきたい働き方の現実",
+        "ケース面接って何をするのか、準備の進め方",
+        "事業会社の経験がコンサルでどう活きるのか",
+        "ITコンサルと戦略コンサルの違いと、向いている人の特徴"
       ]
     }
   ],

@@ -11,7 +11,7 @@ from datetime import datetime, timezone
 from typing import Any
 
 from env_utils import PROJECT_ROOT, load_history, load_offers, load_topics
-from offers import is_postable
+from offers import is_listed
 
 DOCS_DIR = PROJECT_ROOT / "docs"
 DOCS_ASSETS_DIR = DOCS_DIR / "assets"
@@ -93,7 +93,10 @@ def _offer_for_script(offer: dict[str, Any]) -> dict[str, Any]:
         "age_groups": offer.get("age_groups", []),
         "tags": offer.get("tags", []),
         "target": offer.get("target_audience", ""),
-        "url": None if offer.get("is_dummy") else offer.get("affiliate_url"),
+        "type": offer.get("service_type", ""),
+        "area": offer.get("area", ""),
+        "exclude": offer.get("exclude", []),
+        "url": None if offer.get("is_dummy") else (offer.get("affiliate_url") or None),
         "dummy": bool(offer.get("is_dummy")),
     }
 
@@ -115,6 +118,8 @@ def _cta(offer: dict[str, Any], *, small: bool = False) -> str:
     cls = "cta cta-sm" if small else "cta"
     if offer.get("is_dummy"):
         return f'<span class="{cls} cta-off">ダミー案件（提携後に公式リンクへ差し替え）</span>'
+    if not offer.get("affiliate_url"):
+        return f'<span class="{cls} cta-off">公式サイトへのリンクは準備中です</span>'
     return (
         f'<a class="{cls}" href="{_e(offer["affiliate_url"])}" target="_blank" rel="sponsored noopener">'
         f'公式サイトを見る<span class="cta-pr">PR</span></a>'
@@ -125,6 +130,8 @@ def _render_offer_card(offer: dict[str, Any], age_labels: dict[str, str], tag_la
     strengths = "".join(f"<li>{_e(s)}</li>" for s in offer.get("strengths", []))
     cautions = "".join(f"<li>{_e(c)}</li>" for c in offer.get("cautions", []))
     dummy = '<span class="chip-dummy">ダミー</span>' if offer.get("is_dummy") else ""
+    type_chip = f'<span class="service-type">{_e(offer["service_type"])}</span>' if offer.get("service_type") else ""
+    area = f'<p class="service-area"><span>対象エリア</span>{_e(offer["area"])}</p>' if offer.get("area") else ""
     banner = offer.get("banner_html") or ""
     # ASPが発行した公式バナー／テキストリンクのコードは無改変で配置する
     banner_block = f'<div class="asp-banner">{banner}</div>' if banner and not offer.get("is_dummy") else ""
@@ -134,10 +141,11 @@ def _render_offer_card(offer: dict[str, Any], age_labels: dict[str, str], tag_la
     return f"""
         <article class="service filterable" id="{_e(_anchor(offer))}" data-cat="{_e(offer.get('category_id'))}" data-ages="{_e(' '.join(offer.get('age_groups', [])))}">
           <div class="service-top">
-            <span class="service-cat">{_e(offer.get('category_label'))}</span>{dummy}
+            <span class="service-cat">{_e(offer.get('category_label'))}</span>{type_chip}{dummy}
           </div>
           <h3 class="service-name">{_e(offer.get('service_name'))}</h3>
           <p class="service-target"><span>向いている人</span>{_e(offer.get('target_audience'))}</p>
+          {area}
           <div class="pills">{_tag_pills(offer.get('tags', []), tag_labels)}<span class="pill pill-age">{_e(_age_text(offer.get('age_groups', []), age_labels))}</span></div>
           <div class="sub">公開されている主な特徴</div>
           <ul class="list">{strengths}</ul>
@@ -152,8 +160,9 @@ def _render_table_row(offer: dict[str, Any], age_labels: dict[str, str], tag_lab
     return f"""
               <tr class="filterable" data-cat="{_e(offer.get('category_id'))}" data-ages="{_e(' '.join(offer.get('age_groups', [])))}">
                 <th scope="row"><a href="#{_e(_anchor(offer))}">{_e(offer.get('service_name'))}</a></th>
-                <td>{_e(offer.get('category_label'))}</td>
+                <td class="td-type">{_e(offer.get('service_type') or offer.get('category_label'))}</td>
                 <td>{_e(_age_text(offer.get('age_groups', []), age_labels))}</td>
+                <td class="td-area">{_e(offer.get('area', ''))}</td>
                 <td class="td-tags">{tags}</td>
               </tr>"""
 
@@ -199,7 +208,7 @@ def build_link_page() -> dict[str, Any]:
     age_groups = topics.get("age_groups", [])
     tag_defs = topics.get("offer_tags", [])
     questions = topics.get("diagnosis", {}).get("questions", [])
-    offers = [o for o in load_offers() if is_postable(o)]
+    offers = [o for o in load_offers() if is_listed(o)]
     articles = _collect_articles(load_history())
     dummy_count = sum(1 for o in offers if o.get("is_dummy"))
 
@@ -457,6 +466,7 @@ PAGE_TEMPLATE = r"""<!DOCTYPE html>
     .rec.top .rec-rank { color: var(--teal); }
     .rec-name { font-size: 18px; font-weight: 900; margin: 6px 0 4px; }
     .rec-target { font-size: 13px; color: var(--muted); margin: 0 0 10px; }
+    .rec-type { font-size: 11.5px; font-weight: 700; color: var(--teal); margin: 0 0 6px; }
     .rec-reasons { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
     .rec-reasons span { font-size: 12px; font-weight: 700; color: var(--teal); background: var(--mint); padding: 3px 10px; border-radius: 999px; }
     .rec-reasons span::before { content: "✓ "; }
@@ -475,12 +485,14 @@ PAGE_TEMPLATE = r"""<!DOCTYPE html>
     .chip { border: 1px solid var(--line); background: #fff; color: var(--ink); padding: 6px 14px; border-radius: 999px; font: inherit; font-size: 13px; white-space: nowrap; cursor: pointer; transition: background .2s, color .2s; }
     .chip.active { background: var(--ink); border-color: var(--ink); color: #fff; font-weight: 700; }
     .table-wrap { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); border: 1px solid var(--line); overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 620px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 1000px; }
     th, td { text-align: left; padding: 14px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
     thead th { font-size: 11.5px; color: var(--muted); font-weight: 700; letter-spacing: .06em; background: #faf8f4; white-space: nowrap; }
     tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
     tbody th a { color: var(--ink); font-weight: 700; text-decoration: none; border-bottom: 2px solid var(--mint); }
-    tbody th { position: sticky; left: 0; background: #fff; min-width: 170px; }
+    tbody th { position: sticky; left: 0; background: #fff; min-width: 140px; }
+    .td-type { min-width: 150px; font-size: 12.5px; }
+    .td-tags { min-width: 320px; }
     .td-tags span { display: inline-block; font-size: 11.5px; background: #f2f0eb; border-radius: 999px; padding: 1px 9px; margin: 0 4px 4px 0; }
 
     /* ---------- service cards ---------- */
@@ -494,6 +506,10 @@ PAGE_TEMPLATE = r"""<!DOCTYPE html>
     .service:target { outline: 3px solid var(--teal-2); outline-offset: 2px; }
     .service-top { display: flex; align-items: center; gap: 8px; }
     .service-cat { font-size: 11.5px; font-weight: 700; color: var(--teal); }
+    .service-type { font-size: 10.5px; font-weight: 700; color: var(--ink); background: #eef1f4; padding: 1px 8px; border-radius: 999px; }
+    .service-area { font-size: 12.5px; color: #4d5560; margin: -4px 0 12px; }
+    .service-area span { font-weight: 700; margin-right: 8px; color: var(--ink); }
+    .td-area { font-size: 12px; color: #4d5560; min-width: 170px; }
     .chip-dummy { font-size: 10.5px; font-weight: 700; color: var(--warn); background: var(--sun-soft); padding: 1px 8px; border-radius: 999px; }
     .service-name { font-size: 19px; font-weight: 900; margin: 4px 0 10px; line-height: 1.45; }
     .service-target { margin: 0 0 12px; font-size: 13.5px; background: #faf8f4; border-radius: 12px; padding: 10px 12px; }
@@ -592,7 +608,7 @@ PAGE_TEMPLATE = r"""<!DOCTYPE html>
       </div>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>サービス</th><th>得意な悩み</th><th>対応年代</th><th>特徴</th></tr></thead>
+          <thead><tr><th>サービス</th><th>タイプ</th><th>対応年代</th><th>対象エリア（目安）</th><th>特徴</th></tr></thead>
           <tbody>__TABLE_ROWS__
           </tbody>
         </table>
@@ -660,11 +676,12 @@ __ARTICLES__
     }
 
     function score(offer) {
-      var s = 0, hits = 0, reasons = [];
+      var s = 0, hits = 0, reasons = [], ageReason = "";
+      if (isExcluded(offer, answerMap())) { return { offer: offer, score: -99, hits: 0, reasons: [] }; }
       answers.forEach(function (k, qi) {
         var w = Q[qi].options[k].weights || {};
         if (w.age) {
-          if (offer.age_groups.indexOf(w.age) !== -1) { s += 2; reasons.push((DATA.ageLabels[w.age] || w.age) + "に対応"); }
+          if (offer.age_groups.indexOf(w.age) !== -1) { s += 2; ageReason = (DATA.ageLabels[w.age] || w.age) + "に対応"; }
           else { s -= 8; }
         }
         Object.keys(w.categories || {}).forEach(function (cat) {
@@ -674,23 +691,44 @@ __ARTICLES__
           if (offer.tags.indexOf(tag) !== -1) { s += w.tags[tag]; hits++; reasons.push(DATA.tagLabels[tag] || tag); }
         });
       });
+      if (ageReason) { reasons.push(ageReason); }
       return { offer: offer, score: s, hits: hits, reasons: reasons.filter(function (r, i, a) { return a.indexOf(r) === i; }) };
     }
 
+    function answerMap() {
+      var m = {};
+      answers.forEach(function (k, qi) { if (Q[qi].id) { m[Q[qi].id] = Q[qi].options[k].value; } });
+      return m;
+    }
+
+    /* 案件側の exclude（対象外の条件）に回答がすべて当てはまる案件は候補から外す */
+    function isExcluded(offer, m) {
+      return (offer.exclude || []).some(function (rule) {
+        return Object.keys(rule).every(function (qid) { return rule[qid].indexOf(m[qid]) !== -1; });
+      });
+    }
+
     function renderResult() {
-      var ranked = DATA.offers.map(score).map(function (r, i) { r.order = i; return r; })
-        .filter(function (r) { return r.score > 0 && r.hits > 0; })
-        .sort(function (a, b) { return b.score - a.score || a.order - b.order; })
-        .slice(0, 3);
+      var scored = DATA.offers.map(score).map(function (r, i) { r.order = i; return r; });
+      var byScore = function (a, b) { return b.score - a.score || a.order - b.order; };
+      var ranked = scored.filter(function (r) { return r.score > 0 && r.hits > 0; }).sort(byScore).slice(0, 3);
+      /* ぴったり合うものがないときは、年代に対応していて対象外にならないサービスを候補として出す */
+      var loose = false;
+      if (!ranked.length) {
+        ranked = scored.filter(function (r) { return r.score > 0; }).sort(byScore).slice(0, 2);
+        loose = ranked.length > 0;
+      }
       var picked = answers.map(function (k, qi) { return "<span>" + esc(Q[qi].options[k].label) + "</span>"; }).join("");
       var list = ranked.map(function (r, idx) {
         var o = r.offer;
         var cta = o.url
           ? '<a class="cta" href="' + esc(o.url) + '" target="_blank" rel="sponsored noopener">公式サイトを見る<span class="cta-pr">PR</span></a>'
-          : '<span class="cta cta-off">ダミー案件（提携後に差し替え）</span>';
+          : (o.dummy ? '<span class="cta cta-off">ダミー案件（提携後に差し替え）</span>'
+                     : '<span class="cta cta-off">公式リンクは準備中です</span>');
         return '<article class="rec' + (idx === 0 ? " top" : "") + '">' +
           '<div class="rec-rank"><b>' + (idx + 1) + "</b>" + (idx === 0 ? "いちばん合いそう" : "こちらも候補") + "</div>" +
           '<div class="rec-name">' + esc(o.name) + "</div>" +
+          (o.type ? '<div class="rec-type">' + esc(o.type) + (o.area ? "｜" + esc(o.area) : "") + "</div>" : "") +
           '<p class="rec-target">' + esc(o.target) + "</p>" +
           '<div class="rec-reasons">' + r.reasons.slice(0, 4).map(function (t) { return "<span>" + esc(t) + "</span>"; }).join("") + "</div>" +
           '<div class="rec-actions">' + cta + '<a class="rec-more" href="#' + esc(o.anchor) + '">特徴と注意点を見る</a></div>' +
@@ -704,6 +742,7 @@ __ARTICLES__
         '<div class="fade-in" style="margin-top:18px">' +
         '<div class="result-head"><h3>あなたに合いそうな転職サービス</h3></div>' +
         '<div class="result-answers">' + picked + "</div>" +
+        (loose ? '<p class="result-note" style="margin:0 0 12px">回答にぴったり合うサービスはまだ掲載していないため、年代に対応している幅広い相談先を表示しています。</p>' : "") +
         '<div class="result-list">' + list + "</div>" +
         (ranked.length > 1 ? '<div class="result-tip">💡 エージェントは担当者との相性も大切です。気になるものを2〜3社くらい比べてみると、自分に合う進め方が見つけやすくなります。</div>' : "") +
         '<p class="result-note">※ 回答内容と各サービスの公開情報をもとにした目安です。結果を保証するものではありません。</p>' +

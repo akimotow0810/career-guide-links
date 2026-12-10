@@ -58,7 +58,7 @@
    python src/cli.py doctor
    ```
 3. `config/topics.json` の `persona`（表示名・ハンドル・URL・**実際の転職経験** `real_experience_notes`）と `site.url` を設定
-4. ASPで提携したら `config/offer_queue.example.json` を `config/offer_queue.json` にコピーし、本物の案件に差し替える（`is_dummy` は削除か `false`）
+4. `config/offer_queue.json` に掲載する案件を登録する（形式は `offer_queue.example.json` と同じ）。提携が承認された案件から `affiliate_url` を設定する
 5. ドライランで確認
    ```powershell
    python src/cli.py pick-offer
@@ -75,3 +75,15 @@
 
 `offer_queue.example.json` と同じ形式です。`strengths`・`target_audience`・`cautions` は公式サイト等の公開情報だけで書いてください（投稿文はこれ以外の実績・数字を書かない設定です）。
 ASPの公式バナー／テキストリンクのHTMLは `banner_html` に貼ると、まとめページに無改変で表示されます。
+
+追加の項目：
+
+| 項目 | 内容 |
+|---|---|
+| `service_type` | サービスのタイプ（例：総合型エージェント、スカウト型）。カードと比較表に表示 |
+| `area` | 対象エリアの目安。カード・比較表・診断結果に表示 |
+| `tags` | 特徴タグ（`config/topics.json` の `offer_tags` のID）。診断の加点に使う |
+| `exclude` | 診断で候補から外す条件。例 `{"age": ["40s"]}`、`{"job": ["sales", "office"]}`。キーは診断の質問ID、値は選択肢の `value` で、1つのルール内の条件がすべて一致したら外す |
+| `partner_status` / `internal_note` | 提携状況と報酬などのメモ（ページには出さない） |
+
+`affiliate_url` が空の案件は「提携前」として、まとめページには掲載し（ボタンは「公式リンクは準備中です」）、Threadsでは紹介しません。提携が承認されたら、ASPで発行したリンクを `affiliate_url` に入れてください。

@@ -9,6 +9,11 @@ from typing import Any
 EPOCH = datetime(1970, 1, 1, tzinfo=timezone.utc)
 
 
+def is_listed(offer: dict[str, Any]) -> bool:
+    """まとめページに掲載する案件か（有効な案件。提携前でアフィリエイトURLがなくても掲載する）。"""
+    return bool(offer.get("active", True) and offer.get("offer_id") and offer.get("service_name"))
+
+
 def is_postable(offer: dict[str, Any]) -> bool:
     """投稿候補にできる案件か（有効・公式URLあり）。"""
     return bool(offer.get("active", True) and offer.get("affiliate_url") and offer.get("offer_id"))

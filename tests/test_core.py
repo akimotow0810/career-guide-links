@@ -10,7 +10,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
-from offers import pick_topic, select_offer  # noqa: E402
+from offers import is_listed, is_postable, pick_topic, select_offer  # noqa: E402
 from threads_client import PostValidationError, validate_post_text  # noqa: E402
 
 NG = {
@@ -119,6 +119,19 @@ class RotationTest(unittest.TestCase):
     def test_pick_topic_avoids_recent(self):
         for seed in range(10):
             self.assertEqual(pick_topic(["x", "y", "z"], ["x", "y"], rng=random.Random(seed)), "z")
+
+
+
+class ListingTest(unittest.TestCase):
+    def test_pending_offer_is_listed_but_not_postable(self):
+        pending = {"offer_id": "a8:x", "service_name": "テスト", "affiliate_url": "", "active": True}
+        self.assertTrue(is_listed(pending))
+        self.assertFalse(is_postable(pending))
+
+    def test_inactive_offer_is_hidden(self):
+        offer = {"offer_id": "a8:y", "service_name": "テスト", "affiliate_url": "https://px.a8.net/x", "active": False}
+        self.assertFalse(is_listed(offer))
+        self.assertFalse(is_postable(offer))
 
 
 if __name__ == "__main__":

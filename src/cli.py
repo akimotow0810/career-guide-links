@@ -38,7 +38,7 @@ from env_utils import (  # noqa: E402
     update_env_value,
 )
 from link_page_builder import build_link_page, git_publish_docs  # noqa: E402
-from offers import find_category, is_postable, pick_topic, select_offer  # noqa: E402
+from offers import find_category, is_listed, is_postable, pick_topic, select_offer  # noqa: E402
 from threads_client import (  # noqa: E402
     PostValidationError,
     exchange_short_to_long_token,
@@ -124,8 +124,14 @@ def cmd_doctor(_args: argparse.Namespace) -> int:
     dummies = [o["offer_id"] for o in postable if o.get("is_dummy")]
     if dummies:
         warnings.append(f"ダミー案件が{len(dummies)}件あります（本番投稿・公開pushはブロックされます）")
+    pending = [o for o in offers if is_listed(o) and not is_postable(o) and not o.get("is_dummy")]
+    if pending:
+        warnings.append(f"提携前（アフィリエイトURL未設定）の案件が{len(pending)}件あります（まとめページには掲載、投稿はしません）")
     if not postable:
-        errors.append("投稿できる案件がありません")
+        if pending:
+            warnings.append("投稿できる案件がまだありません（提携が承認されたら affiliate_url を設定してください。夜の投稿はそれまで止まります）")
+        else:
+            errors.append("投稿できる案件がありません")
     if "【要設定】" in persona.get("name", "") or "your_career_account" in persona.get("threads_handle", ""):
         warnings.append("config/topics.json の persona（表示名・Threadsハンドル）が未設定です")
     if not persona.get("real_experience_notes"):
@@ -290,7 +296,7 @@ def cmd_pick_offer(args: argparse.Namespace) -> int:
 
 
 def _dummy_guard(allow_dummy: bool) -> None:
-    dummies = [o["offer_id"] for o in load_offers() if is_postable(o) and o.get("is_dummy")]
+    dummies = [o["offer_id"] for o in load_offers() if is_listed(o) and o.get("is_dummy")]
     if dummies and not allow_dummy:
         raise SystemExit(
             "ダミー案件が含まれているため公開pushを中止しました: "
