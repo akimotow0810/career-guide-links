@@ -3,248 +3,1500 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>30代の転職、遠回りしないための比較メモ</title>
+  <title>転職で遠回りしないための比較メモ</title>
   <meta name="description" content="悩み別・年代別に転職エージェント／転職サービスの特徴を整理した比較まとめです。" />
-  <meta property="og:title" content="30代の転職、遠回りしないための比較メモ" />
+  <meta property="og:title" content="転職で遠回りしないための比較メモ" />
   <meta property="og:description" content="悩み別・年代別に転職エージェント／転職サービスの特徴を整理した比較まとめです。" />
   <meta property="og:type" content="website" />
-  <meta name="theme-color" content="#121c30" />
+  <meta name="theme-color" content="#0f1b2d" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Outfit:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Outfit:wght@500;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f6f3ee;
-      --card: #ffffff;
-      --ink: #121c30;
-      --ink-2: #2b3850;
-      --muted: #66707f;
-      --line: #e7e1d7;
-      --teal: #0e7c70;
-      --teal-2: #19b4a2;
-      --mint: #d9f2ee;
-      --sun: #f2b45c;
-      --sun-soft: #fdf1df;
-      --warn: #9a5b12;
-      --radius: 22px;
-      --shadow: 0 1px 2px rgba(18, 28, 48, .04), 0 10px 30px rgba(18, 28, 48, .06);
+      --bg: #f5f7f6;
+      --bg-warm: #f9f7f2;
+      --surface: #ffffff;
+      --ink: #0f1b2d;
+      --ink-2: #334155;
+      --muted: #5f6c7b;
+      --line: #e2e8f0;
+      --line-soft: #edf1f5;
+      --teal: #0b7a6e;
+      --teal-dark: #085f56;
+      --teal-2: #14b8a6;
+      --mint: #e6f7f5;
+      --mint-strong: #ccf0eb;
+      --accent: #e05d19;
+      --accent-2: #f28422;
+      --accent-soft: #fff4eb;
+      --warn: #9a5308;
+      --warn-bg: #fff8eb;
+      --warn-line: #f5d8a8;
+      --radius: 20px;
+      --shadow-sm: 0 1px 2px rgba(15, 27, 45, .05), 0 4px 14px rgba(15, 27, 45, .04);
+      --shadow-md: 0 4px 12px rgba(15, 27, 45, .06), 0 14px 34px rgba(15, 27, 45, .07);
+      --shadow-cta: 0 10px 24px rgba(224, 93, 25, .32);
     }
+
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
     body {
-      margin: 0; background: var(--bg); color: var(--ink);
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
       font-family: "Zen Kaku Gothic New", -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic UI", Meiryo, sans-serif;
-      font-size: 15px; line-height: 1.8; letter-spacing: .02em;
+      font-size: 15px;
+      line-height: 1.75;
+      letter-spacing: .015em;
     }
     a { color: var(--teal); }
+    button { font-family: inherit; }
     .en { font-family: "Outfit", sans-serif; letter-spacing: .08em; }
-    .pr-bar { background: #0b1322; color: rgba(255,255,255,.82); font-size: 11.5px; text-align: center; padding: 7px 14px; letter-spacing: .04em; }
+    .ic-inline { vertical-align: -2px; flex: none; }
+    .ic-arrow { flex: none; transition: transform .22s ease; }
 
-    /* ---------- hero ---------- */
+    /* ---------- PRバー & スティッキーナビ ---------- */
+    .pr-bar {
+      background: #09111f;
+      color: rgba(255, 255, 255, .82);
+      font-size: 11px;
+      text-align: center;
+      padding: 6px 14px;
+      letter-spacing: .03em;
+    }
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, .92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .top-nav-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 900;
+      font-size: 14px;
+      white-space: nowrap;
+    }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--teal-2), var(--accent-2));
+      flex: none;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-links::-webkit-scrollbar { display: none; }
+    .nav-link {
+      text-decoration: none;
+      color: var(--ink-2);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: background .18s, color .18s;
+    }
+    .nav-link:hover { background: var(--mint); color: var(--teal-dark); }
+    .nav-link-cta {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(224, 93, 25, .22);
+    }
+    .nav-link-cta:hover { background: var(--accent); color: #fff; }
+    @media (max-width: 560px) {
+      .brand-sub { display: none; }
+      .top-nav-inner { padding: 8px 12px; gap: 8px; }
+      .nav-links { gap: 4px; }
+      .nav-link { font-size: 11.5px; padding: 5px 9px; }
+    }
+    @media (max-width: 460px) {
+      .brand { font-size: 13px; gap: 6px; }
+      .brand-prefix { display: none; }
+    }
+
+    /* ---------- ヒーロー ---------- */
     .hero {
-      position: relative; overflow: hidden; color: #fff;
+      position: relative;
+      overflow: hidden;
+      color: #fff;
       background:
-        radial-gradient(600px 380px at 92% 8%, rgba(25,180,162,.45), transparent 60%),
-        radial-gradient(520px 360px at -6% 100%, rgba(242,180,92,.28), transparent 60%),
-        linear-gradient(160deg, #16223a 0%, #0f1829 100%);
-      border-radius: 0 0 36px 36px;
+        radial-gradient(640px 420px at 90% 8%, rgba(20, 184, 166, .34), transparent 62%),
+        radial-gradient(500px 340px at 5% 96%, rgba(242, 132, 34, .22), transparent 60%),
+        linear-gradient(155deg, #13223b 0%, #0d1729 100%);
     }
     .hero::before {
-      content: ""; position: absolute; inset: 0; opacity: .14;
-      background-image: linear-gradient(rgba(255,255,255,.35) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.35) 1px, transparent 1px);
-      background-size: 36px 36px;
-      mask-image: radial-gradient(ellipse at 70% 30%, #000 10%, transparent 70%);
-      -webkit-mask-image: radial-gradient(ellipse at 70% 30%, #000 10%, transparent 70%);
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: .12;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, .3) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, .3) 1px, transparent 1px);
+      background-size: 40px 40px;
+      mask-image: radial-gradient(ellipse at 70% 25%, #000 10%, transparent 72%);
+      -webkit-mask-image: radial-gradient(ellipse at 70% 25%, #000 10%, transparent 72%);
     }
-    .hero-inner { position: relative; max-width: 920px; margin: 0 auto; padding: 48px 22px 40px; }
-    .hero .eyebrow { color: var(--teal-2); }
-    .hero h1 { font-size: clamp(27px, 6.4vw, 44px); line-height: 1.38; font-weight: 900; margin: 10px 0 14px; letter-spacing: .01em; }
-    .hero h1 em { font-style: normal; background: linear-gradient(transparent 62%, rgba(25,180,162,.45) 62%); }
-    .hero .lead { color: rgba(255,255,255,.78); max-width: 34em; margin: 0 0 26px; font-size: 14.5px; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .hero-inner {
+      position: relative;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 40px 20px 44px;
+      display: grid;
+      gap: 28px;
+      align-items: center;
+    }
+    @media (min-width: 860px) {
+      .hero-inner {
+        grid-template-columns: 1.35fr .95fr;
+        padding: 54px 24px 56px;
+        gap: 36px;
+      }
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: "Outfit", sans-serif;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: .16em;
+      color: #5eead4;
+      background: rgba(20, 184, 166, .14);
+      border: 1px solid rgba(94, 234, 212, .26);
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+    .hero h1 {
+      font-size: clamp(24px, 4.8vw, 39px);
+      line-height: 1.36;
+      font-weight: 900;
+      margin: 14px 0 12px;
+      letter-spacing: .01em;
+      word-break: auto-phrase;
+      text-wrap: balance;
+    }
+    .hero .lead {
+      color: rgba(255, 255, 255, .82);
+      margin: 0 0 20px;
+      font-size: 14.5px;
+      max-width: 38em;
+    }
+    .hero-points {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 24px;
+      padding: 0;
+      list-style: none;
+    }
+    .hero-points li {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #e2f5f2;
+      background: rgba(255, 255, 255, .08);
+      border: 1px solid rgba(255, 255, 255, .14);
+      border-radius: 999px;
+      padding: 5px 12px;
+    }
+    .hero-points li::before {
+      content: "✓";
+      color: #5eead4;
+      font-weight: 900;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
     .btn {
-      display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 700;
-      border-radius: 999px; padding: 14px 22px; font-size: 15px; transition: transform .2s, box-shadow .2s, background .2s;
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      font-weight: 800;
+      border-radius: 14px;
+      padding: 15px 24px;
+      font-size: 15px;
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
     }
-    .btn-primary { background: linear-gradient(135deg, var(--teal-2), var(--teal)); color: #fff; box-shadow: 0 10px 24px rgba(25,180,162,.35); }
-    .btn-primary:hover { transform: translateY(-2px); }
-    .btn-ghost { color: #fff; border: 1px solid rgba(255,255,255,.3); }
-    .btn-ghost:hover { background: rgba(255,255,255,.08); }
-    .btn .time { font-size: 11px; background: rgba(255,255,255,.22); padding: 2px 8px; border-radius: 999px; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-2), var(--accent));
+      color: #fff;
+      box-shadow: var(--shadow-cta);
+    }
+    .btn-primary::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, .28) 50%, transparent 75%);
+      transform: translateX(-120%);
+      animation: shimmer 4.2s ease-in-out infinite;
+    }
+    @keyframes shimmer {
+      0%, 72% { transform: translateX(-120%); }
+      100% { transform: translateX(120%); }
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(224, 93, 25, .42);
+    }
+    .btn-primary:hover .ic-arrow { transform: translateX(4px); }
+    .btn-ghost {
+      color: #fff;
+      background: rgba(255, 255, 255, .06);
+      border: 1px solid rgba(255, 255, 255, .28);
+    }
+    .btn-ghost:hover { background: rgba(255, 255, 255, .14); transform: translateY(-1px); }
+    .btn .time {
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, .22);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+    @media (max-width: 560px) {
+      .hero-actions .btn { width: 100%; }
+    }
+
+    /* ヒーロー右側パネル（使い方＋運営者） */
+    .hero-side { display: grid; gap: 12px; }
+    .guide-mini {
+      background: rgba(255, 255, 255, .07);
+      border: 1px solid rgba(255, 255, 255, .13);
+      border-radius: 18px;
+      padding: 16px 18px;
+      backdrop-filter: blur(8px);
+    }
+    .guide-mini-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #5eead4;
+      margin: 0 0 10px;
+      letter-spacing: .06em;
+    }
+    .guide-steps {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 8px;
+    }
+    .guide-steps li {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: rgba(255, 255, 255, .88);
+      word-break: auto-phrase;
+    }
+    .guide-steps b {
+      display: inline-grid;
+      place-items: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(20, 184, 166, .24);
+      color: #5eead4;
+      font-family: "Outfit", sans-serif;
+      font-size: 11.5px;
+      flex: none;
+    }
     .operator {
-      display: flex; align-items: flex-start; gap: 14px; margin-top: 30px; padding: 16px;
-      background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12); border-radius: 18px; backdrop-filter: blur(6px);
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 16px 18px;
+      background: rgba(255, 255, 255, .06);
+      border: 1px solid rgba(255, 255, 255, .12);
+      border-radius: 18px;
     }
-    .avatar { width: 56px; height: 56px; border-radius: 50%; flex: none; object-fit: cover; border: 2px solid rgba(255,255,255,.4); }
-    .avatar-text { display: grid; place-items: center; font-weight: 900; font-size: 22px; background: linear-gradient(135deg, var(--teal-2), var(--sun)); color: #fff; }
+    .avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      flex: none;
+      object-fit: cover;
+      border: 2px solid rgba(255, 255, 255, .36);
+    }
+    .avatar-text {
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 20px;
+      background: linear-gradient(135deg, var(--teal-2), var(--accent-2));
+      color: #fff;
+    }
     .operator-body { min-width: 0; flex: 1; }
-    .operator-name { font-weight: 700; font-size: 14px; }
-    .operator-tag { color: rgba(255,255,255,.7); font-size: 12px; line-height: 1.6; }
-    .operator-link { display: inline-block; margin-top: 6px; color: var(--teal-2); font-size: 12.5px; font-weight: 700; text-decoration: none; }
-    .notice { max-width: 884px; margin: 18px 18px 0; background: var(--sun-soft); color: var(--warn); border-radius: 14px; padding: 10px 16px; font-size: 12.5px; }
+    .operator-role {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, .6);
+      letter-spacing: .06em;
+    }
+    .operator-name { font-weight: 800; font-size: 14px; margin-top: 1px; }
+    .operator-tag { color: rgba(255, 255, 255, .76); font-size: 12px; line-height: 1.55; margin-top: 4px; }
+    .operator-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 8px;
+      color: #5eead4;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .operator-link:hover { text-decoration: underline; }
 
-    /* ---------- layout ---------- */
-    .wrap { max-width: 920px; margin: 0 auto; padding: 0 18px 90px; }
-    .section { margin-top: 64px; }
-    .section-head { margin-bottom: 20px; }
-    .eyebrow { font-family: "Outfit", sans-serif; font-size: 12px; font-weight: 700; letter-spacing: .18em; color: var(--teal); }
-    .section-head h2 { font-size: clamp(21px, 4.8vw, 28px); line-height: 1.45; margin: 6px 0 6px; font-weight: 900; text-wrap: balance; }
-    @media (min-width: 920px) { .notice { margin: 18px auto 0; } }
-    .section-head p { margin: 0; color: var(--muted); font-size: 14px; }
+    .notice {
+      max-width: 1044px;
+      margin: 18px auto 0;
+      padding: 12px 18px;
+      background: var(--warn-bg);
+      color: var(--warn);
+      border: 1px solid var(--warn-line);
+      border-radius: 14px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+    @media (max-width: 1080px) { .notice { margin: 18px 18px 0; } }
 
-    /* ---------- diagnosis ---------- */
+    /* ---------- 共通レイアウト ---------- */
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 18px 96px;
+    }
+    .section {
+      margin-top: 56px;
+      scroll-margin-top: 68px;
+    }
+    .section-head {
+      margin-bottom: 20px;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-family: "Outfit", sans-serif;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .16em;
+      color: var(--teal);
+    }
+    .section-head h2 {
+      font-size: clamp(21px, 4.4vw, 29px);
+      line-height: 1.38;
+      margin: 4px 0 6px;
+      font-weight: 900;
+    }
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* ---------- 01: おすすめ診断 ---------- */
     .quiz-card {
-      position: relative; background: var(--card); border-radius: 28px; box-shadow: var(--shadow);
-      padding: 28px 22px 22px; border: 1px solid var(--line); overflow: hidden;
+      position: relative;
+      background: var(--surface);
+      border-radius: 26px;
+      box-shadow: var(--shadow-md);
+      padding: 26px 24px 24px;
+      border: 1px solid var(--line);
+      overflow: hidden;
     }
-    .quiz-card::after { content: ""; position: absolute; right: -60px; top: -60px; width: 180px; height: 180px; border-radius: 50%; background: var(--mint); opacity: .7; z-index: 0; }
-    .quiz-card > * { position: relative; z-index: 1; }
-    .progress { height: 6px; background: #eef0f2; border-radius: 999px; overflow: hidden; }
-    .progress-bar { height: 100%; width: 0; background: linear-gradient(90deg, var(--teal-2), var(--teal)); border-radius: inherit; transition: width .35s ease; }
-    .q-step { margin: 18px 0 2px; font-size: 12px; color: var(--teal); font-weight: 700; }
-    .q-text { font-size: clamp(19px, 4.6vw, 23px); font-weight: 900; line-height: 1.5; margin: 0 0 18px; }
-    .q-options { display: grid; gap: 10px; }
-    @media (min-width: 640px) { .q-options { grid-template-columns: 1fr 1fr; } }
+    .quiz-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--teal-2), var(--teal), var(--accent-2));
+    }
+    @media (max-width: 600px) { .quiz-card { padding: 22px 16px 20px; border-radius: 22px; } }
+    .quiz-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .q-step {
+      font-size: 12.5px;
+      color: var(--teal);
+      font-weight: 800;
+    }
+    .q-remain {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--bg);
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+    .progress {
+      height: 8px;
+      background: #e9eff4;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, var(--teal-2), var(--teal));
+      border-radius: inherit;
+      transition: width .35s cubic-bezier(.4, 0, .2, 1);
+    }
+    .picked-trail {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 14px 0 0;
+    }
+    .picked-trail span {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--teal-dark);
+      background: var(--mint);
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+    .q-text {
+      font-size: clamp(19px, 4.2vw, 24px);
+      font-weight: 900;
+      line-height: 1.45;
+      margin: 18px 0 18px;
+    }
+    .q-options {
+      display: grid;
+      gap: 10px;
+    }
+    @media (min-width: 640px) { .q-options { grid-template-columns: 1fr 1fr; gap: 12px; } }
     .q-option {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%;
-      text-align: left; font: inherit; font-weight: 700; font-size: 15px; color: var(--ink);
-      background: #fbfaf7; border: 1.5px solid var(--line); border-radius: 16px; padding: 15px 18px; cursor: pointer;
-      transition: border-color .2s, background .2s, transform .15s;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      text-align: left;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      background: #fbfcfd;
+      border: 1.5px solid var(--line);
+      border-radius: 16px;
+      padding: 15px 16px;
+      cursor: pointer;
+      transition: border-color .18s, background .18s, transform .15s, box-shadow .18s;
     }
-    .q-option::after { content: "→"; color: var(--teal); font-family: "Outfit", sans-serif; transition: transform .2s; }
-    .q-option:hover, .q-option:focus-visible { border-color: var(--teal-2); background: #f2fbf9; outline: none; }
-    .q-option:hover::after { transform: translateX(3px); }
-    .q-option.picked { border-color: var(--teal); background: var(--mint); }
-    .q-back { margin-top: 14px; background: none; border: 0; color: var(--muted); font: inherit; font-size: 13px; cursor: pointer; padding: 4px 0; }
+    .q-opt-ic {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--mint);
+      color: var(--teal);
+      display: grid;
+      place-items: center;
+      flex: none;
+      transition: background .18s, color .18s;
+    }
+    .q-opt-label { flex: 1; line-height: 1.45; }
+    .q-opt-go {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #eef2f6;
+      color: var(--muted);
+      display: grid;
+      place-items: center;
+      flex: none;
+      font-family: "Outfit", sans-serif;
+      font-size: 13px;
+      transition: background .18s, color .18s, transform .18s;
+    }
+    .q-option:hover, .q-option:focus-visible {
+      border-color: var(--teal-2);
+      background: #f2fbf9;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(11, 122, 110, .1);
+      outline: none;
+    }
+    .q-option:hover .q-opt-ic { background: var(--teal); color: #fff; }
+    .q-option:hover .q-opt-go { background: var(--teal); color: #fff; transform: translateX(2px); }
+    .q-option.picked {
+      border-color: var(--teal);
+      background: var(--mint);
+    }
+    .q-option.picked .q-opt-ic,
+    .q-option.picked .q-opt-go { background: var(--teal); color: #fff; }
+    .q-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 16px;
+    }
+    .q-back {
+      background: none;
+      border: 0;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 6px 4px;
+      transition: color .18s;
+    }
+    .q-back:hover { color: var(--ink); }
     .q-back[hidden] { display: none; }
-    .fade-in { animation: fade .35s ease both; }
+    .fade-in { animation: fade .32s ease both; }
     @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
-    .result-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
-    .result-head h3 { margin: 0; font-size: clamp(17px, 4.6vw, 20px); font-weight: 900; text-wrap: balance; }
-    .result-answers { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px; }
-    .result-answers span { font-size: 11.5px; background: #f0eee9; color: var(--ink-2); padding: 3px 10px; border-radius: 999px; }
-    .result-list { display: grid; gap: 12px; }
+    /* 診断結果 */
+    .result-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 18px 0 12px;
+    }
+    .result-head h3 {
+      margin: 0;
+      font-size: clamp(19px, 4.2vw, 23px);
+      font-weight: 900;
+    }
+    .result-badge {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--teal-dark);
+      background: var(--mint);
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+    .result-answers {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0 0 18px;
+    }
+    .result-answers span {
+      font-size: 11.5px;
+      font-weight: 700;
+      background: #f1f5f9;
+      color: var(--ink-2);
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+    .result-list { display: grid; gap: 14px; }
     .rec {
-      position: relative; border: 1.5px solid var(--line); border-radius: 20px; padding: 18px 18px 16px 18px; background: #fff;
+      position: relative;
+      border: 1.5px solid var(--line);
+      border-radius: 20px;
+      padding: 20px;
+      background: #fff;
+      transition: box-shadow .2s, transform .2s;
     }
-    .rec.top { border: 2px solid transparent; background: linear-gradient(#fff, #fff) padding-box, linear-gradient(135deg, var(--teal-2), var(--sun)) border-box; }
-    .rec-rank { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: var(--muted); }
-    .rec-rank b { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--ink); color: #fff; font-family: "Outfit", sans-serif; font-size: 13px; }
-    .rec.top .rec-rank b { background: linear-gradient(135deg, var(--teal-2), var(--teal)); }
-    .rec.top .rec-rank { color: var(--teal); }
-    .rec-name { font-size: 18px; font-weight: 900; margin: 6px 0 4px; }
-    .rec-target { font-size: 13px; color: var(--muted); margin: 0 0 10px; }
-    .rec-type { font-size: 11.5px; font-weight: 700; color: var(--teal); margin: 0 0 6px; }
-    .rec-reasons { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
-    .rec-reasons span { font-size: 12px; font-weight: 700; color: var(--teal); background: var(--mint); padding: 3px 10px; border-radius: 999px; }
-    .rec-reasons span::before { content: "✓ "; }
-    .rec-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-    .rec-actions .cta { flex: 1 1 200px; margin: 0; }
-    .rec-more { display: inline-flex; align-items: center; justify-content: center; padding: 11px 16px; border-radius: 12px; border: 1px solid var(--line); color: var(--ink); text-decoration: none; font-size: 13.5px; font-weight: 700; flex: 0 1 auto; }
-    .result-note { font-size: 12px; color: var(--muted); margin: 14px 0 0; }
-    .result-tip { margin-top: 14px; font-size: 13px; background: var(--sun-soft); border-radius: 14px; padding: 12px 14px; color: #6c4a14; }
-    .retry { margin-top: 14px; background: none; border: 1.5px solid var(--ink); color: var(--ink); border-radius: 999px; padding: 10px 18px; font: inherit; font-weight: 700; font-size: 13.5px; cursor: pointer; }
+    .rec:hover { box-shadow: var(--shadow-sm); }
+    .rec.top {
+      border: 2px solid transparent;
+      background:
+        linear-gradient(#ffffff, #ffffff) padding-box,
+        linear-gradient(135deg, var(--teal-2), var(--accent-2)) border-box;
+      box-shadow: 0 10px 28px rgba(11, 122, 110, .1);
+    }
+    .rec-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .rec-rank {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--muted);
+    }
+    .rec-rank b {
+      display: inline-grid;
+      place-items: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #fff;
+      font-family: "Outfit", sans-serif;
+      font-size: 13.5px;
+    }
+    .rec.top .rec-rank { color: var(--accent); }
+    .rec.top .rec-rank b { background: linear-gradient(135deg, var(--accent-2), var(--accent)); }
+    .rec-type {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--teal-dark);
+      background: var(--mint);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .rec-name { font-size: 20px; font-weight: 900; margin: 10px 0 4px; line-height: 1.35; }
+    .rec-area { font-size: 12px; color: var(--muted); margin: 0 0 8px; }
+    .rec-target {
+      font-size: 13.5px;
+      color: var(--ink-2);
+      background: var(--bg-warm);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin: 0 0 12px;
+    }
+    .rec-points {
+      margin: 0 0 12px;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 5px;
+      font-size: 13.5px;
+      color: var(--ink-2);
+    }
+    .rec-points li {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+    }
+    .rec-points li::before {
+      content: "●";
+      color: var(--teal-2);
+      font-size: 9px;
+      margin-top: 6px;
+      flex: none;
+    }
+    .rec-reasons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+    .rec-reasons span {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--teal-dark);
+      background: var(--mint);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .rec-reasons span::before { content: "✓ "; font-weight: 900; }
+    .rec-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .rec-actions .cta { flex: 1 1 240px; }
+    .rec-more {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 13px 18px;
+      border-radius: 14px;
+      border: 1.5px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 800;
+      transition: border-color .18s, background .18s, color .18s, transform .15s;
+    }
+    .rec-more:hover {
+      border-color: var(--teal);
+      background: var(--mint);
+      color: var(--teal-dark);
+      transform: translateY(-1px);
+    }
+    .rec-more-primary {
+      flex: 1 1 240px;
+      border-color: var(--teal);
+      background: linear-gradient(135deg, var(--teal-2), var(--teal));
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(11, 122, 110, .24);
+    }
+    .rec-more-primary:hover {
+      background: linear-gradient(135deg, var(--teal), var(--teal-dark));
+      color: #fff;
+      border-color: var(--teal-dark);
+    }
+    .rec-status-pill {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      background: #f1f5f9;
+      padding: 8px 12px;
+      border-radius: 10px;
+    }
+    .result-tip {
+      margin-top: 16px;
+      font-size: 13.5px;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-line);
+      border-radius: 14px;
+      padding: 13px 16px;
+      color: #6b3f0a;
+    }
+    .result-note { font-size: 12px; color: var(--muted); margin: 12px 0 0; }
+    .retry {
+      margin-top: 16px;
+      background: #fff;
+      border: 1.5px solid var(--ink);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 10px 20px;
+      font-weight: 800;
+      font-size: 13.5px;
+      cursor: pointer;
+      transition: background .18s, color .18s;
+    }
+    .retry:hover { background: var(--ink); color: #fff; }
 
-    /* ---------- compare ---------- */
-    .filters { position: sticky; top: 0; z-index: 10; background: rgba(246,243,238,.92); backdrop-filter: blur(8px); padding: 10px 0 8px; margin: 0 -18px 16px; padding-left: 18px; padding-right: 18px; }
-    .filter-row { display: flex; gap: 8px; align-items: center; overflow-x: auto; padding: 3px 0; scrollbar-width: none; }
-    .filter-row::-webkit-scrollbar { display: none; }
-    .filter-label { font-size: 11.5px; color: var(--muted); white-space: nowrap; min-width: 3em; font-weight: 700; }
-    .chip { border: 1px solid var(--line); background: #fff; color: var(--ink); padding: 6px 14px; border-radius: 999px; font: inherit; font-size: 13px; white-space: nowrap; cursor: pointer; transition: background .2s, color .2s; }
-    .chip.active { background: var(--ink); border-color: var(--ink); color: #fff; font-weight: 700; }
-    .table-wrap { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); border: 1px solid var(--line); overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 1000px; }
-    th, td { text-align: left; padding: 14px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
-    thead th { font-size: 11.5px; color: var(--muted); font-weight: 700; letter-spacing: .06em; background: #faf8f4; white-space: nowrap; }
+    /* ---------- 02: 絞り込みパネル & 比較一覧 ---------- */
+    .filter-panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 18px;
+      display: grid;
+      gap: 14px;
+    }
+    .filter-group {
+      display: grid;
+      gap: 8px;
+    }
+    @media (min-width: 720px) {
+      .filter-group {
+        grid-template-columns: 84px 1fr;
+        align-items: start;
+        gap: 12px;
+      }
+    }
+    .filter-label {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--muted);
+      padding-top: 6px;
+      white-space: nowrap;
+    }
+    .chip-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .chip {
+      border: 1.5px solid var(--line);
+      background: #fff;
+      color: var(--ink-2);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color .16s, background .16s, color .16s, transform .14s;
+    }
+    .chip:hover { border-color: var(--teal-2); color: var(--teal-dark); background: var(--mint); }
+    .chip.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #fff;
+    }
+    .chip-tag.active {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #fff;
+    }
+    .filter-status {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-top: 12px;
+      border-top: 1px solid var(--line-soft);
+      font-size: 13px;
+    }
+    .hit-count {
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .hit-count strong {
+      font-family: "Outfit", sans-serif;
+      font-size: 18px;
+      color: var(--teal);
+      margin: 0 2px;
+    }
+    .filter-reset {
+      background: none;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 5px 13px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color .16s, color .16s, background .16s;
+    }
+    .filter-reset:hover { border-color: var(--ink); color: var(--ink); background: var(--bg); }
+    .filter-reset[hidden] { display: none; }
+
+    /* 比較テーブル（デスクトップは100%幅で横見切れゼロ、モバイルはカード化） */
+    .table-wrap {
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--line);
+      overflow: hidden;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      table-layout: fixed;
+    }
+    colgroup .col-service { width: 23%; }
+    colgroup .col-age { width: 16%; }
+    colgroup .col-area { width: 18%; }
+    colgroup .col-tags { width: 29%; }
+    colgroup .col-action { width: 14%; }
+
+    thead th {
+      text-align: left;
+      padding: 13px 14px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--muted);
+      letter-spacing: .05em;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--line);
+    }
+    tbody tr {
+      transition: background .16s ease;
+    }
+    tbody tr:hover { background: #f8fcfb; }
+    tbody th, tbody td {
+      text-align: left;
+      padding: 15px 14px;
+      border-bottom: 1px solid var(--line-soft);
+      vertical-align: middle;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
     tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
-    tbody th a { color: var(--ink); font-weight: 700; text-decoration: none; border-bottom: 2px solid var(--mint); }
-    tbody th { position: sticky; left: 0; background: #fff; min-width: 140px; }
-    .td-type { min-width: 150px; font-size: 12.5px; }
-    .td-tags { min-width: 320px; }
-    .td-tags span { display: inline-block; font-size: 11.5px; background: #f2f0eb; border-radius: 999px; padding: 1px 9px; margin: 0 4px 4px 0; }
+    .tbl-name {
+      display: inline-block;
+      color: var(--ink);
+      font-size: 14.5px;
+      font-weight: 900;
+      text-decoration: none;
+      line-height: 1.4;
+      border-bottom: 2px solid var(--mint-strong);
+      transition: color .16s, border-color .16s;
+    }
+    .tbl-name:hover { color: var(--teal); border-color: var(--teal); }
+    .tbl-type {
+      margin-top: 4px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+    .tbl-ages {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    .age-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--ink);
+      background: #eef2f6;
+      border-radius: 6px;
+      padding: 2px 7px;
+      white-space: nowrap;
+    }
+    .td-area {
+      font-size: 12.5px;
+      color: var(--ink-2);
+      line-height: 1.5;
+    }
+    .tbl-tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .tbl-tag-list span {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--teal-dark);
+      background: var(--mint);
+      border-radius: 999px;
+      padding: 2px 9px;
+      line-height: 1.5;
+    }
+    .tbl-tag-list .tag-more {
+      background: #edf1f5;
+      color: var(--muted);
+    }
+    .td-action {
+      text-align: right;
+    }
+    .tbl-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background .16s, color .16s, transform .14s;
+    }
+    .tbl-cta-live {
+      background: linear-gradient(135deg, var(--accent-2), var(--accent));
+      color: #fff;
+      margin-bottom: 6px;
+    }
+    .tbl-cta-live:hover { transform: translateY(-1px); }
+    .tbl-pr {
+      font-size: 9.5px;
+      border: 1px solid rgba(255, 255, 255, .6);
+      border-radius: 3px;
+      padding: 0 3px;
+      font-family: "Outfit", sans-serif;
+    }
+    .tbl-cta-detail {
+      background: #f1f5f9;
+      color: var(--ink);
+      border: 1px solid var(--line);
+    }
+    .tbl-cta-detail:hover {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
 
-    /* ---------- service cards ---------- */
-    .services { display: grid; gap: 16px; }
-    @media (min-width: 760px) { .services { grid-template-columns: 1fr 1fr; } }
+    /* モバイル（767px以下）は横スクロールせず見やすい比較カードに自動変換 */
+    @media (max-width: 767px) {
+      .table-wrap {
+        background: transparent;
+        border: 0;
+        box-shadow: none;
+        overflow: visible;
+      }
+      table, tbody, tr, th, td { display: block; width: 100%; }
+      thead, colgroup { display: none; }
+      tbody { display: grid; gap: 12px; }
+      tbody tr {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 16px;
+        box-shadow: var(--shadow-sm);
+      }
+      tbody tr[hidden] { display: none; }
+      tbody th, tbody td {
+        padding: 0;
+        border: 0;
+      }
+      .td-service {
+        padding-bottom: 10px;
+        margin-bottom: 10px;
+        border-bottom: 1px solid var(--line-soft);
+      }
+      .tbl-name { font-size: 16px; }
+      .td-age, .td-area, .td-tags {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        margin-bottom: 8px;
+      }
+      .td-age::before, .td-area::before, .td-tags::before {
+        content: attr(data-label);
+        flex: none;
+        width: 72px;
+        font-size: 11px;
+        font-weight: 800;
+        color: var(--muted);
+        padding-top: 2px;
+      }
+      .td-action {
+        display: flex;
+        gap: 8px;
+        margin-top: 12px;
+        padding-top: 12px;
+        border-top: 1px solid var(--line-soft);
+      }
+      .tbl-cta-live { margin-bottom: 0; }
+      .tbl-cta { padding: 10px 12px; font-size: 13px; }
+    }
+
+    /* ---------- 03: サービス詳細カード（奇数件でも美しい1カラム横長2ペイン） ---------- */
+    .services {
+      display: grid;
+      gap: 20px;
+    }
     .service {
-      background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); border: 1px solid var(--line);
-      padding: 22px 20px; display: flex; flex-direction: column; scroll-margin-top: 110px; transition: transform .2s, box-shadow .2s;
+      background: var(--surface);
+      border-radius: 24px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--line);
+      padding: 24px 24px 20px;
+      scroll-margin-top: 76px;
+      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
     }
-    .service:hover { transform: translateY(-2px); box-shadow: 0 14px 36px rgba(18,28,48,.1); }
-    .service:target { outline: 3px solid var(--teal-2); outline-offset: 2px; }
-    .service-top { display: flex; align-items: center; gap: 8px; }
-    .service-cat { font-size: 11.5px; font-weight: 700; color: var(--teal); }
-    .service-type { font-size: 10.5px; font-weight: 700; color: var(--ink); background: #eef1f4; padding: 1px 8px; border-radius: 999px; }
-    .service-area { font-size: 12.5px; color: #4d5560; margin: -4px 0 12px; }
-    .service-area span { font-weight: 700; margin-right: 8px; color: var(--ink); }
-    .td-area { font-size: 12px; color: #4d5560; min-width: 170px; }
-    .chip-dummy { font-size: 10.5px; font-weight: 700; color: var(--warn); background: var(--sun-soft); padding: 1px 8px; border-radius: 999px; }
-    .service-name { font-size: 19px; font-weight: 900; margin: 4px 0 10px; line-height: 1.45; }
-    .service-target { margin: 0 0 12px; font-size: 13.5px; background: #faf8f4; border-radius: 12px; padding: 10px 12px; }
-    .service-target span { display: block; font-size: 11px; color: var(--muted); font-weight: 700; }
-    .pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
-    .pill { font-size: 11.5px; border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; color: var(--ink-2); }
-    .pill-age { background: var(--ink); color: #fff; border-color: var(--ink); }
-    .sub { font-size: 11.5px; color: var(--muted); font-weight: 700; margin: 12px 0 4px; letter-spacing: .06em; }
+    @media (max-width: 600px) { .service { padding: 20px 16px 18px; border-radius: 20px; } }
+    .service:hover {
+      box-shadow: var(--shadow-md);
+      border-color: #cbd5e1;
+    }
+    .service:target {
+      border-color: var(--teal-2);
+      box-shadow: 0 0 0 4px rgba(20, 184, 166, .18), var(--shadow-md);
+    }
+    .service-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line-soft);
+    }
+    .service-top {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .service-num {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #fff;
+      background: var(--ink);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+    .service-cat {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--teal);
+    }
+    .service-type {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-2);
+      background: #eef2f6;
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+    .chip-dummy {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--warn);
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-line);
+      padding: 1px 8px;
+      border-radius: 999px;
+    }
+    .service-name {
+      font-size: clamp(20px, 3.6vw, 24px);
+      font-weight: 900;
+      margin: 8px 0 0;
+      line-height: 1.35;
+    }
+    .service-ages {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-top: 4px;
+    }
+    .service-ages .age-badge {
+      background: var(--ink);
+      color: #fff;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+    }
+
+    .service-grid {
+      display: grid;
+      gap: 18px;
+      margin-top: 18px;
+    }
+    @media (min-width: 820px) {
+      .service-grid {
+        grid-template-columns: 0.92fr 1.18fr;
+        gap: 24px;
+        align-items: start;
+      }
+    }
+    .service-target {
+      background: linear-gradient(180deg, #f3faf9 0%, #f8fcfb 100%);
+      border: 1px solid var(--mint-strong);
+      border-radius: 16px;
+      padding: 14px 16px;
+    }
+    .target-label {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--teal-dark);
+      background: #fff;
+      border: 1px solid var(--mint-strong);
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .service-target p {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.65;
+    }
+    .service-area {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+      padding: 10px 12px;
+      background: #f8fafc;
+      border-radius: 12px;
+      font-size: 12.5px;
+      color: var(--ink-2);
+    }
+    .service-area .ic-inline { color: var(--teal); }
+    .service-area .meta-k { font-weight: 800; color: var(--ink); margin-right: 2px; }
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+    .pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 999px;
+      padding: 3px 10px;
+      color: var(--ink-2);
+    }
+
+    .strength-box { margin-bottom: 14px; }
+    .sub {
+      font-size: 12px;
+      color: var(--teal-dark);
+      font-weight: 800;
+      margin: 0 0 8px;
+      letter-spacing: .04em;
+    }
     .sub-warn { color: var(--warn); }
-    .list { list-style: none; margin: 0; padding: 0; font-size: 14px; }
-    .list li { position: relative; padding-left: 1.5em; margin: 4px 0; }
-    .list li::before { content: ""; position: absolute; left: .2em; top: .62em; width: .55em; height: .55em; border-radius: 50%; background: var(--teal-2); }
-    .list-warn li::before { background: var(--sun); }
+    .caution-box {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-line);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+    .list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 7px;
+      font-size: 14px;
+      color: var(--ink-2);
+    }
+    .list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      line-height: 1.6;
+    }
+    .ic-bullet {
+      flex: none;
+      margin-top: 4px;
+      color: var(--teal);
+    }
+    .list-warn .ic-bullet { color: var(--warn); }
+    .list-warn { font-size: 13px; color: #6e4210; }
+
+    .service-foot {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line-soft);
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .service-foot-cta {
+      flex: 1 1 320px;
+      max-width: 440px;
+    }
+    .cta-micro {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--accent);
+      text-align: center;
+      margin-bottom: 6px;
+    }
+    .cta-micro-muted {
+      color: var(--muted);
+      font-weight: 500;
+      text-align: left;
+    }
     .cta {
-      display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: auto; padding: 13px 16px;
-      background: var(--ink); color: #fff; text-decoration: none; border-radius: 14px; font-weight: 700; font-size: 14px; transition: background .2s;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 20px;
+      border-radius: 14px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 15px;
+      transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
     }
-    .service .cta { margin-top: 18px; }
-    .cta:hover { background: var(--teal); }
-    .cta-pr { font-size: 10px; border: 1px solid rgba(255,255,255,.55); border-radius: 4px; padding: 0 4px; font-family: "Outfit", sans-serif; }
-    .cta-off { background: #d5d8dc; color: #4d5560; cursor: not-allowed; font-size: 12.5px; }
-    .cta-off:hover { background: #d5d8dc; }
-    .asp-banner { margin-top: 12px; text-align: center; overflow: hidden; }
-    .empty { display: none; text-align: center; color: var(--muted); background: #fff; border: 1px dashed var(--line); border-radius: var(--radius); padding: 28px 16px; font-size: 14px; }
+    .cta-live {
+      background: linear-gradient(135deg, var(--accent-2), var(--accent));
+      color: #fff;
+      box-shadow: var(--shadow-cta);
+    }
+    .cta-live::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, .24) 50%, transparent 75%);
+      transform: translateX(-120%);
+      animation: shimmer 5s ease-in-out infinite;
+    }
+    .cta-live:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(224, 93, 25, .42);
+    }
+    .cta-live:hover .ic-arrow { transform: translateX(4px); }
+    .cta-pr {
+      font-size: 10px;
+      font-weight: 800;
+      border: 1px solid rgba(255, 255, 255, .65);
+      border-radius: 4px;
+      padding: 0 5px;
+      line-height: 1.5;
+      font-family: "Outfit", sans-serif;
+    }
+    .cta-off {
+      background: #f1f5f9;
+      color: #526071;
+      border: 1px dashed #cbd5e1;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: default;
+    }
+    .cta-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #94a3b8;
+    }
+    .back-compare {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 8px 12px;
+      border-radius: 10px;
+      transition: background .16s, color .16s;
+    }
+    .back-compare:hover { background: var(--bg); color: var(--ink); }
+    .asp-banner { margin-top: 14px; text-align: center; overflow: hidden; }
 
-    /* ---------- articles ---------- */
-    .articles { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
-    @media (min-width: 760px) { .articles { grid-template-columns: 1fr 1fr 1fr; } }
-    .article { background: var(--card); border-radius: 18px; border: 1px solid var(--line); padding: 16px 16px 14px; display: flex; flex-direction: column; }
-    .article-meta { display: flex; gap: 10px; font-size: 11.5px; color: var(--muted); }
+    .empty {
+      display: none;
+      text-align: center;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1.5px dashed var(--line);
+      border-radius: var(--radius);
+      padding: 36px 18px;
+      font-size: 14px;
+    }
+    .empty-btn {
+      margin-top: 12px;
+      background: var(--ink);
+      color: #fff;
+      border: 0;
+      border-radius: 999px;
+      padding: 9px 18px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* ---------- 04: Threads記事 ---------- */
+    .articles { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+    @media (min-width: 760px) { .articles { grid-template-columns: repeat(3, 1fr); } }
+    .article {
+      background: var(--surface);
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+    }
+    .article-meta { display: flex; gap: 10px; font-size: 11.5px; color: var(--muted); font-weight: 700; }
     .article-meta span:first-child { font-family: "Outfit", sans-serif; }
-    .article-title { font-weight: 900; margin: 4px 0 6px; line-height: 1.55; }
-    .article-summary { margin: 0 0 10px; font-size: 13px; color: var(--muted); flex: 1; }
-    .article-link { font-size: 12.5px; font-weight: 700; text-decoration: none; }
+    .article-title { font-weight: 900; margin: 6px 0 8px; line-height: 1.5; }
+    .article-summary { margin: 0 0 12px; font-size: 13px; color: var(--muted); flex: 1; }
+    .article-link { font-size: 12.5px; font-weight: 800; text-decoration: none; }
+    .article-link:hover { text-decoration: underline; }
 
-    /* ---------- footer / fab ---------- */
-    footer { margin-top: 72px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); }
-    footer h2 { font-size: 13px; color: var(--ink); margin: 16px 0 4px; }
-    footer p { margin: 0 0 6px; }
-    .fab {
-      position: fixed; right: 16px; bottom: 18px; z-index: 20; display: inline-flex; align-items: center; gap: 6px;
-      background: linear-gradient(135deg, var(--teal-2), var(--teal)); color: #fff; text-decoration: none; font-weight: 700; font-size: 14px;
-      padding: 12px 18px; border-radius: 999px; box-shadow: 0 10px 26px rgba(14,124,112,.4); transition: opacity .3s, transform .3s;
+    /* ---------- フッター & 追従診断ボタン ---------- */
+    footer {
+      margin-top: 72px;
+      padding: 28px 0 12px;
+      border-top: 1px solid var(--line);
+      font-size: 12.5px;
+      color: var(--muted);
     }
+    .footer-grid {
+      display: grid;
+      gap: 18px;
+    }
+    @media (min-width: 720px) { .footer-grid { grid-template-columns: 1fr 1fr; gap: 28px; } }
+    footer h2 { font-size: 13px; color: var(--ink); margin: 0 0 6px; font-weight: 800; }
+    footer p { margin: 0 0 8px; line-height: 1.7; }
+    .footer-updated { margin-top: 16px; font-size: 12px; color: #7c8796; }
+
+    .fab {
+      position: fixed;
+      right: 18px;
+      bottom: 20px;
+      z-index: 35;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--accent-2), var(--accent));
+      color: #fff;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 13.5px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      box-shadow: 0 10px 26px rgba(224, 93, 25, .4);
+      transition: opacity .28s ease, transform .28s ease;
+    }
+    .fab:hover { transform: translateY(-2px); }
+    .fab:hover .ic-arrow { transform: translateX(3px); }
     .fab.hide { opacity: 0; transform: translateY(20px); pointer-events: none; }
-    @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    }
   </style>
 </head>
 <body>
   <div class="pr-bar">PR｜本ページはアフィリエイト広告（A8.net・afb・もしもアフィリエイト・アクセストレード）を利用しています</div>
 
+  <nav class="top-nav" aria-label="ページ内ナビゲーション">
+    <div class="top-nav-inner">
+      <a class="brand" href="#">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span><span class="brand-prefix">転職サービス</span>比較メモ</span>
+        <span class="brand-sub en" style="font-size:11px;color:var(--muted);font-weight:700;">CAREER GUIDE</span>
+      </a>
+      <div class="nav-links">
+        <a class="nav-link nav-link-cta" href="#diagnosis">30秒診断</a>
+        <a class="nav-link" href="#compare">一覧比較</a>
+        <a class="nav-link" href="#services">詳細ガイド</a>
+      </div>
+    </div>
+  </nav>
+
   <header class="hero">
     <div class="hero-inner">
-      <span class="eyebrow">CAREER CHANGE GUIDE</span>
-      <h1>30代の転職、遠回りしないための比較メモ</h1>
-      <p class="lead">悩み別・年代別に転職エージェント／転職サービスの特徴を整理した比較まとめです。いくつかの質問に答えるだけで、あなたの状況に合いそうなサービスがわかります。</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="#diagnosis">おすすめ診断をはじめる <span class="time">6問・約30秒</span></a>
-        <a class="btn btn-ghost" href="#compare">比較表を見る</a>
+      <div class="hero-main">
+        <span class="hero-eyebrow">CAREER CHANGE GUIDE</span>
+        <h1>転職で遠回りしないための比較メモ</h1>
+        <p class="lead">悩み別・年代別に転職エージェント／転職サービスの特徴を整理した比較まとめです。いくつかの質問に答えるだけで、あなたの状況に合いそうなサービスがわかります。</p>
+        <ul class="hero-points">
+          <li>全14サービスを整理</li>
+          <li>良い点も注意点も併記</li>
+          <li>登録不要・約30秒で診断</li>
+        </ul>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#diagnosis">
+            <span>おすすめ診断をはじめる</span>
+            <span class="time">6問・約30秒</span>
+            <svg class="ic-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#compare">比較表でじっくり探す</a>
+        </div>
       </div>
-      <div class="operator">
-        <img class="avatar" src="./assets/profile.png" alt="" width="56" height="56" />
-        <div class="operator-body">
-          <div class="operator-name">わきも｜元車営業→ITコンサル</div>
-          <div class="operator-tag">自動車営業9年→30歳で未経験SE→ITコンサル。遠回りした経験から、30代の転職で後悔しないための考え方を発信しています。</div>
-          <a class="operator-link" href="https://www.threads.com/@wakimo_consultant" target="_blank" rel="noopener">Threadsを見る →</a>
+
+      <div class="hero-side">
+        <div class="guide-mini">
+          <p class="guide-mini-title">このページの使い方</p>
+          <ol class="guide-steps">
+            <li><b>1</b><span>まずは6問診断で、自分の状況に合う候補を3つに絞る</span></li>
+            <li><b>2</b><span>悩み・年代・こだわり条件で一覧を比較する</span></li>
+            <li><b>3</b><span>特徴と「注意点」を見比べて、相性の良さそうな先を選ぶ</span></li>
+          </ol>
+        </div>
+        <div class="operator">
+          <img class="avatar" src="./assets/profile.png" alt="" width="56" height="56" />
+          <div class="operator-body">
+            <div class="operator-role">運営者プロフィール</div>
+            <div class="operator-name">わきも｜元車営業→ITコンサル</div>
+            <div class="operator-tag">自動車営業9年→30歳で未経験SE→ITコンサル。遠回りした経験から、転職で後悔しないための考え方を発信しています。</div>
+            <a class="operator-link" href="https://www.threads.com/@wakimo_consultant" target="_blank" rel="noopener">Threadsの投稿を見る →</a>
+          </div>
         </div>
       </div>
     </div>
@@ -256,7 +1508,7 @@
       <div class="section-head">
         <span class="eyebrow">01 — DIAGNOSIS</span>
         <h2>あなたに合う転職サービス診断</h2>
-        <p>6つの質問に答えると、各サービスの公開情報から合いそうな順に最大3つを表示します。</p>
+        <p>6つの質問にタップで答えるだけ。各サービスの公開情報から合いそうな順に最大3つを提案します。</p>
       </div>
       <div class="quiz-card" id="quizCard" aria-live="polite"></div>
     </section>
@@ -264,111 +1516,221 @@
     <section class="section" id="compare">
       <div class="section-head">
         <span class="eyebrow">02 — COMPARE</span>
-        <h2>サービス比較表</h2>
-        <p>悩みと年代で絞り込めます。サービス名をタップすると詳しい特徴へ移動します。</p>
+        <h2>悩み・条件でかんたん比較</h2>
+        <p>気になる条件をタップすると、下の比較表と詳細ガイドがリアルタイムで絞り込まれます。</p>
       </div>
-      <div class="filters">
-        <div class="filter-row"><span class="filter-label">悩み</span>
-          <button class="chip active" type="button" data-filter="cat" data-value="all">すべて</button><button class="chip" type="button" data-filter="cat" data-value="career_up">年収アップ・キャリアアップ</button><button class="chip" type="button" data-filter="cat" data-value="first_change">初めての転職・未経験職種</button><button class="chip" type="button" data-filter="cat" data-value="it_web">IT・Web業界への転職</button><button class="chip" type="button" data-filter="cat" data-value="high_class">管理職・ハイクラス転職</button><button class="chip" type="button" data-filter="cat" data-value="sales">営業職の転職</button><button class="chip" type="button" data-filter="cat" data-value="consulting">コンサル業界への転職</button>
+
+      <div class="filter-panel">
+        <div class="filter-group">
+          <span class="filter-label">悩み・分野</span>
+          <div class="chip-wrap">
+            <button class="chip active" type="button" data-filter="cat" data-value="all">すべて</button><button class="chip" type="button" data-filter="cat" data-value="career_up">年収アップ・キャリアアップ</button><button class="chip" type="button" data-filter="cat" data-value="first_change">初めての転職・未経験職種</button><button class="chip" type="button" data-filter="cat" data-value="it_web">IT・Web業界への転職</button><button class="chip" type="button" data-filter="cat" data-value="high_class">管理職・ハイクラス転職</button><button class="chip" type="button" data-filter="cat" data-value="sales">営業職の転職</button><button class="chip" type="button" data-filter="cat" data-value="consulting">コンサル業界への転職</button>
+          </div>
         </div>
-        <div class="filter-row"><span class="filter-label">年代</span>
-          <button class="chip active" type="button" data-filter="age" data-value="all">すべて</button><button class="chip" type="button" data-filter="age" data-value="20s">20代</button><button class="chip" type="button" data-filter="age" data-value="30s">30代</button><button class="chip" type="button" data-filter="age" data-value="40s">40代</button>
+        <div class="filter-group">
+          <span class="filter-label">対象年代</span>
+          <div class="chip-wrap">
+            <button class="chip active" type="button" data-filter="age" data-value="all">すべて</button><button class="chip" type="button" data-filter="age" data-value="20s">20代</button><button class="chip" type="button" data-filter="age" data-value="30s">30代</button><button class="chip" type="button" data-filter="age" data-value="40s">40代</button>
+          </div>
+        </div>
+        <div class="filter-group">
+          <span class="filter-label">こだわり条件</span>
+          <div class="chip-wrap">
+            <button class="chip chip-tag active" type="button" data-filter="tag" data-value="all">指定なし</button><button class="chip chip-tag" type="button" data-filter="tag" data-value="inexperienced">未経験OK</button><button class="chip chip-tag" type="button" data-filter="tag" data-value="line">LINE相談可</button><button class="chip chip-tag" type="button" data-filter="tag" data-value="coaching">キャリア設計から</button><button class="chip chip-tag" type="button" data-filter="tag" data-value="prep">書類・面接対策</button><button class="chip chip-tag" type="button" data-filter="tag" data-value="remote">リモート求人あり</button><button class="chip chip-tag" type="button" data-filter="tag" data-value="scout">スカウト型</button><button class="chip chip-tag" type="button" data-filter="tag" data-value="self_search">口コミ・情報充実</button>
+          </div>
+        </div>
+        <div class="filter-status">
+          <div class="hit-count">該当サービス：<strong id="hitCount">14</strong>件 / 全14件</div>
+          <button type="button" class="filter-reset" id="filterReset" hidden>絞り込みをリセット</button>
         </div>
       </div>
-      <div class="table-wrap">
+
+      <div class="table-wrap" id="compareTableWrap">
         <table>
-          <thead><tr><th>サービス</th><th>タイプ</th><th>対応年代</th><th>対象エリア（目安）</th><th>特徴</th></tr></thead>
+          <colgroup>
+            <col class="col-service" />
+            <col class="col-age" />
+            <col class="col-area" />
+            <col class="col-tags" />
+            <col class="col-action" />
+          </colgroup>
+          <thead>
+            <tr>
+              <th>サービス / タイプ</th>
+              <th>対応年代</th>
+              <th>対象エリア</th>
+              <th>主な特徴</th>
+              <th>詳細</th>
+            </tr>
+          </thead>
           <tbody>
-              <tr class="filterable" data-cat="career_up" data-ages="20s 30s 40s">
-                <th scope="row"><a href="#adecco">アデコの転職支援サービス</a></th>
-                <td class="td-type">総合型エージェント</td>
-                <td>20代・30代・40代</td>
-                <td class="td-area">全国（オンライン面談）</td>
-                <td class="td-tags"><span>担当者に相談しながら進める</span><span>幅広い業界・職種</span><span>書類・面接対策が手厚い</span></td>
+              <tr class="filterable" data-cat="career_up" data-ages="20s 30s 40s" data-tags="consult broad prep">
+                <th scope="row" class="td-service">
+                  <a class="tbl-name" href="#adecco">アデコの転職支援サービス</a>
+                  <div class="tbl-type">総合型エージェント</div>
+                </th>
+                <td class="td-age" data-label="対応年代">
+                  <div class="tbl-ages"><span class="age-badge">20代</span><span class="age-badge">30代</span><span class="age-badge">40代</span></div>
+                </td>
+                <td class="td-area" data-label="対象エリア">全国（オンライン面談）</td>
+                <td class="td-tags" data-label="主な特徴"><div class="tbl-tag-list"><span>担当者に相談しながら進める</span><span>幅広い業界・職種</span><span>書類・面接対策が手厚い</span></div></td>
+                <td class="td-action" data-label="詳細"><a class="tbl-cta tbl-cta-detail" href="#adecco">詳細を見る ↓</a></td>
               </tr>
-              <tr class="filterable" data-cat="career_up" data-ages="20s 30s">
-                <th scope="row"><a href="#anna">ANNA</a></th>
-                <td class="td-type">キャリア設計型エージェント</td>
-                <td>20代・30代</td>
-                <td class="td-area">東京・神奈川・千葉・埼玉・大阪・兵庫・京都・愛知・福岡</td>
-                <td class="td-tags"><span>キャリアの棚卸し・設計から相談</span><span>担当者に相談しながら進める</span><span>成長企業・ベンチャー</span><span>年収アップを目指す支援</span><span>幅広い業界・職種</span></td>
+              <tr class="filterable" data-cat="career_up" data-ages="20s 30s 40s" data-tags="major consult broad prep">
+                <th scope="row" class="td-service">
+                  <a class="tbl-name" href="#recruit-agent">リクルートエージェント</a>
+                  <div class="tbl-type">大手総合型エージェント</div>
+                </th>
+                <td class="td-age" data-label="対応年代">
+                  <div class="tbl-ages"><span class="age-badge">20代</span><span class="age-badge">30代</span><span class="age-badge">40代</span></div>
+                </td>
+                <td class="td-area" data-label="対象エリア">全国</td>
+                <td class="td-tags" data-label="主な特徴"><div class="tbl-tag-list"><span>大手の総合型・求人が幅広い</span><span>担当者に相談しながら進める</span><span>幅広い業界・職種</span><span class="tag-more">+1</span></div></td>
+                <td class="td-action" data-label="詳細"><a class="tbl-cta tbl-cta-detail" href="#recruit-agent">詳細を見る ↓</a></td>
               </tr>
-              <tr class="filterable" data-cat="career_up" data-ages="20s 30s">
-                <th scope="row"><a href="#carinavi">キャリナビ</a></th>
-                <td class="td-type">無料キャリアコーチング</td>
-                <td>20代・30代</td>
-                <td class="td-area">オンライン（全国）</td>
-                <td class="td-tags"><span>キャリアの棚卸し・設計から相談</span><span>年収アップを目指す支援</span><span>LINEで相談できる</span><span>担当者に相談しながら進める</span><span>書類・面接対策が手厚い</span></td>
+              <tr class="filterable" data-cat="career_up" data-ages="20s 30s" data-tags="coaching consult growth salary broad">
+                <th scope="row" class="td-service">
+                  <a class="tbl-name" href="#anna">ANNA</a>
+                  <div class="tbl-type">キャリア設計型エージェント</div>
+                </th>
+                <td class="td-age" data-label="対応年代">
+                  <div class="tbl-ages"><span class="age-badge">20代</span><span class="age-badge">30代</span></div>
+                </td>
+                <td class="td-area" data-label="対象エリア">東京・神奈川・千葉・埼玉・大阪・兵庫・京都・愛知・福岡</td>
+                <td class="td-tags" data-label="主な特徴"><div class="tbl-tag-list"><span>キャリアの棚卸し・設計から相談</span><span>担当者に相談しながら進める</span><span>成長企業・ベンチャー</span><span class="tag-more">+2</span></div></td>
+                <td class="td-action" data-label="詳細"><a class="tbl-cta tbl-cta-detail" href="#anna">詳細を見る ↓</a></td>
               </tr>
-              <tr class="filterable" data-cat="career_up" data-ages="20s 30s">
-                <th scope="row"><a href="#onecareer">ワンキャリア転職</a></th>
-                <td class="td-type">口コミ・選考情報＋エージェント</td>
-                <td>20代・30代</td>
-                <td class="td-area">国内（オンライン）</td>
-                <td class="td-tags"><span>口コミ・選考情報を自分で調べられる</span><span>担当者に相談しながら進める</span><span>幅広い業界・職種</span></td>
+              <tr class="filterable" data-cat="career_up" data-ages="20s 30s" data-tags="coaching salary line consult prep">
+                <th scope="row" class="td-service">
+                  <a class="tbl-name" href="#carinavi">キャリナビ</a>
+                  <div class="tbl-type">無料キャリアコーチング</div>
+                </th>
+                <td class="td-age" data-label="対応年代">
+                  <div class="tbl-ages"><span class="age-badge">20代</span><span class="age-badge">30代</span></div>
+                </td>
+                <td class="td-area" data-label="対象エリア">オンライン（全国）</td>
+                <td class="td-tags" data-label="主な特徴"><div class="tbl-tag-list"><span>キャリアの棚卸し・設計から相談</span><span>年収アップを目指す支援</span><span>LINEで相談できる</span><span class="tag-more">+2</span></div></td>
+                <td class="td-action" data-label="詳細"><a class="tbl-cta tbl-cta-detail" href="#carinavi">詳細を見る ↓</a></td>
               </tr>
-              <tr class="filterable" data-cat="sales" data-ages="20s 30s">
-                <th scope="row"><a href="#hape-agent">hape Agent</a></th>
-                <td class="td-type">営業職特化エージェント</td>
-                <td>20代・30代</td>
-                <td class="td-area">関東・関西・東海の主要都市、福岡・熊本</td>
-                <td class="td-tags"><span>営業職</span><span>担当者に相談しながら進める</span><span>書類・面接対策が手厚い</span><span>未経験からの挑戦に対応</span></td>
+              <tr class="filterable" data-cat="career_up" data-ages="20s 30s" data-tags="self_search consult broad">
+                <th scope="row" class="td-service">
+                  <a class="tbl-name" href="#onecareer">ワンキャリア転職</a>
+                  <div class="tbl-type">口コミ・選考情報＋エージェント</div>
+                </th>
+                <td class="td-age" data-label="対応年代">
+                  <div class="tbl-ages"><span class="age-badge">20代</span><span class="age-badge">30代</span></div>
+                </td>
+                <td class="td-area" data-label="対象エリア">国内（オンライン）</td>
+                <td class="td-tags" data-label="主な特徴"><div class="tbl-tag-list"><span>口コミ・選考情報を自分で調べられる</span><span>担当者に相談しながら進める</span><span>幅広い業界・職種</span></div></td>
+                <td class="td-action" data-label="詳細"><a class="tbl-cta tbl-cta-detail" href="#onecareer">詳細を見る ↓</a></td>
               </tr>
-              <tr class="filterable" data-cat="it_web" data-ages="20s 30s">
-                <th scope="row"><a href="#mikke">Mikke</a></th>
-                <td class="td-type">IT・SaaS営業特化エージェント</td>
-                <td>20代・30代</td>
-                <td class="td-area">東京・神奈川・埼玉・千葉・大阪</td>
-                <td class="td-tags"><span>IT・Web業界</span><span>営業職</span><span>未経験からの挑戦に対応</span><span>書類・面接対策が手厚い</span><span>リモート可の求人も扱う</span><span>担当者に相談しながら進める</span></td>
+              <tr class="filterable" data-cat="sales" data-ages="20s 30s" data-tags="sales consult prep inexperienced">
+                <th scope="row" class="td-service">
+                  <a class="tbl-name" href="#hape-agent">hape Agent</a>
+                  <div class="tbl-type">営業職特化エージェント</div>
+                </th>
+                <td class="td-age" data-label="対応年代">
+                  <div class="tbl-ages"><span class="age-badge">20代</span><span class="age-badge">30代</span></div>
+                </td>
+                <td class="td-area" data-label="対象エリア">関東・関西・東海の主要都市、福岡・熊本</td>
+                <td class="td-tags" data-label="主な特徴"><div class="tbl-tag-list"><span>営業職</span><span>担当者に相談しながら進める</span><span>書類・面接対策が手厚い</span><span class="tag-more">+1</span></div></td>
+                <td class="td-action" data-label="詳細"><a class="tbl-cta tbl-cta-detail" href="#hape-agent">詳細を見る ↓</a></td>
               </tr>
-              <tr class="filterable" data-cat="it_web" data-ages="20s 30s 40s">
-                <th scope="row"><a href="#levtech-career">レバテックキャリア</a></th>
-                <td class="td-type">ITエンジニア特化エージェント</td>
-                <td>20代・30代・40代</td>
-                <td class="td-area">関東・関西・東海・福岡</td>
-                <td class="td-tags"><span>IT・Web業界</span><span>エンジニア経験を活かす</span><span>担当者に相談しながら進める</span><span>書類・面接対策が手厚い</span><span>LINEで相談できる</span></td>
+              <tr class="filterable" data-cat="it_web" data-ages="20s 30s" data-tags="it sales inexperienced prep remote consult">
+                <th scope="row" class="td-service">
+                  <a class="tbl-name" href="#mikke">Mikke</a>
+                  <div class="tbl-type">IT・SaaS営業特化エージェント</div>
+                </th>
+                <td class="td-age" data-label="対応年代">
+                  <div class="tbl-ages"><span class="age-badge">20代</span><span class="age-badge">30代</span></div>
+                </td>
+                <td class="td-area" data-label="対象エリア">東京・神奈川・埼玉・千葉・大阪</td>
+                <td class="td-tags" data-label="主な特徴"><div class="tbl-tag-list"><span>IT・Web業界</span><span>営業職</span><span>未経験からの挑戦に対応</span><span class="tag-more">+3</span></div></td>
+                <td class="td-action" data-label="詳細"><a class="tbl-cta tbl-cta-detail" href="#mikke">詳細を見る ↓</a></td>
               </tr>
-              <tr class="filterable" data-cat="it_web" data-ages="20s 30s 40s">
-                <th scope="row"><a href="#levtech-direct">レバテックダイレクト</a></th>
-                <td class="td-type">IT・Webスカウト型</td>
-                <td>20代・30代・40代</td>
-                <td class="td-area">国内</td>
-                <td class="td-tags"><span>IT・Web業界</span><span>エンジニア経験を活かす</span><span>企業からスカウトが届く</span><span>リモート可の求人も扱う</span></td>
+              <tr class="filterable" data-cat="it_web" data-ages="20s 30s 40s" data-tags="it engineer consult prep line">
+                <th scope="row" class="td-service">
+                  <a class="tbl-name" href="#levtech-career">レバテックキャリア</a>
+                  <div class="tbl-type">ITエンジニア特化エージェント</div>
+                </th>
+                <td class="td-age" data-label="対応年代">
+                  <div class="tbl-ages"><span class="age-badge">20代</span><span class="age-badge">30代</span><span class="age-badge">40代</span></div>
+                </td>
+                <td class="td-area" data-label="対象エリア">関東・関西・東海・福岡</td>
+                <td class="td-tags" data-label="主な特徴"><div class="tbl-tag-list"><span>IT・Web業界</span><span>エンジニア経験を活かす</span><span>担当者に相談しながら進める</span><span class="tag-more">+2</span></div></td>
+                <td class="td-action" data-label="詳細"><a class="tbl-cta tbl-cta-detail" href="#levtech-career">詳細を見る ↓</a></td>
               </tr>
-              <tr class="filterable" data-cat="it_web" data-ages="20s">
-                <th scope="row"><a href="#unison-career">ユニゾンキャリア転職</a></th>
-                <td class="td-type">IT・Web特化エージェント（20代向け）</td>
-                <td>20代</td>
-                <td class="td-area">希望勤務地が東京・神奈川・埼玉・千葉・大阪</td>
-                <td class="td-tags"><span>IT・Web業界</span><span>未経験からの挑戦に対応</span><span>書類・面接対策が手厚い</span><span>LINEで相談できる</span><span>担当者に相談しながら進める</span></td>
+              <tr class="filterable" data-cat="it_web" data-ages="20s 30s 40s" data-tags="it engineer scout remote">
+                <th scope="row" class="td-service">
+                  <a class="tbl-name" href="#levtech-direct">レバテックダイレクト</a>
+                  <div class="tbl-type">IT・Webスカウト型</div>
+                </th>
+                <td class="td-age" data-label="対応年代">
+                  <div class="tbl-ages"><span class="age-badge">20代</span><span class="age-badge">30代</span><span class="age-badge">40代</span></div>
+                </td>
+                <td class="td-area" data-label="対象エリア">国内</td>
+                <td class="td-tags" data-label="主な特徴"><div class="tbl-tag-list"><span>IT・Web業界</span><span>エンジニア経験を活かす</span><span>企業からスカウトが届く</span><span class="tag-more">+1</span></div></td>
+                <td class="td-action" data-label="詳細"><a class="tbl-cta tbl-cta-detail" href="#levtech-direct">詳細を見る ↓</a></td>
               </tr>
-              <tr class="filterable" data-cat="consulting" data-ages="20s 30s">
-                <th scope="row"><a href="#myvision">MyVision</a></th>
-                <td class="td-type">コンサル特化エージェント</td>
-                <td>20代・30代</td>
-                <td class="td-area">国内（オンライン）</td>
-                <td class="td-tags"><span>コンサル業界</span><span>未経験からの挑戦に対応</span><span>書類・面接対策が手厚い</span><span>担当者に相談しながら進める</span></td>
+              <tr class="filterable" data-cat="it_web" data-ages="20s" data-tags="it inexperienced prep line consult">
+                <th scope="row" class="td-service">
+                  <a class="tbl-name" href="#unison-career">ユニゾンキャリア転職</a>
+                  <div class="tbl-type">IT・Web特化エージェント（20代向け）</div>
+                </th>
+                <td class="td-age" data-label="対応年代">
+                  <div class="tbl-ages"><span class="age-badge">20代</span></div>
+                </td>
+                <td class="td-area" data-label="対象エリア">希望勤務地が東京・神奈川・埼玉・千葉・大阪</td>
+                <td class="td-tags" data-label="主な特徴"><div class="tbl-tag-list"><span>IT・Web業界</span><span>未経験からの挑戦に対応</span><span>書類・面接対策が手厚い</span><span class="tag-more">+2</span></div></td>
+                <td class="td-action" data-label="詳細"><a class="tbl-cta tbl-cta-detail" href="#unison-career">詳細を見る ↓</a></td>
               </tr>
-              <tr class="filterable" data-cat="consulting" data-ages="20s 30s 40s">
-                <th scope="row"><a href="#axis-agent">AXIS Agent</a></th>
-                <td class="td-type">コンサル・IT特化エージェント</td>
-                <td>20代・30代・40代</td>
-                <td class="td-area">国内</td>
-                <td class="td-tags"><span>コンサル業界</span><span>IT・Web業界</span><span>ハイクラス・管理職</span><span>担当者に相談しながら進める</span></td>
+              <tr class="filterable" data-cat="consulting" data-ages="20s 30s" data-tags="consulting inexperienced prep consult">
+                <th scope="row" class="td-service">
+                  <a class="tbl-name" href="#myvision">MyVision</a>
+                  <div class="tbl-type">コンサル特化エージェント</div>
+                </th>
+                <td class="td-age" data-label="対応年代">
+                  <div class="tbl-ages"><span class="age-badge">20代</span><span class="age-badge">30代</span></div>
+                </td>
+                <td class="td-area" data-label="対象エリア">国内（オンライン）</td>
+                <td class="td-tags" data-label="主な特徴"><div class="tbl-tag-list"><span>コンサル業界</span><span>未経験からの挑戦に対応</span><span>書類・面接対策が手厚い</span><span class="tag-more">+1</span></div></td>
+                <td class="td-action" data-label="詳細"><a class="tbl-cta tbl-cta-detail" href="#myvision">詳細を見る ↓</a></td>
               </tr>
-              <tr class="filterable" data-cat="high_class" data-ages="30s 40s">
-                <th scope="row"><a href="#lhh">LHH転職エージェント</a></th>
-                <td class="td-type">ハイクラス向けエージェント</td>
-                <td>30代・40代</td>
-                <td class="td-area">首都圏・関西・東海</td>
-                <td class="td-tags"><span>ハイクラス・管理職</span><span>年収アップを目指す支援</span><span>担当者に相談しながら進める</span><span>幅広い業界・職種</span></td>
+              <tr class="filterable" data-cat="consulting" data-ages="20s 30s 40s" data-tags="consulting it highclass consult">
+                <th scope="row" class="td-service">
+                  <a class="tbl-name" href="#axis-agent">AXIS Agent</a>
+                  <div class="tbl-type">コンサル・IT特化エージェント</div>
+                </th>
+                <td class="td-age" data-label="対応年代">
+                  <div class="tbl-ages"><span class="age-badge">20代</span><span class="age-badge">30代</span><span class="age-badge">40代</span></div>
+                </td>
+                <td class="td-area" data-label="対象エリア">国内</td>
+                <td class="td-tags" data-label="主な特徴"><div class="tbl-tag-list"><span>コンサル業界</span><span>IT・Web業界</span><span>ハイクラス・管理職</span><span class="tag-more">+1</span></div></td>
+                <td class="td-action" data-label="詳細"><a class="tbl-cta tbl-cta-detail" href="#axis-agent">詳細を見る ↓</a></td>
               </tr>
-              <tr class="filterable" data-cat="first_change" data-ages="20s 30s">
-                <th scope="row"><a href="#careerticket">キャリアチケット転職エージェント</a></th>
-                <td class="td-type">成長企業特化エージェント</td>
-                <td>20代・30代</td>
-                <td class="td-area">東京・神奈川・千葉・埼玉</td>
-                <td class="td-tags"><span>成長企業・ベンチャー</span><span>キャリアの棚卸し・設計から相談</span><span>担当者に相談しながら進める</span><span>書類・面接対策が手厚い</span></td>
+              <tr class="filterable" data-cat="high_class" data-ages="30s 40s" data-tags="highclass salary consult broad">
+                <th scope="row" class="td-service">
+                  <a class="tbl-name" href="#lhh">LHH転職エージェント</a>
+                  <div class="tbl-type">ハイクラス向けエージェント</div>
+                </th>
+                <td class="td-age" data-label="対応年代">
+                  <div class="tbl-ages"><span class="age-badge">30代</span><span class="age-badge">40代</span></div>
+                </td>
+                <td class="td-area" data-label="対象エリア">首都圏・関西・東海</td>
+                <td class="td-tags" data-label="主な特徴"><div class="tbl-tag-list"><span>ハイクラス・管理職</span><span>年収アップを目指す支援</span><span>担当者に相談しながら進める</span><span class="tag-more">+1</span></div></td>
+                <td class="td-action" data-label="詳細"><a class="tbl-cta tbl-cta-detail" href="#lhh">詳細を見る ↓</a></td>
+              </tr>
+              <tr class="filterable" data-cat="first_change" data-ages="20s 30s" data-tags="growth coaching consult prep">
+                <th scope="row" class="td-service">
+                  <a class="tbl-name" href="#careerticket">キャリアチケット転職エージェント</a>
+                  <div class="tbl-type">成長企業特化エージェント</div>
+                </th>
+                <td class="td-age" data-label="対応年代">
+                  <div class="tbl-ages"><span class="age-badge">20代</span><span class="age-badge">30代</span></div>
+                </td>
+                <td class="td-area" data-label="対象エリア">東京・神奈川・千葉・埼玉</td>
+                <td class="td-tags" data-label="主な特徴"><div class="tbl-tag-list"><span>成長企業・ベンチャー</span><span>キャリアの棚卸し・設計から相談</span><span>担当者に相談しながら進める</span><span class="tag-more">+1</span></div></td>
+                <td class="td-action" data-label="詳細"><a class="tbl-cta tbl-cta-detail" href="#careerticket">詳細を見る ↓</a></td>
               </tr>
           </tbody>
         </table>
@@ -379,214 +1741,640 @@
       <div class="section-head">
         <span class="eyebrow">03 — SERVICES</span>
         <h2>各サービスの特徴と注意点</h2>
-        <p>良い点だけでなく、事前に知っておきたい点もあわせて整理しています。</p>
+        <p>良い点だけでなく、対象年齢やエリアなど事前に知っておきたい点も並べて整理しています。</p>
       </div>
       <div class="services">
-        <article class="service filterable" id="adecco" data-cat="career_up" data-ages="20s 30s 40s">
-          <div class="service-top">
-            <span class="service-cat">年収アップ・キャリアアップ</span><span class="service-type">総合型エージェント</span>
+        <article class="service filterable" id="adecco" data-cat="career_up" data-ages="20s 30s 40s" data-tags="consult broad prep">
+          <div class="service-head">
+            <div class="service-head-main">
+              <div class="service-top">
+                <span class="service-num en">01</span>
+                <span class="service-cat">年収アップ・キャリアアップ</span>
+                <span class="service-type">総合型エージェント</span>
+              </div>
+              <h3 class="service-name">アデコの転職支援サービス</h3>
+            </div>
+            <div class="service-ages" aria-label="対応年代"><span class="age-badge">20代</span><span class="age-badge">30代</span><span class="age-badge">40代</span></div>
           </div>
-          <h3 class="service-name">アデコの転職支援サービス</h3>
-          <p class="service-target"><span>向いている人</span>自分に合った進め方が分からない人、忙しくて転職活動の時間が取りにくい人</p>
-          <p class="service-area"><span>対象エリア</span>全国（オンライン面談）</p>
-          <div class="pills"><span class="pill">担当者に相談しながら進める</span><span class="pill">幅広い業界・職種</span><span class="pill">書類・面接対策が手厚い</span><span class="pill pill-age">20代・30代・40代</span></div>
-          <div class="sub">公開されている主な特徴</div>
-          <ul class="list"><li>営業・IT・事務など、幅広い職種の求人を扱う総合型</li><li>専任コンサルタントがオンラインで個別面談し、書類準備から面接対策まで伴走</li><li>平日夜の転職相談にも対応</li><li>退職手続きの相談まで、入社までをまとめてサポート</li></ul>
-          <div class="sub sub-warn">注意しておきたい点</div><ul class="list list-warn"><li>20歳以下は対象外とされています</li><li>登録後に希望条件の入力まで済ませると、提案を受けやすくなります</li></ul>
-          <span class="cta cta-off">公式サイトへのリンクは準備中です</span>
+
+          <div class="service-grid">
+            <div class="service-col-left">
+              <div class="service-target">
+                <span class="target-label">こんな人に向いています</span>
+                <p>自分に合った進め方が分からない人、忙しくて転職活動の時間が取りにくい人</p>
+              </div>
+              <div class="service-area"><svg class="ic-inline" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span class="meta-k">対象エリア</span><span class="meta-v">全国（オンライン面談）</span></div>
+              <div class="pills"><span class="pill">担当者に相談しながら進める</span><span class="pill">幅広い業界・職種</span><span class="pill">書類・面接対策が手厚い</span></div>
+            </div>
+
+            <div class="service-col-right">
+              <div class="strength-box">
+                <div class="sub">公開されている主な特徴</div>
+                <ul class="list"><li><svg class="ic-bullet" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>営業・IT・事務など、幅広い職種の求人を扱う総合型</span></li><li><svg class="ic-bullet" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>専任コンサルタントがオンラインで個別面談し、書類準備から面接対策まで伴走</span></li><li><svg class="ic-bullet" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>平日夜の転職相談にも対応</span></li><li><svg class="ic-bullet" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>退職手続きの相談まで、入社までをまとめてサポート</span></li></ul>
+              </div>
+              <div class="caution-box"><div class="sub sub-warn">事前に知っておきたい点</div><ul class="list list-warn"><li><svg class="ic-bullet" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span>20歳以下は対象外とされています</span></li><li><svg class="ic-bullet" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span>登録後に希望条件の入力まで済ませると、提案を受けやすくなります</span></li></ul></div>
+            </div>
+          </div>
+
+          <div class="service-foot">
+            <div class="service-foot-cta">
+              <div class="cta-micro cta-micro-muted">※ 提携手続き完了後に公式リンクを掲載予定です</div>
+              <span class="cta cta-off"><span class="cta-dot" aria-hidden="true"></span>公式リンクは現在準備中です</span>
+            </div>
+            <a class="back-compare" href="#compare">一覧比較へ戻る ↑</a>
+          </div>
           
         </article>
-        <article class="service filterable" id="anna" data-cat="career_up" data-ages="20s 30s">
-          <div class="service-top">
-            <span class="service-cat">年収アップ・キャリアアップ</span><span class="service-type">キャリア設計型エージェント</span>
+        <article class="service filterable" id="recruit-agent" data-cat="career_up" data-ages="20s 30s 40s" data-tags="major consult broad prep">
+          <div class="service-head">
+            <div class="service-head-main">
+              <div class="service-top">
+                <span class="service-num en">02</span>
+                <span class="service-cat">年収アップ・キャリアアップ</span>
+                <span class="service-type">大手総合型エージェント</span>
+              </div>
+              <h3 class="service-name">リクルートエージェント</h3>
+            </div>
+            <div class="service-ages" aria-label="対応年代"><span class="age-badge">20代</span><span class="age-badge">30代</span><span class="age-badge">40代</span></div>
           </div>
-          <h3 class="service-name">ANNA</h3>
-          <p class="service-target"><span>向いている人</span>成果は出ているけれど「このままで市場価値が上がるのか」と迷っている20代〜30代前半</p>
-          <p class="service-area"><span>対象エリア</span>東京・神奈川・千葉・埼玉・大阪・兵庫・京都・愛知・福岡</p>
-          <div class="pills"><span class="pill">キャリアの棚卸し・設計から相談</span><span class="pill">担当者に相談しながら進める</span><span class="pill">成長企業・ベンチャー</span><span class="pill">年収アップを目指す支援</span><span class="pill">幅広い業界・職種</span><span class="pill pill-age">20代・30代</span></div>
-          <div class="sub">公開されている主な特徴</div>
-          <ul class="list"><li>3年後・5年後から逆算したキャリア設計を無料で相談できる</li><li>コンサル・IT/SaaSなど成長産業を中心に、業界・職種を横断して比較提案</li><li>求人紹介の前に、経験の棚卸しと将来像の整理から始める</li><li>転職を決めていない段階からの相談も歓迎とされている</li></ul>
-          <div class="sub sub-warn">注意しておきたい点</div><ul class="list list-warn"><li>対象は35歳までで、左記エリアに住んでいる人とされています</li><li>登録後に電話・メールで連絡が取れることが前提です</li></ul>
-          <span class="cta cta-off">公式サイトへのリンクは準備中です</span>
+
+          <div class="service-grid">
+            <div class="service-col-left">
+              <div class="service-target">
+                <span class="target-label">こんな人に向いています</span>
+                <p>まずは大手で幅広く求人を見てみたい人、業界や職種をまだ絞りきれていない人</p>
+              </div>
+              <div class="service-area"><svg class="ic-inline" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span class="meta-k">対象エリア</span><span class="meta-v">全国</span></div>
+              <div class="pills"><span class="pill">大手の総合型・求人が幅広い</span><span class="pill">担当者に相談しながら進める</span><span class="pill">幅広い業界・職種</span><span class="pill">書類・面接対策が手厚い</span></div>
+            </div>
+
+            <div class="service-col-right">
+              <div class="strength-box">
+                <div class="sub">公開されている主な特徴</div>
+                <ul class="list"><li><svg class="ic-bullet" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>一般に公開されている求人に加えて、非公開求人も紹介してもらえる</span></li><li><svg class="ic-bullet" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>各業界・職種に詳しいキャリアアドバイザーが、希望やスキルに合う求人を選んで紹介</span></li><li><svg class="ic-bullet" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>職務経歴書・履歴書の添削、業界・企業情報の提供、志望企業への推薦などのサポート</span></li></ul>
+              </div>
+              <div class="caution-box"><div class="sub sub-warn">事前に知っておきたい点</div><ul class="list list-warn"><li><svg class="ic-bullet" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span>登録後の面談で、紹介できる求人があるかどうかが判断されます</span></li><li><svg class="ic-bullet" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span>扱う求人が多いぶん、希望条件をはっきり伝えると提案がしぼりやすくなります</span></li></ul></div>
+            </div>
+          </div>
+
+          <div class="service-foot">
+            <div class="service-foot-cta">
+              <div class="cta-micro cta-micro-muted">※ 提携手続き完了後に公式リンクを掲載予定です</div>
+              <span class="cta cta-off"><span class="cta-dot" aria-hidden="true"></span>公式リンクは現在準備中です</span>
+            </div>
+            <a class="back-compare" href="#compare">一覧比較へ戻る ↑</a>
+          </div>
           
         </article>
-        <article class="service filterable" id="carinavi" data-cat="career_up" data-ages="20s 30s">
-          <div class="service-top">
-            <span class="service-cat">年収アップ・キャリアアップ</span><span class="service-type">無料キャリアコーチング</span>
+        <article class="service filterable" id="anna" data-cat="career_up" data-ages="20s 30s" data-tags="coaching consult growth salary broad">
+          <div class="service-head">
+            <div class="service-head-main">
+              <div class="service-top">
+                <span class="service-num en">03</span>
+                <span class="service-cat">年収アップ・キャリアアップ</span>
+                <span class="service-type">キャリア設計型エージェント</span>
+              </div>
+              <h3 class="service-name">ANNA</h3>
+            </div>
+            <div class="service-ages" aria-label="対応年代"><span class="age-badge">20代</span><span class="age-badge">30代</span></div>
           </div>
-          <h3 class="service-name">キャリナビ</h3>
-          <p class="service-target"><span>向いている人</span>「今の年収のままでいいのか」と感じていて、自分の強みをうまく言葉にできない20代〜30代</p>
-          <p class="service-area"><span>対象エリア</span>オンライン（全国）</p>
-          <div class="pills"><span class="pill">キャリアの棚卸し・設計から相談</span><span class="pill">年収アップを目指す支援</span><span class="pill">LINEで相談できる</span><span class="pill">担当者に相談しながら進める</span><span class="pill">書類・面接対策が手厚い</span><span class="pill pill-age">20代・30代</span></div>
-          <div class="sub">公開されている主な特徴</div>
-          <ul class="list"><li>最後まで無料のキャリアコーチング（途中から有料にならないと明記）</li><li>専属コーチが強みの言語化から求人提案・面接対策・条件交渉まで伴走</li><li>申し込みはLINEで完結、面談はオンライン</li><li>面談後に一人ひとりに合わせた「キャリア設計書」がもらえる</li></ul>
-          <div class="sub sub-warn">注意しておきたい点</div><ul class="list list-warn"><li>対象は20歳〜34歳とされています</li><li>LINE友だち追加と面談日程の確定が必要です</li></ul>
-          <span class="cta cta-off">公式サイトへのリンクは準備中です</span>
+
+          <div class="service-grid">
+            <div class="service-col-left">
+              <div class="service-target">
+                <span class="target-label">こんな人に向いています</span>
+                <p>成果は出ているけれど「このままで市場価値が上がるのか」と迷っている20代〜30代前半</p>
+              </div>
+              <div class="service-area"><svg class="ic-inline" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span class="meta-k">対象エリア</span><span class="meta-v">東京・神奈川・千葉・埼玉・大阪・兵庫・京都・愛知・福岡</span></div>
+              <div class="pills"><span class="pill">キャリアの棚卸し・設計から相談</span><span class="pill">担当者に相談しながら進める</span><span class="pill">成長企業・ベンチャー</span><span class="pill">年収アップを目指す支援</span><span class="pill">幅広い業界・職種</span></div>
+            </div>
+
+            <div class="service-col-right">
+              <div class="strength-box">
+                <div class="sub">公開されている主な特徴</div>
+                <ul class="list"><li><svg class="ic-bullet" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>3年後・5年後から逆算したキャリア設計を無料で相談できる</span></li><li><svg class="ic-bullet" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>コンサル・IT/SaaSなど成長産業を中心に、業界・職種を横断して比較提案</span></li><li><svg class="ic-bullet" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>求人紹介の前に、経験の棚卸しと将来像の整理から始める</span></li><li><svg class="ic-bullet" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>転職を決めていない段階からの相談も歓迎とされている</span></li></ul>
+              </div>
+              <div class="caution-box"><div class="sub sub-warn">事前に知っておきたい点</div><ul class="list list-warn"><li><svg class="ic-bullet" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span>対象は35歳までで、左記エリアに住んでいる人とされています</span></li><li><svg class="ic-bullet" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span>登録後に電話・メールで連絡が取れることが前提です</span></li></ul></div>
+            </div>
+          </div>
+
+          <div class="service-foot">
+            <div class="service-foot-cta">
+              <div class="cta-micro cta-micro-muted">※ 提携手続き完了後に公式リンクを掲載予定です</div>
+              <span class="cta cta-off"><span class="cta-dot" aria-hidden="true"></span>公式リンクは現在準備中です</span>
+            </div>
+            <a class="back-compare" href="#compare">一覧比較へ戻る ↑</a>
+          </div>
           
         </article>
-        <article class="service filterable" id="onecareer" data-cat="career_up" data-ages="20s 30s">
-          <div class="service-top">
-            <span class="service-cat">年収アップ・キャリアアップ</span><span class="service-type">口コミ・選考情報＋エージェント</span>
+        <article class="service filterable" id="carinavi" data-cat="career_up" data-ages="20s 30s" data-tags="coaching salary line consult prep">
+          <div class="service-head">
+            <div class="service-head-main">
+              <div class="service-top">
+                <span class="service-num en">04</span>
+                <span class="service-cat">年収アップ・キャリアアップ</span>
+                <span class="service-type">無料キャリアコーチング</span>
+              </div>
+              <h3 class="service-name">キャリナビ</h3>
+            </div>
+            <div class="service-ages" aria-label="対応年代"><span class="age-badge">20代</span><span class="age-badge">30代</span></div>
           </div>
-          <h3 class="service-name">ワンキャリア転職</h3>
-          <p class="service-target"><span>向いている人</span>企業のリアルな情報を自分で調べてから動きたい20代〜30代</p>
-          <p class="service-area"><span>対象エリア</span>国内（オンライン）</p>
-          <div class="pills"><span class="pill">口コミ・選考情報を自分で調べられる</span><span class="pill">担当者に相談しながら進める</span><span class="pill">幅広い業界・職種</span><span class="pill pill-age">20代・30代</span></div>
-          <div class="sub">公開されている主な特徴</div>
-          <ul class="list"><li>選考体験談・企業の口コミ・転職時の年収変化などを無料で閲覧できる</li><li>投稿内容は目視の審査を通ったものだけを掲載</li><li>情報をもとにした転職エージェントのサポートも利用できる</li><li>すぐに転職しない人でも、長期のキャリア設計の参考にできる</li></ul>
-          <div class="sub sub-warn">注意しておきたい点</div><ul class="list list-warn"><li>正社員経験があり、最終学歴が大学の人が主な対象です</li></ul>
-          <span class="cta cta-off">公式サイトへのリンクは準備中です</span>
+
+          <div class="service-grid">
+            <div class="service-col-left">
+              <div class="service-target">
+                <span class="target-label">こんな人に向いています</span>
+                <p>「今の年収のままでいいのか」と感じていて、自分の強みをうまく言葉にできない20代〜30代</p>
+              </div>
+              <div class="service-area"><svg class="ic-inline" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span class="meta-k">対象エリア</span><span class="meta-v">オンライン（全国）</span></div>
+              <div class="pills"><span class="pill">キャリアの棚卸し・設計から相談</span><span class="pill">年収アップを目指す支援</span><span class="pill">LINEで相談できる</span><span class="pill">担当者に相談しながら進める</span><span class="pill">書類・面接対策が手厚い</span></div>
+            </div>
+
+            <div class="service-col-right">
+              <div class="strength-box">
+                <div class="sub">公開されている主な特徴</div>
+                <ul class="list"><li><svg class="ic-bullet" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>最後まで無料のキャリアコーチング（途中から有料にならないと明記）</span></li><li><svg class="ic-bullet" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>専属コーチが強みの言語化から求人提案・面接対策・条件交渉まで伴走</span></li><li><svg class="ic-bullet" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>申し込みはLINEで完結、面談はオンライン</span></li><li><svg class="ic-bullet" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>面談後に一人ひとりに合わせた「キャリア設計書」がもらえる</span></li></ul>
+              </div>
+              <div class="caution-box"><div class="sub sub-warn">事前に知っておきたい点</div><ul class="list list-warn"><li><svg class="ic-bullet" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span>対象は20歳〜34歳とされています</span></li><li><svg class="ic-bullet" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span>LINE友だち追加と面談日程の確定が必要です</span></li></ul></div>
+            </div>
+          </div>
+
+          <div class="service-foot">
+            <div class="service-foot-cta">
+              <div class="cta-micro cta-micro-muted">※ 提携手続き完了後に公式リンクを掲載予定です</div>
+              <span class="cta cta-off"><span class="cta-dot" aria-hidden="true"></span>公式リンクは現在準備中です</span>
+            </div>
+            <a class="back-compare" href="#compare">一覧比較へ戻る ↑</a>
+          </div>
           
         </article>
-        <article class="service filterable" id="hape-agent" data-cat="sales" data-ages="20s 30s">
-          <div class="service-top">
-            <span class="service-cat">営業職の転職</span><span class="service-type">営業職特化エージェント</span>
+        <article class="service filterable" id="onecareer" data-cat="career_up" data-ages="20s 30s" data-tags="self_search consult broad">
+          <div class="service-head">
+            <div class="service-head-main">
+              <div class="service-top">
+                <span class="service-num en">05</span>
+                <span class="service-cat">年収アップ・キャリアアップ</span>
+                <span class="service-type">口コミ・選考情報＋エージェント</span>
+              </div>
+              <h3 class="service-name">ワンキャリア転職</h3>
+            </div>
+            <div class="service-ages" aria-label="対応年代"><span class="age-badge">20代</span><span class="age-badge">30代</span></div>
           </div>
-          <h3 class="service-name">hape Agent</h3>
-          <p class="service-target"><span>向いている人</span>営業職として、もっと条件の良い会社に移りたい20代〜30代前半</p>
-          <p class="service-area"><span>対象エリア</span>関東・関西・東海の主要都市、福岡・熊本</p>
-          <div class="pills"><span class="pill">営業職</span><span class="pill">担当者に相談しながら進める</span><span class="pill">書類・面接対策が手厚い</span><span class="pill">未経験からの挑戦に対応</span><span class="pill pill-age">20代・30代</span></div>
-          <div class="sub">公開されている主な特徴</div>
-          <ul class="list"><li>20代・30代向けの営業職に特化した転職エージェント</li><li>営業職の求人を幅広く扱い、非公開求人もある</li><li>これまでの選考データをもとにした書類添削・面接対策</li><li>営業の仕事を熟知したアドバイザーがキャリアカウンセリング</li></ul>
-          <div class="sub sub-warn">注意しておきたい点</div><ul class="list list-warn"><li>対象はおおむね23歳〜35歳・正社員経験ありの人です</li><li>30歳以上で営業未経験の場合や、経験社数が多い場合は対象外とされています</li></ul>
-          <span class="cta cta-off">公式サイトへのリンクは準備中です</span>
+
+          <div class="service-grid">
+            <div class="service-col-left">
+              <div class="service-target">
+                <span class="target-label">こんな人に向いています</span>
+                <p>企業のリアルな情報を自分で調べてから動きたい20代〜30代</p>
+              </div>
+              <div class="service-area"><svg class="ic-inline" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span class="meta-k">対象エリア</span><span class="meta-v">国内（オンライン）</span></div>
+              <div class="pills"><span class="pill">口コミ・選考情報を自分で調べられる</span><span class="pill">担当者に相談しながら進める</span><span class="pill">幅広い業界・職種</span></div>
+            </div>
+
+            <div class="service-col-right">
+              <div class="strength-box">
+                <div class="sub">公開されている主な特徴</div>
+                <ul class="list"><li><svg class="ic-bullet" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>選考体験談・企業の口コミ・転職時の年収変化などを無料で閲覧できる</span></li><li><svg class="ic-bullet" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>投稿内容は目視の審査を通ったものだけを掲載</span></li><li><svg class="ic-bullet" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>情報をもとにした転職エージェントのサポートも利用できる</span></li><li><svg class="ic-bullet" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>すぐに転職しない人でも、長期のキャリア設計の参考にできる</span></li></ul>
+              </div>
+              <div class="caution-box"><div class="sub sub-warn">事前に知っておきたい点</div><ul class="list list-warn"><li><svg class="ic-bullet" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span>正社員経験があり、最終学歴が大学の人が主な対象です</span></li></ul></div>
+            </div>
+          </div>
+
+          <div class="service-foot">
+            <div class="service-foot-cta">
+              <div class="cta-micro cta-micro-muted">※ 提携手続き完了後に公式リンクを掲載予定です</div>
+              <span class="cta cta-off"><span class="cta-dot" aria-hidden="true"></span>公式リンクは現在準備中です</span>
+            </div>
+            <a class="back-compare" href="#compare">一覧比較へ戻る ↑</a>
+          </div>
           
         </article>
-        <article class="service filterable" id="mikke" data-cat="it_web" data-ages="20s 30s">
-          <div class="service-top">
-            <span class="service-cat">IT・Web業界への転職</span><span class="service-type">IT・SaaS営業特化エージェント</span>
+        <article class="service filterable" id="hape-agent" data-cat="sales" data-ages="20s 30s" data-tags="sales consult prep inexperienced">
+          <div class="service-head">
+            <div class="service-head-main">
+              <div class="service-top">
+                <span class="service-num en">06</span>
+                <span class="service-cat">営業職の転職</span>
+                <span class="service-type">営業職特化エージェント</span>
+              </div>
+              <h3 class="service-name">hape Agent</h3>
+            </div>
+            <div class="service-ages" aria-label="対応年代"><span class="age-badge">20代</span><span class="age-badge">30代</span></div>
           </div>
-          <h3 class="service-name">Mikke</h3>
-          <p class="service-target"><span>向いている人</span>営業経験を活かしてIT・SaaS業界（インサイドセールス・フィールドセールス・カスタマーサクセス）に移りたい人</p>
-          <p class="service-area"><span>対象エリア</span>東京・神奈川・埼玉・千葉・大阪</p>
-          <div class="pills"><span class="pill">IT・Web業界</span><span class="pill">営業職</span><span class="pill">未経験からの挑戦に対応</span><span class="pill">書類・面接対策が手厚い</span><span class="pill">リモート可の求人も扱う</span><span class="pill">担当者に相談しながら進める</span><span class="pill pill-age">20代・30代</span></div>
-          <div class="sub">公開されている主な特徴</div>
-          <ul class="list"><li>IT・SaaS業界の営業系職種（IS・FS・CS）に特化</li><li>異業種・未経験からのキャリアチェンジも支援</li><li>企業ごとの選考対策や、現場社員との面談調整でミスマッチを防ぐ（企業や状況により対応）</li><li>リモートなど柔軟な働き方ができる求人も扱う</li></ul>
-          <div class="sub sub-warn">注意しておきたい点</div><ul class="list list-warn"><li>対象は35歳以下で、左記エリアでの転職を希望する人とされています</li></ul>
-          <span class="cta cta-off">公式サイトへのリンクは準備中です</span>
+
+          <div class="service-grid">
+            <div class="service-col-left">
+              <div class="service-target">
+                <span class="target-label">こんな人に向いています</span>
+                <p>営業職として、もっと条件の良い会社に移りたい20代〜30代前半</p>
+              </div>
+              <div class="service-area"><svg class="ic-inline" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span class="meta-k">対象エリア</span><span class="meta-v">関東・関西・東海の主要都市、福岡・熊本</span></div>
+              <div class="pills"><span class="pill">営業職</span><span class="pill">担当者に相談しながら進める</span><span class="pill">書類・面接対策が手厚い</span><span class="pill">未経験からの挑戦に対応</span></div>
+            </div>
+
+            <div class="service-col-right">
+              <div class="strength-box">
+                <div class="sub">公開されている主な特徴</div>
+                <ul class="list"><li><svg class="ic-bullet" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>20代・30代向けの営業職に特化した転職エージェント</span></li><li><svg class="ic-bullet" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>営業職の求人を幅広く扱い、非公開求人もある</span></li><li><svg class="ic-bullet" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>これまでの選考データをもとにした書類添削・面接対策</span></li><li><svg class="ic-bullet" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>営業の仕事を熟知したアドバイザーがキャリアカウンセリング</span></li></ul>
+              </div>
+              <div class="caution-box"><div class="sub sub-warn">事前に知っておきたい点</div><ul class="list list-warn"><li><svg class="ic-bullet" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span>対象はおおむね23歳〜35歳・正社員経験ありの人です</span></li><li><svg class="ic-bullet" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span>30歳以上で営業未経験の場合や、経験社数が多い場合は対象外とされています</span></li></ul></div>
+            </div>
+          </div>
+
+          <div class="service-foot">
+            <div class="service-foot-cta">
+              <div class="cta-micro cta-micro-muted">※ 提携手続き完了後に公式リンクを掲載予定です</div>
+              <span class="cta cta-off"><span class="cta-dot" aria-hidden="true"></span>公式リンクは現在準備中です</span>
+            </div>
+            <a class="back-compare" href="#compare">一覧比較へ戻る ↑</a>
+          </div>
           
         </article>
-        <article class="service filterable" id="levtech-career" data-cat="it_web" data-ages="20s 30s 40s">
-          <div class="service-top">
-            <span class="service-cat">IT・Web業界への転職</span><span class="service-type">ITエンジニア特化エージェント</span>
+        <article class="service filterable" id="mikke" data-cat="it_web" data-ages="20s 30s" data-tags="it sales inexperienced prep remote consult">
+          <div class="service-head">
+            <div class="service-head-main">
+              <div class="service-top">
+                <span class="service-num en">07</span>
+                <span class="service-cat">IT・Web業界への転職</span>
+                <span class="service-type">IT・SaaS営業特化エージェント</span>
+              </div>
+              <h3 class="service-name">Mikke</h3>
+            </div>
+            <div class="service-ages" aria-label="対応年代"><span class="age-badge">20代</span><span class="age-badge">30代</span></div>
           </div>
-          <h3 class="service-name">レバテックキャリア</h3>
-          <p class="service-target"><span>向いている人</span>ITエンジニア・クリエイターとしての経験を活かして、条件の良い会社に移りたい人</p>
-          <p class="service-area"><span>対象エリア</span>関東・関西・東海・福岡</p>
-          <div class="pills"><span class="pill">IT・Web業界</span><span class="pill">エンジニア経験を活かす</span><span class="pill">担当者に相談しながら進める</span><span class="pill">書類・面接対策が手厚い</span><span class="pill">LINEで相談できる</span><span class="pill pill-age">20代・30代・40代</span></div>
-          <div class="sub">公開されている主な特徴</div>
-          <ul class="list"><li>IT・Web業界に特化した転職エージェント</li><li>企業へのヒアリングをもとに、求人票だけでは分からない現場の情報を提供</li><li>技術を理解したアドバイザーが強みを整理し、書類・面接対策も実施</li><li>オンライン面談やLINEで相談できる</li></ul>
-          <div class="sub sub-warn">注意しておきたい点</div><ul class="list list-warn"><li>エンジニア・クリエイター経験者向けで、未経験の人は対象外です</li><li>50代以上は現在求人の取り扱いがないとされています</li></ul>
-          <span class="cta cta-off">公式サイトへのリンクは準備中です</span>
+
+          <div class="service-grid">
+            <div class="service-col-left">
+              <div class="service-target">
+                <span class="target-label">こんな人に向いています</span>
+                <p>営業経験を活かしてIT・SaaS業界（インサイドセールス・フィールドセールス・カスタマーサクセス）に移りたい人</p>
+              </div>
+              <div class="service-area"><svg class="ic-inline" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span class="meta-k">対象エリア</span><span class="meta-v">東京・神奈川・埼玉・千葉・大阪</span></div>
+              <div class="pills"><span class="pill">IT・Web業界</span><span class="pill">営業職</span><span class="pill">未経験からの挑戦に対応</span><span class="pill">書類・面接対策が手厚い</span><span class="pill">リモート可の求人も扱う</span><span class="pill">担当者に相談しながら進める</span></div>
+            </div>
+
+            <div class="service-col-right">
+              <div class="strength-box">
+                <div class="sub">公開されている主な特徴</div>
+                <ul class="list"><li><svg class="ic-bullet" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>IT・SaaS業界の営業系職種（IS・FS・CS）に特化</span></li><li><svg class="ic-bullet" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>異業種・未経験からのキャリアチェンジも支援</span></li><li><svg class="ic-bullet" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>企業ごとの選考対策や、現場社員との面談調整でミスマッチを防ぐ（企業や状況により対応）</span></li><li><svg class="ic-bullet" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>リモートなど柔軟な働き方ができる求人も扱う</span></li></ul>
+              </div>
+              <div class="caution-box"><div class="sub sub-warn">事前に知っておきたい点</div><ul class="list list-warn"><li><svg class="ic-bullet" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span>対象は35歳以下で、左記エリアでの転職を希望する人とされています</span></li></ul></div>
+            </div>
+          </div>
+
+          <div class="service-foot">
+            <div class="service-foot-cta">
+              <div class="cta-micro cta-micro-muted">※ 提携手続き完了後に公式リンクを掲載予定です</div>
+              <span class="cta cta-off"><span class="cta-dot" aria-hidden="true"></span>公式リンクは現在準備中です</span>
+            </div>
+            <a class="back-compare" href="#compare">一覧比較へ戻る ↑</a>
+          </div>
           
         </article>
-        <article class="service filterable" id="levtech-direct" data-cat="it_web" data-ages="20s 30s 40s">
-          <div class="service-top">
-            <span class="service-cat">IT・Web業界への転職</span><span class="service-type">IT・Webスカウト型</span>
+        <article class="service filterable" id="levtech-career" data-cat="it_web" data-ages="20s 30s 40s" data-tags="it engineer consult prep line">
+          <div class="service-head">
+            <div class="service-head-main">
+              <div class="service-top">
+                <span class="service-num en">08</span>
+                <span class="service-cat">IT・Web業界への転職</span>
+                <span class="service-type">ITエンジニア特化エージェント</span>
+              </div>
+              <h3 class="service-name">レバテックキャリア</h3>
+            </div>
+            <div class="service-ages" aria-label="対応年代"><span class="age-badge">20代</span><span class="age-badge">30代</span><span class="age-badge">40代</span></div>
           </div>
-          <h3 class="service-name">レバテックダイレクト</h3>
-          <p class="service-target"><span>向いている人</span>ITエンジニア・クリエイターで、まずはスカウトを受けて市場価値を知りたい人</p>
-          <p class="service-area"><span>対象エリア</span>国内</p>
-          <div class="pills"><span class="pill">IT・Web業界</span><span class="pill">エンジニア経験を活かす</span><span class="pill">企業からスカウトが届く</span><span class="pill">リモート可の求人も扱う</span><span class="pill pill-age">20代・30代・40代</span></div>
-          <div class="sub">公開されている主な特徴</div>
-          <ul class="list"><li>経験やスキルに興味を持ったIT・Web企業からスカウトが届く</li><li>届くスカウトの多くが面談・面接確約で、書類選考を挟まずに進められる</li><li>これまでの支援データをもとに、求人との相性を数値で確認できる</li><li>リモート可否やフレックスの有無など、細かい条件で検索できる</li></ul>
-          <div class="sub sub-warn">注意しておきたい点</div><ul class="list list-warn"><li>エンジニア・クリエイター経験者向けで、未経験の人は対象外です</li><li>海外からの登録や50代以上は対象外とされています</li></ul>
-          <span class="cta cta-off">公式サイトへのリンクは準備中です</span>
+
+          <div class="service-grid">
+            <div class="service-col-left">
+              <div class="service-target">
+                <span class="target-label">こんな人に向いています</span>
+                <p>ITエンジニア・クリエイターとしての経験を活かして、条件の良い会社に移りたい人</p>
+              </div>
+              <div class="service-area"><svg class="ic-inline" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span class="meta-k">対象エリア</span><span class="meta-v">関東・関西・東海・福岡</span></div>
+              <div class="pills"><span class="pill">IT・Web業界</span><span class="pill">エンジニア経験を活かす</span><span class="pill">担当者に相談しながら進める</span><span class="pill">書類・面接対策が手厚い</span><span class="pill">LINEで相談できる</span></div>
+            </div>
+
+            <div class="service-col-right">
+              <div class="strength-box">
+                <div class="sub">公開されている主な特徴</div>
+                <ul class="list"><li><svg class="ic-bullet" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>IT・Web業界に特化した転職エージェント</span></li><li><svg class="ic-bullet" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>企業へのヒアリングをもとに、求人票だけでは分からない現場の情報を提供</span></li><li><svg class="ic-bullet" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>技術を理解したアドバイザーが強みを整理し、書類・面接対策も実施</span></li><li><svg class="ic-bullet" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>オンライン面談やLINEで相談できる</span></li></ul>
+              </div>
+              <div class="caution-box"><div class="sub sub-warn">事前に知っておきたい点</div><ul class="list list-warn"><li><svg class="ic-bullet" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span>エンジニア・クリエイター経験者向けで、未経験の人は対象外です</span></li><li><svg class="ic-bullet" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span>50代以上は現在求人の取り扱いがないとされています</span></li></ul></div>
+            </div>
+          </div>
+
+          <div class="service-foot">
+            <div class="service-foot-cta">
+              <div class="cta-micro cta-micro-muted">※ 提携手続き完了後に公式リンクを掲載予定です</div>
+              <span class="cta cta-off"><span class="cta-dot" aria-hidden="true"></span>公式リンクは現在準備中です</span>
+            </div>
+            <a class="back-compare" href="#compare">一覧比較へ戻る ↑</a>
+          </div>
           
         </article>
-        <article class="service filterable" id="unison-career" data-cat="it_web" data-ages="20s">
-          <div class="service-top">
-            <span class="service-cat">IT・Web業界への転職</span><span class="service-type">IT・Web特化エージェント（20代向け）</span>
+        <article class="service filterable" id="levtech-direct" data-cat="it_web" data-ages="20s 30s 40s" data-tags="it engineer scout remote">
+          <div class="service-head">
+            <div class="service-head-main">
+              <div class="service-top">
+                <span class="service-num en">09</span>
+                <span class="service-cat">IT・Web業界への転職</span>
+                <span class="service-type">IT・Webスカウト型</span>
+              </div>
+              <h3 class="service-name">レバテックダイレクト</h3>
+            </div>
+            <div class="service-ages" aria-label="対応年代"><span class="age-badge">20代</span><span class="age-badge">30代</span><span class="age-badge">40代</span></div>
           </div>
-          <h3 class="service-name">ユニゾンキャリア転職</h3>
-          <p class="service-target"><span>向いている人</span>未経験からIT・Web業界を目指したい20代</p>
-          <p class="service-area"><span>対象エリア</span>希望勤務地が東京・神奈川・埼玉・千葉・大阪</p>
-          <div class="pills"><span class="pill">IT・Web業界</span><span class="pill">未経験からの挑戦に対応</span><span class="pill">書類・面接対策が手厚い</span><span class="pill">LINEで相談できる</span><span class="pill">担当者に相談しながら進める</span><span class="pill pill-age">20代</span></div>
-          <div class="sub">公開されている主な特徴</div>
-          <ul class="list"><li>アドバイザー全員がIT業界に詳しく、職種や働き方の違いから説明してくれる</li><li>求人企業へのヒアリングで、業務内容や身につくスキルを把握したうえで紹介</li><li>応募企業に合わせた模擬面接、書類添削、キャリアプランの整理</li><li>内定後の年収交渉や、入社後の相談にもLINE・Web面談で対応</li></ul>
-          <div class="sub sub-warn">注意しておきたい点</div><ul class="list list-warn"><li>対象は最終学歴高卒以上の20代です</li><li>希望勤務地が左記エリアの人が対象です</li></ul>
-          <span class="cta cta-off">公式サイトへのリンクは準備中です</span>
+
+          <div class="service-grid">
+            <div class="service-col-left">
+              <div class="service-target">
+                <span class="target-label">こんな人に向いています</span>
+                <p>ITエンジニア・クリエイターで、まずはスカウトを受けて市場価値を知りたい人</p>
+              </div>
+              <div class="service-area"><svg class="ic-inline" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span class="meta-k">対象エリア</span><span class="meta-v">国内</span></div>
+              <div class="pills"><span class="pill">IT・Web業界</span><span class="pill">エンジニア経験を活かす</span><span class="pill">企業からスカウトが届く</span><span class="pill">リモート可の求人も扱う</span></div>
+            </div>
+
+            <div class="service-col-right">
+              <div class="strength-box">
+                <div class="sub">公開されている主な特徴</div>
+                <ul class="list"><li><svg class="ic-bullet" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>経験やスキルに興味を持ったIT・Web企業からスカウトが届く</span></li><li><svg class="ic-bullet" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>届くスカウトの多くが面談・面接確約で、書類選考を挟まずに進められる</span></li><li><svg class="ic-bullet" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>これまでの支援データをもとに、求人との相性を数値で確認できる</span></li><li><svg class="ic-bullet" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>リモート可否やフレックスの有無など、細かい条件で検索できる</span></li></ul>
+              </div>
+              <div class="caution-box"><div class="sub sub-warn">事前に知っておきたい点</div><ul class="list list-warn"><li><svg class="ic-bullet" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span>エンジニア・クリエイター経験者向けで、未経験の人は対象外です</span></li><li><svg class="ic-bullet" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span>海外からの登録や50代以上は対象外とされています</span></li></ul></div>
+            </div>
+          </div>
+
+          <div class="service-foot">
+            <div class="service-foot-cta">
+              <div class="cta-micro cta-micro-muted">※ 提携手続き完了後に公式リンクを掲載予定です</div>
+              <span class="cta cta-off"><span class="cta-dot" aria-hidden="true"></span>公式リンクは現在準備中です</span>
+            </div>
+            <a class="back-compare" href="#compare">一覧比較へ戻る ↑</a>
+          </div>
           
         </article>
-        <article class="service filterable" id="myvision" data-cat="consulting" data-ages="20s 30s">
-          <div class="service-top">
-            <span class="service-cat">コンサル業界への転職</span><span class="service-type">コンサル特化エージェント</span>
+        <article class="service filterable" id="unison-career" data-cat="it_web" data-ages="20s" data-tags="it inexperienced prep line consult">
+          <div class="service-head">
+            <div class="service-head-main">
+              <div class="service-top">
+                <span class="service-num en">10</span>
+                <span class="service-cat">IT・Web業界への転職</span>
+                <span class="service-type">IT・Web特化エージェント（20代向け）</span>
+              </div>
+              <h3 class="service-name">ユニゾンキャリア転職</h3>
+            </div>
+            <div class="service-ages" aria-label="対応年代"><span class="age-badge">20代</span></div>
           </div>
-          <h3 class="service-name">MyVision</h3>
-          <p class="service-target"><span>向いている人</span>コンサル業界は未経験だけれど、これまでの経験を活かして挑戦したい20代後半〜30代</p>
-          <p class="service-area"><span>対象エリア</span>国内（オンライン）</p>
-          <div class="pills"><span class="pill">コンサル業界</span><span class="pill">未経験からの挑戦に対応</span><span class="pill">書類・面接対策が手厚い</span><span class="pill">担当者に相談しながら進める</span><span class="pill pill-age">20代・30代</span></div>
-          <div class="sub">公開されている主な特徴</div>
-          <ul class="list"><li>外資系・国内の人気コンサルティングファームへの転職支援に特化</li><li>利用者の多くがコンサル業界未経験からの挑戦</li><li>元コンサルタントを相手にした模擬面接・ケース面接対策を無料で何度も練習できる</li><li>非公開求人を含め、経験に合わせて求人を提案</li></ul>
-          <div class="sub sub-warn">注意しておきたい点</div><ul class="list list-warn"><li>対象は24歳〜39歳とされています</li></ul>
-          <span class="cta cta-off">公式サイトへのリンクは準備中です</span>
+
+          <div class="service-grid">
+            <div class="service-col-left">
+              <div class="service-target">
+                <span class="target-label">こんな人に向いています</span>
+                <p>未経験からIT・Web業界を目指したい20代</p>
+              </div>
+              <div class="service-area"><svg class="ic-inline" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span class="meta-k">対象エリア</span><span class="meta-v">希望勤務地が東京・神奈川・埼玉・千葉・大阪</span></div>
+              <div class="pills"><span class="pill">IT・Web業界</span><span class="pill">未経験からの挑戦に対応</span><span class="pill">書類・面接対策が手厚い</span><span class="pill">LINEで相談できる</span><span class="pill">担当者に相談しながら進める</span></div>
+            </div>
+
+            <div class="service-col-right">
+              <div class="strength-box">
+                <div class="sub">公開されている主な特徴</div>
+                <ul class="list"><li><svg class="ic-bullet" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>アドバイザー全員がIT業界に詳しく、職種や働き方の違いから説明してくれる</span></li><li><svg class="ic-bullet" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>求人企業へのヒアリングで、業務内容や身につくスキルを把握したうえで紹介</span></li><li><svg class="ic-bullet" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>応募企業に合わせた模擬面接、書類添削、キャリアプランの整理</span></li><li><svg class="ic-bullet" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>内定後の年収交渉や、入社後の相談にもLINE・Web面談で対応</span></li></ul>
+              </div>
+              <div class="caution-box"><div class="sub sub-warn">事前に知っておきたい点</div><ul class="list list-warn"><li><svg class="ic-bullet" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span>対象は最終学歴高卒以上の20代です</span></li><li><svg class="ic-bullet" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span>希望勤務地が左記エリアの人が対象です</span></li></ul></div>
+            </div>
+          </div>
+
+          <div class="service-foot">
+            <div class="service-foot-cta">
+              <div class="cta-micro cta-micro-muted">※ 提携手続き完了後に公式リンクを掲載予定です</div>
+              <span class="cta cta-off"><span class="cta-dot" aria-hidden="true"></span>公式リンクは現在準備中です</span>
+            </div>
+            <a class="back-compare" href="#compare">一覧比較へ戻る ↑</a>
+          </div>
           
         </article>
-        <article class="service filterable" id="axis-agent" data-cat="consulting" data-ages="20s 30s 40s">
-          <div class="service-top">
-            <span class="service-cat">コンサル業界への転職</span><span class="service-type">コンサル・IT特化エージェント</span>
+        <article class="service filterable" id="myvision" data-cat="consulting" data-ages="20s 30s" data-tags="consulting inexperienced prep consult">
+          <div class="service-head">
+            <div class="service-head-main">
+              <div class="service-top">
+                <span class="service-num en">11</span>
+                <span class="service-cat">コンサル業界への転職</span>
+                <span class="service-type">コンサル特化エージェント</span>
+              </div>
+              <h3 class="service-name">MyVision</h3>
+            </div>
+            <div class="service-ages" aria-label="対応年代"><span class="age-badge">20代</span><span class="age-badge">30代</span></div>
           </div>
-          <h3 class="service-name">AXIS Agent</h3>
-          <p class="service-target"><span>向いている人</span>ITエンジニアや企画・財務などの経験を活かして、コンサルティングファームを目指したい人</p>
-          <p class="service-area"><span>対象エリア</span>国内</p>
-          <div class="pills"><span class="pill">コンサル業界</span><span class="pill">IT・Web業界</span><span class="pill">ハイクラス・管理職</span><span class="pill">担当者に相談しながら進める</span><span class="pill pill-age">20代・30代・40代</span></div>
-          <div class="sub">公開されている主な特徴</div>
-          <ul class="list"><li>総合系コンサルティングファームへの転職支援に強い</li><li>コンサル業界とのつながりを活かした独自求人を保有</li><li>ITエンジニア、経営企画・事業企画、財務・会計など幅広い経験者が対象</li><li>学歴・年齢などの利用制限はないとされている</li></ul>
-          <div class="sub sub-warn">注意しておきたい点</div><ul class="list list-warn"><li>主なターゲットは20代〜30代のハイクラス層です</li><li>フリーコンサル向けの窓口は別サービスです</li></ul>
-          <span class="cta cta-off">公式サイトへのリンクは準備中です</span>
+
+          <div class="service-grid">
+            <div class="service-col-left">
+              <div class="service-target">
+                <span class="target-label">こんな人に向いています</span>
+                <p>コンサル業界は未経験だけれど、これまでの経験を活かして挑戦したい20代後半〜30代</p>
+              </div>
+              <div class="service-area"><svg class="ic-inline" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span class="meta-k">対象エリア</span><span class="meta-v">国内（オンライン）</span></div>
+              <div class="pills"><span class="pill">コンサル業界</span><span class="pill">未経験からの挑戦に対応</span><span class="pill">書類・面接対策が手厚い</span><span class="pill">担当者に相談しながら進める</span></div>
+            </div>
+
+            <div class="service-col-right">
+              <div class="strength-box">
+                <div class="sub">公開されている主な特徴</div>
+                <ul class="list"><li><svg class="ic-bullet" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>外資系・国内の人気コンサルティングファームへの転職支援に特化</span></li><li><svg class="ic-bullet" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>利用者の多くがコンサル業界未経験からの挑戦</span></li><li><svg class="ic-bullet" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>元コンサルタントを相手にした模擬面接・ケース面接対策を無料で何度も練習できる</span></li><li><svg class="ic-bullet" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>非公開求人を含め、経験に合わせて求人を提案</span></li></ul>
+              </div>
+              <div class="caution-box"><div class="sub sub-warn">事前に知っておきたい点</div><ul class="list list-warn"><li><svg class="ic-bullet" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span>対象は24歳〜39歳とされています</span></li></ul></div>
+            </div>
+          </div>
+
+          <div class="service-foot">
+            <div class="service-foot-cta">
+              <div class="cta-micro cta-micro-muted">※ 提携手続き完了後に公式リンクを掲載予定です</div>
+              <span class="cta cta-off"><span class="cta-dot" aria-hidden="true"></span>公式リンクは現在準備中です</span>
+            </div>
+            <a class="back-compare" href="#compare">一覧比較へ戻る ↑</a>
+          </div>
           
         </article>
-        <article class="service filterable" id="lhh" data-cat="high_class" data-ages="30s 40s">
-          <div class="service-top">
-            <span class="service-cat">管理職・ハイクラス転職</span><span class="service-type">ハイクラス向けエージェント</span>
+        <article class="service filterable" id="axis-agent" data-cat="consulting" data-ages="20s 30s 40s" data-tags="consulting it highclass consult">
+          <div class="service-head">
+            <div class="service-head-main">
+              <div class="service-top">
+                <span class="service-num en">12</span>
+                <span class="service-cat">コンサル業界への転職</span>
+                <span class="service-type">コンサル・IT特化エージェント</span>
+              </div>
+              <h3 class="service-name">AXIS Agent</h3>
+            </div>
+            <div class="service-ages" aria-label="対応年代"><span class="age-badge">20代</span><span class="age-badge">30代</span><span class="age-badge">40代</span></div>
           </div>
-          <h3 class="service-name">LHH転職エージェント</h3>
-          <p class="service-target"><span>向いている人</span>年収600万円以上で、年収以外の条件にもこだわって次のキャリアを選びたい人</p>
-          <p class="service-area"><span>対象エリア</span>首都圏・関西・東海</p>
-          <div class="pills"><span class="pill">ハイクラス・管理職</span><span class="pill">年収アップを目指す支援</span><span class="pill">担当者に相談しながら進める</span><span class="pill">幅広い業界・職種</span><span class="pill pill-age">30代・40代</span></div>
-          <div class="sub">公開されている主な特徴</div>
-          <ul class="list"><li>人材サービスのアデコグループが運営</li><li>各職種に詳しいコンサルタントが担当</li><li>同じコンサルタントが企業と求職者の両方を担当する仕組み</li><li>グローバルネットワークを活かした求人</li></ul>
-          <div class="sub sub-warn">注意しておきたい点</div><ul class="list list-warn"><li>現年収600万円以上の人が主な対象です</li><li>事務・販売・サービス系の職種経験のみの場合は対象外とされています</li></ul>
-          <span class="cta cta-off">公式サイトへのリンクは準備中です</span>
+
+          <div class="service-grid">
+            <div class="service-col-left">
+              <div class="service-target">
+                <span class="target-label">こんな人に向いています</span>
+                <p>ITエンジニアや企画・財務などの経験を活かして、コンサルティングファームを目指したい人</p>
+              </div>
+              <div class="service-area"><svg class="ic-inline" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span class="meta-k">対象エリア</span><span class="meta-v">国内</span></div>
+              <div class="pills"><span class="pill">コンサル業界</span><span class="pill">IT・Web業界</span><span class="pill">ハイクラス・管理職</span><span class="pill">担当者に相談しながら進める</span></div>
+            </div>
+
+            <div class="service-col-right">
+              <div class="strength-box">
+                <div class="sub">公開されている主な特徴</div>
+                <ul class="list"><li><svg class="ic-bullet" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>総合系コンサルティングファームへの転職支援に強い</span></li><li><svg class="ic-bullet" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>コンサル業界とのつながりを活かした独自求人を保有</span></li><li><svg class="ic-bullet" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>ITエンジニア、経営企画・事業企画、財務・会計など幅広い経験者が対象</span></li><li><svg class="ic-bullet" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>学歴・年齢などの利用制限はないとされている</span></li></ul>
+              </div>
+              <div class="caution-box"><div class="sub sub-warn">事前に知っておきたい点</div><ul class="list list-warn"><li><svg class="ic-bullet" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span>主なターゲットは20代〜30代のハイクラス層です</span></li><li><svg class="ic-bullet" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span>フリーコンサル向けの窓口は別サービスです</span></li></ul></div>
+            </div>
+          </div>
+
+          <div class="service-foot">
+            <div class="service-foot-cta">
+              <div class="cta-micro cta-micro-muted">※ 提携手続き完了後に公式リンクを掲載予定です</div>
+              <span class="cta cta-off"><span class="cta-dot" aria-hidden="true"></span>公式リンクは現在準備中です</span>
+            </div>
+            <a class="back-compare" href="#compare">一覧比較へ戻る ↑</a>
+          </div>
           
         </article>
-        <article class="service filterable" id="careerticket" data-cat="first_change" data-ages="20s 30s">
-          <div class="service-top">
-            <span class="service-cat">初めての転職・未経験職種</span><span class="service-type">成長企業特化エージェント</span>
+        <article class="service filterable" id="lhh" data-cat="high_class" data-ages="30s 40s" data-tags="highclass salary consult broad">
+          <div class="service-head">
+            <div class="service-head-main">
+              <div class="service-top">
+                <span class="service-num en">13</span>
+                <span class="service-cat">管理職・ハイクラス転職</span>
+                <span class="service-type">ハイクラス向けエージェント</span>
+              </div>
+              <h3 class="service-name">LHH転職エージェント</h3>
+            </div>
+            <div class="service-ages" aria-label="対応年代"><span class="age-badge">30代</span><span class="age-badge">40代</span></div>
           </div>
-          <h3 class="service-name">キャリアチケット転職エージェント</h3>
-          <p class="service-target"><span>向いている人</span>若手のうちから裁量のある成長企業で、市場価値を高めたい人</p>
-          <p class="service-area"><span>対象エリア</span>東京・神奈川・千葉・埼玉</p>
-          <div class="pills"><span class="pill">成長企業・ベンチャー</span><span class="pill">キャリアの棚卸し・設計から相談</span><span class="pill">担当者に相談しながら進める</span><span class="pill">書類・面接対策が手厚い</span><span class="pill pill-age">20代・30代</span></div>
-          <div class="sub">公開されている主な特徴</div>
-          <ul class="list"><li>IT・人材・コンサルなど成長業界の、若手が活躍できる企業を厳選</li><li>目先の転職だけでなく、中長期のキャリアプランを一緒に言語化</li><li>紹介先企業と日常的に情報交換しているアドバイザーが選考対策</li></ul>
-          <div class="sub sub-warn">注意しておきたい点</div><ul class="list list-warn"><li>対象は大卒以上・22歳〜34歳で、正社員転職を考えている人です</li><li>首都圏（1都3県）が対象エリアです</li></ul>
-          <span class="cta cta-off">公式サイトへのリンクは準備中です</span>
+
+          <div class="service-grid">
+            <div class="service-col-left">
+              <div class="service-target">
+                <span class="target-label">こんな人に向いています</span>
+                <p>年収600万円以上で、年収以外の条件にもこだわって次のキャリアを選びたい人</p>
+              </div>
+              <div class="service-area"><svg class="ic-inline" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span class="meta-k">対象エリア</span><span class="meta-v">首都圏・関西・東海</span></div>
+              <div class="pills"><span class="pill">ハイクラス・管理職</span><span class="pill">年収アップを目指す支援</span><span class="pill">担当者に相談しながら進める</span><span class="pill">幅広い業界・職種</span></div>
+            </div>
+
+            <div class="service-col-right">
+              <div class="strength-box">
+                <div class="sub">公開されている主な特徴</div>
+                <ul class="list"><li><svg class="ic-bullet" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>人材サービスのアデコグループが運営</span></li><li><svg class="ic-bullet" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>各職種に詳しいコンサルタントが担当</span></li><li><svg class="ic-bullet" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>同じコンサルタントが企業と求職者の両方を担当する仕組み</span></li><li><svg class="ic-bullet" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>グローバルネットワークを活かした求人</span></li></ul>
+              </div>
+              <div class="caution-box"><div class="sub sub-warn">事前に知っておきたい点</div><ul class="list list-warn"><li><svg class="ic-bullet" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span>現年収600万円以上の人が主な対象です</span></li><li><svg class="ic-bullet" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span>事務・販売・サービス系の職種経験のみの場合は対象外とされています</span></li></ul></div>
+            </div>
+          </div>
+
+          <div class="service-foot">
+            <div class="service-foot-cta">
+              <div class="cta-micro cta-micro-muted">※ 提携手続き完了後に公式リンクを掲載予定です</div>
+              <span class="cta cta-off"><span class="cta-dot" aria-hidden="true"></span>公式リンクは現在準備中です</span>
+            </div>
+            <a class="back-compare" href="#compare">一覧比較へ戻る ↑</a>
+          </div>
+          
+        </article>
+        <article class="service filterable" id="careerticket" data-cat="first_change" data-ages="20s 30s" data-tags="growth coaching consult prep">
+          <div class="service-head">
+            <div class="service-head-main">
+              <div class="service-top">
+                <span class="service-num en">14</span>
+                <span class="service-cat">初めての転職・未経験職種</span>
+                <span class="service-type">成長企業特化エージェント</span>
+              </div>
+              <h3 class="service-name">キャリアチケット転職エージェント</h3>
+            </div>
+            <div class="service-ages" aria-label="対応年代"><span class="age-badge">20代</span><span class="age-badge">30代</span></div>
+          </div>
+
+          <div class="service-grid">
+            <div class="service-col-left">
+              <div class="service-target">
+                <span class="target-label">こんな人に向いています</span>
+                <p>若手のうちから裁量のある成長企業で、市場価値を高めたい人</p>
+              </div>
+              <div class="service-area"><svg class="ic-inline" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span class="meta-k">対象エリア</span><span class="meta-v">東京・神奈川・千葉・埼玉</span></div>
+              <div class="pills"><span class="pill">成長企業・ベンチャー</span><span class="pill">キャリアの棚卸し・設計から相談</span><span class="pill">担当者に相談しながら進める</span><span class="pill">書類・面接対策が手厚い</span></div>
+            </div>
+
+            <div class="service-col-right">
+              <div class="strength-box">
+                <div class="sub">公開されている主な特徴</div>
+                <ul class="list"><li><svg class="ic-bullet" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>IT・人材・コンサルなど成長業界の、若手が活躍できる企業を厳選</span></li><li><svg class="ic-bullet" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>目先の転職だけでなく、中長期のキャリアプランを一緒に言語化</span></li><li><svg class="ic-bullet" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>紹介先企業と日常的に情報交換しているアドバイザーが選考対策</span></li></ul>
+              </div>
+              <div class="caution-box"><div class="sub sub-warn">事前に知っておきたい点</div><ul class="list list-warn"><li><svg class="ic-bullet" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span>対象は大卒以上・22歳〜34歳で、正社員転職を考えている人です</span></li><li><svg class="ic-bullet" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span>首都圏（1都3県）が対象エリアです</span></li></ul></div>
+            </div>
+          </div>
+
+          <div class="service-foot">
+            <div class="service-foot-cta">
+              <div class="cta-micro cta-micro-muted">※ 提携手続き完了後に公式リンクを掲載予定です</div>
+              <span class="cta cta-off"><span class="cta-dot" aria-hidden="true"></span>公式リンクは現在準備中です</span>
+            </div>
+            <a class="back-compare" href="#compare">一覧比較へ戻る ↑</a>
+          </div>
           
         </article>
       </div>
-      <div class="empty" id="emptyState">この条件に合うサービスはまだ掲載していません。条件を変えてお試しください。</div>
+      <div class="empty" id="emptyState">
+        <div>この条件に合うサービスはまだ掲載していません。条件を変えてお試しください。</div>
+        <button type="button" class="empty-btn" id="emptyReset">すべての条件をリセットする</button>
+      </div>
     </section>
 
 
-    <footer>
-      <h2>広告について</h2>
-      <p>当ページはアフィリエイトプログラムを利用しており、掲載リンク経由でサービスに登録・利用があった場合、運営者が報酬を受け取ることがあります。掲載順や診断結果は報酬額で決めていません。</p>
-      <h2>掲載情報・診断について</h2>
-      <p>各サービスの特徴は、公式サイト等で公開されている情報をもとに整理したものです。診断結果は回答内容と公開情報の相性を目安として示すもので、内定・年収アップ等の結果を保証するものではありません。最新の条件は必ず公式サイトでご確認ください。</p>
-      <p class="en">Last updated 2026.12.10</p>
+    <footer id="siteFooter">
+      <div class="footer-grid">
+        <div>
+          <h2>広告について</h2>
+          <p>当ページはアフィリエイトプログラムを利用しており、掲載リンク経由でサービスに登録・利用があった場合、運営者が報酬を受け取ることがあります。掲載順や診断結果は報酬額で決めていません。</p>
+        </div>
+        <div>
+          <h2>掲載情報・診断について</h2>
+          <p>各サービスの特徴は、公式サイト等で公開されている情報をもとに整理したものです。診断結果は回答内容と公開情報の相性を目安として示すもので、内定・年収アップ等の結果を保証するものではありません。最新の条件は必ず公式サイトでご確認ください。</p>
+        </div>
+      </div>
+      <p class="footer-updated en">Last updated 2026.12.10</p>
     </footer>
   </main>
 
-  <a class="fab" id="fab" href="#diagnosis">おすすめ診断 →</a>
+  <a class="fab hide" id="fab" href="#diagnosis">
+    <span>30秒おすすめ診断</span>
+    <svg class="ic-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+  </a>
 
   <script>
   (function () {
     "use strict";
-    var DATA = {"questions": [{"id": "age", "text": "いまの年代は？", "options": [{"value": "20s", "label": "20代", "weights": {"age": "20s"}}, {"value": "30s", "label": "30代", "weights": {"age": "30s"}}, {"value": "40s", "label": "40代以上", "weights": {"age": "40s"}}]}, {"id": "goal", "text": "転職でいちばん叶えたいことは？", "options": [{"value": "salary", "label": "年収を上げたい", "weights": {"tags": {"salary": 3}, "categories": {"career_up": 1}}}, {"value": "challenge", "label": "未経験の業界・職種に挑戦したい", "weights": {"tags": {"inexperienced": 4}}}, {"value": "stepup", "label": "経験を活かして、より上のポジションへ", "weights": {"tags": {"highclass": 3, "engineer": 2, "consulting": 1}}}, {"value": "sort", "label": "まずは自分の強みや方向性を整理したい", "weights": {"tags": {"coaching": 4}}}]}, {"id": "field", "text": "興味のある分野は？", "options": [{"value": "it", "label": "IT・Web業界", "weights": {"tags": {"it": 3}, "categories": {"it_web": 1}}}, {"value": "consulting", "label": "コンサル業界", "weights": {"tags": {"consulting": 4}}}, {"value": "sales", "label": "営業職", "weights": {"tags": {"sales": 4}}}, {"value": "growth", "label": "成長企業・ベンチャー", "weights": {"tags": {"growth": 4}}}, {"value": "undecided", "label": "まだ決めていない・幅広く見たい", "weights": {"tags": {"broad": 3, "coaching": 1}}}]}, {"id": "job", "text": "いまの仕事に近いのは？", "options": [{"value": "sales", "label": "営業・販売・接客", "weights": {"tags": {"sales": 1}}}, {"value": "engineer", "label": "エンジニア・クリエイター", "weights": {"tags": {"engineer": 4, "it": 1}}}, {"value": "office", "label": "企画・事務・管理部門", "weights": {"tags": {"broad": 1, "consulting": 1}}}, {"value": "other", "label": "その他", "weights": {}}]}, {"id": "income", "text": "いまの年収は？", "options": [{"value": "under400", "label": "400万円未満", "weights": {}}, {"value": "400_600", "label": "400〜600万円", "weights": {}}, {"value": "over600", "label": "600万円以上", "weights": {"tags": {"highclass": 2}}}]}, {"id": "style", "text": "転職活動はどう進めたい？", "options": [{"value": "consult", "label": "プロに相談しながら進めたい", "weights": {"tags": {"consult": 2, "prep": 1}}}, {"value": "line", "label": "LINEで気軽に相談したい", "weights": {"tags": {"line": 3, "consult": 1}}}, {"value": "scout", "label": "スカウトを待ちながら自分のペースで", "weights": {"tags": {"scout": 4}}}, {"value": "self", "label": "口コミや情報を見て自分で調べたい", "weights": {"tags": {"self_search": 4}}}]}], "offers": [{"anchor": "adecco", "name": "アデコの転職支援サービス", "category_id": "career_up", "category_label": "年収アップ・キャリアアップ", "age_groups": ["20s", "30s", "40s"], "tags": ["consult", "broad", "prep"], "target": "自分に合った進め方が分からない人、忙しくて転職活動の時間が取りにくい人", "type": "総合型エージェント", "area": "全国（オンライン面談）", "exclude": [], "url": null, "dummy": false}, {"anchor": "anna", "name": "ANNA", "category_id": "career_up", "category_label": "年収アップ・キャリアアップ", "age_groups": ["20s", "30s"], "tags": ["coaching", "consult", "growth", "salary", "broad"], "target": "成果は出ているけれど「このままで市場価値が上がるのか」と迷っている20代〜30代前半", "type": "キャリア設計型エージェント", "area": "東京・神奈川・千葉・埼玉・大阪・兵庫・京都・愛知・福岡", "exclude": [], "url": null, "dummy": false}, {"anchor": "carinavi", "name": "キャリナビ", "category_id": "career_up", "category_label": "年収アップ・キャリアアップ", "age_groups": ["20s", "30s"], "tags": ["coaching", "salary", "line", "consult", "prep"], "target": "「今の年収のままでいいのか」と感じていて、自分の強みをうまく言葉にできない20代〜30代", "type": "無料キャリアコーチング", "area": "オンライン（全国）", "exclude": [], "url": null, "dummy": false}, {"anchor": "onecareer", "name": "ワンキャリア転職", "category_id": "career_up", "category_label": "年収アップ・キャリアアップ", "age_groups": ["20s", "30s"], "tags": ["self_search", "consult", "broad"], "target": "企業のリアルな情報を自分で調べてから動きたい20代〜30代", "type": "口コミ・選考情報＋エージェント", "area": "国内（オンライン）", "exclude": [], "url": null, "dummy": false}, {"anchor": "hape-agent", "name": "hape Agent", "category_id": "sales", "category_label": "営業職の転職", "age_groups": ["20s", "30s"], "tags": ["sales", "consult", "prep", "inexperienced"], "target": "営業職として、もっと条件の良い会社に移りたい20代〜30代前半", "type": "営業職特化エージェント", "area": "関東・関西・東海の主要都市、福岡・熊本", "exclude": [{"age": ["30s", "40s"], "job": ["engineer", "office", "other"]}, {"age": ["40s"]}], "url": null, "dummy": false}, {"anchor": "mikke", "name": "Mikke", "category_id": "it_web", "category_label": "IT・Web業界への転職", "age_groups": ["20s", "30s"], "tags": ["it", "sales", "inexperienced", "prep", "remote", "consult"], "target": "営業経験を活かしてIT・SaaS業界（インサイドセールス・フィールドセールス・カスタマーサクセス）に移りたい人", "type": "IT・SaaS営業特化エージェント", "area": "東京・神奈川・埼玉・千葉・大阪", "exclude": [{"age": ["40s"]}], "url": null, "dummy": false}, {"anchor": "levtech-career", "name": "レバテックキャリア", "category_id": "it_web", "category_label": "IT・Web業界への転職", "age_groups": ["20s", "30s", "40s"], "tags": ["it", "engineer", "consult", "prep", "line"], "target": "ITエンジニア・クリエイターとしての経験を活かして、条件の良い会社に移りたい人", "type": "ITエンジニア特化エージェント", "area": "関東・関西・東海・福岡", "exclude": [{"job": ["sales", "office", "other"]}], "url": null, "dummy": false}, {"anchor": "levtech-direct", "name": "レバテックダイレクト", "category_id": "it_web", "category_label": "IT・Web業界への転職", "age_groups": ["20s", "30s", "40s"], "tags": ["it", "engineer", "scout", "remote"], "target": "ITエンジニア・クリエイターで、まずはスカウトを受けて市場価値を知りたい人", "type": "IT・Webスカウト型", "area": "国内", "exclude": [{"job": ["sales", "office", "other"]}], "url": null, "dummy": false}, {"anchor": "unison-career", "name": "ユニゾンキャリア転職", "category_id": "it_web", "category_label": "IT・Web業界への転職", "age_groups": ["20s"], "tags": ["it", "inexperienced", "prep", "line", "consult"], "target": "未経験からIT・Web業界を目指したい20代", "type": "IT・Web特化エージェント（20代向け）", "area": "希望勤務地が東京・神奈川・埼玉・千葉・大阪", "exclude": [{"age": ["30s", "40s"]}], "url": null, "dummy": false}, {"anchor": "myvision", "name": "MyVision", "category_id": "consulting", "category_label": "コンサル業界への転職", "age_groups": ["20s", "30s"], "tags": ["consulting", "inexperienced", "prep", "consult"], "target": "コンサル業界は未経験だけれど、これまでの経験を活かして挑戦したい20代後半〜30代", "type": "コンサル特化エージェント", "area": "国内（オンライン）", "exclude": [{"age": ["40s"]}], "url": null, "dummy": false}, {"anchor": "axis-agent", "name": "AXIS Agent", "category_id": "consulting", "category_label": "コンサル業界への転職", "age_groups": ["20s", "30s", "40s"], "tags": ["consulting", "it", "highclass", "consult"], "target": "ITエンジニアや企画・財務などの経験を活かして、コンサルティングファームを目指したい人", "type": "コンサル・IT特化エージェント", "area": "国内", "exclude": [{"income": ["under400"]}, {"job": ["sales", "other"], "field": ["it", "sales", "growth", "undecided"]}], "url": null, "dummy": false}, {"anchor": "lhh", "name": "LHH転職エージェント", "category_id": "high_class", "category_label": "管理職・ハイクラス転職", "age_groups": ["30s", "40s"], "tags": ["highclass", "salary", "consult", "broad"], "target": "年収600万円以上で、年収以外の条件にもこだわって次のキャリアを選びたい人", "type": "ハイクラス向けエージェント", "area": "首都圏・関西・東海", "exclude": [{"income": ["under400", "400_600"]}], "url": null, "dummy": false}, {"anchor": "careerticket", "name": "キャリアチケット転職エージェント", "category_id": "first_change", "category_label": "初めての転職・未経験職種", "age_groups": ["20s", "30s"], "tags": ["growth", "coaching", "consult", "prep"], "target": "若手のうちから裁量のある成長企業で、市場価値を高めたい人", "type": "成長企業特化エージェント", "area": "東京・神奈川・千葉・埼玉", "exclude": [{"age": ["40s"]}], "url": null, "dummy": false}], "ageLabels": {"20s": "20代", "30s": "30代", "40s": "40代"}, "tagLabels": {"consult": "担当者に相談しながら進める", "coaching": "キャリアの棚卸し・設計から相談", "scout": "企業からスカウトが届く", "self_search": "口コミ・選考情報を自分で調べられる", "line": "LINEで相談できる", "prep": "書類・面接対策が手厚い", "inexperienced": "未経験からの挑戦に対応", "engineer": "エンジニア経験を活かす", "it": "IT・Web業界", "sales": "営業職", "consulting": "コンサル業界", "growth": "成長企業・ベンチャー", "highclass": "ハイクラス・管理職", "salary": "年収アップを目指す支援", "broad": "幅広い業界・職種", "remote": "リモート可の求人も扱う"}, "catLabels": {"career_up": "年収アップ・キャリアアップ", "first_change": "初めての転職・未経験職種", "it_web": "IT・Web業界への転職", "work_style": "働き方改善（残業・リモート・両立）", "high_class": "管理職・ハイクラス転職", "sales": "営業職の転職", "consulting": "コンサル業界への転職"}};
+    var DATA = {"questions": [{"id": "age", "text": "いまの年代は？", "options": [{"value": "20s", "label": "20代", "weights": {"age": "20s"}}, {"value": "30s", "label": "30代", "weights": {"age": "30s"}}, {"value": "40s", "label": "40代以上", "weights": {"age": "40s"}}]}, {"id": "goal", "text": "転職でいちばん叶えたいことは？", "options": [{"value": "salary", "label": "年収を上げたい", "weights": {"tags": {"salary": 3}, "categories": {"career_up": 1}}}, {"value": "challenge", "label": "未経験の業界・職種に挑戦したい", "weights": {"tags": {"inexperienced": 4}}}, {"value": "stepup", "label": "経験を活かして、より上のポジションへ", "weights": {"tags": {"highclass": 3, "engineer": 2, "consulting": 1}}}, {"value": "sort", "label": "まずは自分の強みや方向性を整理したい", "weights": {"tags": {"coaching": 4}}}]}, {"id": "field", "text": "興味のある分野は？", "options": [{"value": "it", "label": "IT・Web業界", "weights": {"tags": {"it": 3}, "categories": {"it_web": 1}}}, {"value": "consulting", "label": "コンサル業界", "weights": {"tags": {"consulting": 4}}}, {"value": "sales", "label": "営業職", "weights": {"tags": {"sales": 4}}}, {"value": "growth", "label": "成長企業・ベンチャー", "weights": {"tags": {"growth": 4}}}, {"value": "undecided", "label": "まだ決めていない・幅広く見たい", "weights": {"tags": {"broad": 3, "major": 1, "coaching": 1}}}]}, {"id": "job", "text": "いまの仕事に近いのは？", "options": [{"value": "sales", "label": "営業・販売・接客", "weights": {"tags": {"sales": 1}}}, {"value": "engineer", "label": "エンジニア・クリエイター", "weights": {"tags": {"engineer": 4, "it": 1}}}, {"value": "office", "label": "企画・事務・管理部門", "weights": {"tags": {"broad": 1, "consulting": 1}}}, {"value": "other", "label": "その他", "weights": {}}]}, {"id": "income", "text": "いまの年収は？", "options": [{"value": "under400", "label": "400万円未満", "weights": {}}, {"value": "400_600", "label": "400〜600万円", "weights": {}}, {"value": "over600", "label": "600万円以上", "weights": {"tags": {"highclass": 2}}}]}, {"id": "style", "text": "転職活動はどう進めたい？", "options": [{"value": "consult", "label": "プロに相談しながら進めたい", "weights": {"tags": {"consult": 2, "prep": 1}}}, {"value": "line", "label": "LINEで気軽に相談したい", "weights": {"tags": {"line": 3, "consult": 1}}}, {"value": "scout", "label": "スカウトを待ちながら自分のペースで", "weights": {"tags": {"scout": 4}}}, {"value": "self", "label": "口コミや情報を見て自分で調べたい", "weights": {"tags": {"self_search": 4}}}]}], "offers": [{"anchor": "adecco", "name": "アデコの転職支援サービス", "category_id": "career_up", "category_label": "年収アップ・キャリアアップ", "age_groups": ["20s", "30s", "40s"], "tags": ["consult", "broad", "prep"], "target": "自分に合った進め方が分からない人、忙しくて転職活動の時間が取りにくい人", "type": "総合型エージェント", "area": "全国（オンライン面談）", "strengths": ["営業・IT・事務など、幅広い職種の求人を扱う総合型", "専任コンサルタントがオンラインで個別面談し、書類準備から面接対策まで伴走"], "exclude": [], "url": null, "dummy": false}, {"anchor": "recruit-agent", "name": "リクルートエージェント", "category_id": "career_up", "category_label": "年収アップ・キャリアアップ", "age_groups": ["20s", "30s", "40s"], "tags": ["major", "consult", "broad", "prep"], "target": "まずは大手で幅広く求人を見てみたい人、業界や職種をまだ絞りきれていない人", "type": "大手総合型エージェント", "area": "全国", "strengths": ["一般に公開されている求人に加えて、非公開求人も紹介してもらえる", "各業界・職種に詳しいキャリアアドバイザーが、希望やスキルに合う求人を選んで紹介"], "exclude": [], "url": null, "dummy": false}, {"anchor": "anna", "name": "ANNA", "category_id": "career_up", "category_label": "年収アップ・キャリアアップ", "age_groups": ["20s", "30s"], "tags": ["coaching", "consult", "growth", "salary", "broad"], "target": "成果は出ているけれど「このままで市場価値が上がるのか」と迷っている20代〜30代前半", "type": "キャリア設計型エージェント", "area": "東京・神奈川・千葉・埼玉・大阪・兵庫・京都・愛知・福岡", "strengths": ["3年後・5年後から逆算したキャリア設計を無料で相談できる", "コンサル・IT/SaaSなど成長産業を中心に、業界・職種を横断して比較提案"], "exclude": [], "url": null, "dummy": false}, {"anchor": "carinavi", "name": "キャリナビ", "category_id": "career_up", "category_label": "年収アップ・キャリアアップ", "age_groups": ["20s", "30s"], "tags": ["coaching", "salary", "line", "consult", "prep"], "target": "「今の年収のままでいいのか」と感じていて、自分の強みをうまく言葉にできない20代〜30代", "type": "無料キャリアコーチング", "area": "オンライン（全国）", "strengths": ["最後まで無料のキャリアコーチング（途中から有料にならないと明記）", "専属コーチが強みの言語化から求人提案・面接対策・条件交渉まで伴走"], "exclude": [], "url": null, "dummy": false}, {"anchor": "onecareer", "name": "ワンキャリア転職", "category_id": "career_up", "category_label": "年収アップ・キャリアアップ", "age_groups": ["20s", "30s"], "tags": ["self_search", "consult", "broad"], "target": "企業のリアルな情報を自分で調べてから動きたい20代〜30代", "type": "口コミ・選考情報＋エージェント", "area": "国内（オンライン）", "strengths": ["選考体験談・企業の口コミ・転職時の年収変化などを無料で閲覧できる", "投稿内容は目視の審査を通ったものだけを掲載"], "exclude": [], "url": null, "dummy": false}, {"anchor": "hape-agent", "name": "hape Agent", "category_id": "sales", "category_label": "営業職の転職", "age_groups": ["20s", "30s"], "tags": ["sales", "consult", "prep", "inexperienced"], "target": "営業職として、もっと条件の良い会社に移りたい20代〜30代前半", "type": "営業職特化エージェント", "area": "関東・関西・東海の主要都市、福岡・熊本", "strengths": ["20代・30代向けの営業職に特化した転職エージェント", "営業職の求人を幅広く扱い、非公開求人もある"], "exclude": [{"age": ["30s", "40s"], "job": ["engineer", "office", "other"]}, {"age": ["40s"]}], "url": null, "dummy": false}, {"anchor": "mikke", "name": "Mikke", "category_id": "it_web", "category_label": "IT・Web業界への転職", "age_groups": ["20s", "30s"], "tags": ["it", "sales", "inexperienced", "prep", "remote", "consult"], "target": "営業経験を活かしてIT・SaaS業界（インサイドセールス・フィールドセールス・カスタマーサクセス）に移りたい人", "type": "IT・SaaS営業特化エージェント", "area": "東京・神奈川・埼玉・千葉・大阪", "strengths": ["IT・SaaS業界の営業系職種（IS・FS・CS）に特化", "異業種・未経験からのキャリアチェンジも支援"], "exclude": [{"age": ["40s"]}], "url": null, "dummy": false}, {"anchor": "levtech-career", "name": "レバテックキャリア", "category_id": "it_web", "category_label": "IT・Web業界への転職", "age_groups": ["20s", "30s", "40s"], "tags": ["it", "engineer", "consult", "prep", "line"], "target": "ITエンジニア・クリエイターとしての経験を活かして、条件の良い会社に移りたい人", "type": "ITエンジニア特化エージェント", "area": "関東・関西・東海・福岡", "strengths": ["IT・Web業界に特化した転職エージェント", "企業へのヒアリングをもとに、求人票だけでは分からない現場の情報を提供"], "exclude": [{"job": ["sales", "office", "other"]}], "url": null, "dummy": false}, {"anchor": "levtech-direct", "name": "レバテックダイレクト", "category_id": "it_web", "category_label": "IT・Web業界への転職", "age_groups": ["20s", "30s", "40s"], "tags": ["it", "engineer", "scout", "remote"], "target": "ITエンジニア・クリエイターで、まずはスカウトを受けて市場価値を知りたい人", "type": "IT・Webスカウト型", "area": "国内", "strengths": ["経験やスキルに興味を持ったIT・Web企業からスカウトが届く", "届くスカウトの多くが面談・面接確約で、書類選考を挟まずに進められる"], "exclude": [{"job": ["sales", "office", "other"]}], "url": null, "dummy": false}, {"anchor": "unison-career", "name": "ユニゾンキャリア転職", "category_id": "it_web", "category_label": "IT・Web業界への転職", "age_groups": ["20s"], "tags": ["it", "inexperienced", "prep", "line", "consult"], "target": "未経験からIT・Web業界を目指したい20代", "type": "IT・Web特化エージェント（20代向け）", "area": "希望勤務地が東京・神奈川・埼玉・千葉・大阪", "strengths": ["アドバイザー全員がIT業界に詳しく、職種や働き方の違いから説明してくれる", "求人企業へのヒアリングで、業務内容や身につくスキルを把握したうえで紹介"], "exclude": [{"age": ["30s", "40s"]}], "url": null, "dummy": false}, {"anchor": "myvision", "name": "MyVision", "category_id": "consulting", "category_label": "コンサル業界への転職", "age_groups": ["20s", "30s"], "tags": ["consulting", "inexperienced", "prep", "consult"], "target": "コンサル業界は未経験だけれど、これまでの経験を活かして挑戦したい20代後半〜30代", "type": "コンサル特化エージェント", "area": "国内（オンライン）", "strengths": ["外資系・国内の人気コンサルティングファームへの転職支援に特化", "利用者の多くがコンサル業界未経験からの挑戦"], "exclude": [{"age": ["40s"]}], "url": null, "dummy": false}, {"anchor": "axis-agent", "name": "AXIS Agent", "category_id": "consulting", "category_label": "コンサル業界への転職", "age_groups": ["20s", "30s", "40s"], "tags": ["consulting", "it", "highclass", "consult"], "target": "ITエンジニアや企画・財務などの経験を活かして、コンサルティングファームを目指したい人", "type": "コンサル・IT特化エージェント", "area": "国内", "strengths": ["総合系コンサルティングファームへの転職支援に強い", "コンサル業界とのつながりを活かした独自求人を保有"], "exclude": [{"income": ["under400"]}, {"job": ["sales", "other"], "field": ["it", "sales", "growth", "undecided"]}], "url": null, "dummy": false}, {"anchor": "lhh", "name": "LHH転職エージェント", "category_id": "high_class", "category_label": "管理職・ハイクラス転職", "age_groups": ["30s", "40s"], "tags": ["highclass", "salary", "consult", "broad"], "target": "年収600万円以上で、年収以外の条件にもこだわって次のキャリアを選びたい人", "type": "ハイクラス向けエージェント", "area": "首都圏・関西・東海", "strengths": ["人材サービスのアデコグループが運営", "各職種に詳しいコンサルタントが担当"], "exclude": [{"income": ["under400", "400_600"]}], "url": null, "dummy": false}, {"anchor": "careerticket", "name": "キャリアチケット転職エージェント", "category_id": "first_change", "category_label": "初めての転職・未経験職種", "age_groups": ["20s", "30s"], "tags": ["growth", "coaching", "consult", "prep"], "target": "若手のうちから裁量のある成長企業で、市場価値を高めたい人", "type": "成長企業特化エージェント", "area": "東京・神奈川・千葉・埼玉", "strengths": ["IT・人材・コンサルなど成長業界の、若手が活躍できる企業を厳選", "目先の転職だけでなく、中長期のキャリアプランを一緒に言語化"], "exclude": [{"age": ["40s"]}], "url": null, "dummy": false}], "ageLabels": {"20s": "20代", "30s": "30代", "40s": "40代"}, "tagLabels": {"consult": "担当者に相談しながら進める", "coaching": "キャリアの棚卸し・設計から相談", "scout": "企業からスカウトが届く", "self_search": "口コミ・選考情報を自分で調べられる", "line": "LINEで相談できる", "prep": "書類・面接対策が手厚い", "inexperienced": "未経験からの挑戦に対応", "engineer": "エンジニア経験を活かす", "it": "IT・Web業界", "sales": "営業職", "consulting": "コンサル業界", "growth": "成長企業・ベンチャー", "highclass": "ハイクラス・管理職", "salary": "年収アップを目指す支援", "broad": "幅広い業界・職種", "remote": "リモート可の求人も扱う", "major": "大手の総合型・求人が幅広い"}, "catLabels": {"career_up": "年収アップ・キャリアアップ", "first_change": "初めての転職・未経験職種", "it_web": "IT・Web業界への転職", "work_style": "働き方改善（残業・リモート・両立）", "high_class": "管理職・ハイクラス転職", "sales": "営業職の転職", "consulting": "コンサル業界への転職"}};
     var Q = DATA.questions;
     var answers = [];
     var card = document.getElementById("quizCard");
+
+    var ICONS = {
+      "20s": '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M6 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/></svg>',
+      "30s": '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>',
+      "40s": '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>',
+      "salary": '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 17 6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>',
+      "challenge": '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"/><path d="m16.2 7.8 2.9-2.9"/><path d="M18 12h4"/><path d="m16.2 16.2 2.9 2.9"/><path d="M12 18v4"/><path d="m4.9 19.1 2.9-2.9"/><path d="M2 12h4"/><path d="m4.9 4.9 2.9 2.9"/></svg>',
+      "stepup": '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>',
+      "sort": '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l2.5 2.5"/></svg>',
+      "it": '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8"/><path d="M12 16v4"/></svg>',
+      "consulting": '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14v4"/><path d="M12 10v8"/><path d="M17 6v12"/></svg>',
+      "sales": '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+      "growth": '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>',
+      "undecided": '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>',
+      "engineer": '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg>',
+      "office": '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>',
+      "consult": '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
+      "line": '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M12 18h.01"/></svg>',
+      "scout": '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>',
+      "self": '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>'
+    };
+    var DEFAULT_ICON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/></svg>';
 
     function esc(s) {
       return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
@@ -598,20 +2386,33 @@
       var i = answers.length;
       var q = Q[i];
       var pct = Math.round((i / Q.length) * 100);
+      var remain = Q.length - i;
+      var trail = answers.length
+        ? '<div class="picked-trail">' + answers.map(function (k, qi) {
+            return "<span>" + esc(Q[qi].options[k].label) + "</span>";
+          }).join("") + "</div>"
+        : "";
       var opts = q.options.map(function (o, k) {
-        return '<button type="button" class="q-option" data-k="' + k + '">' + esc(o.label) + "</button>";
+        var ic = ICONS[o.value] || DEFAULT_ICON;
+        return '<button type="button" class="q-option" data-k="' + k + '">' +
+          '<span class="q-opt-ic" aria-hidden="true">' + ic + "</span>" +
+          '<span class="q-opt-label">' + esc(o.label) + "</span>" +
+          '<span class="q-opt-go" aria-hidden="true">→</span></button>';
       }).join("");
       card.innerHTML =
+        '<div class="quiz-meta"><span class="q-step en">STEP ' + (i + 1) + " / " + Q.length + "</span>" +
+        '<span class="q-remain">あと' + remain + "問</span></div>" +
         '<div class="progress"><div class="progress-bar" style="width:' + pct + '%"></div></div>' +
-        '<div class="fade-in"><div class="q-step en">Q' + (i + 1) + " / " + Q.length + "</div>" +
+        trail +
+        '<div class="fade-in">' +
         '<h3 class="q-text">' + esc(q.text) + "</h3>" +
         '<div class="q-options">' + opts + "</div>" +
-        '<button type="button" class="q-back"' + (i === 0 ? " hidden" : "") + ">← 前の質問にもどる</button></div>";
+        '<div class="q-foot"><button type="button" class="q-back"' + (i === 0 ? " hidden" : "") + ">← 前の質問にもどる</button></div></div>";
       card.querySelectorAll(".q-option").forEach(function (btn) {
         btn.addEventListener("click", function () {
           btn.classList.add("picked");
           answers.push(Number(btn.dataset.k));
-          setTimeout(function () { answers.length >= Q.length ? renderResult() : renderQuestion(); }, 160);
+          setTimeout(function () { answers.length >= Q.length ? renderResult() : renderQuestion(); }, 150);
         });
       });
       card.querySelector(".q-back").addEventListener("click", function () { answers.pop(); renderQuestion(); });
@@ -654,7 +2455,6 @@
       var scored = DATA.offers.map(score).map(function (r, i) { r.order = i; return r; });
       var byScore = function (a, b) { return b.score - a.score || a.order - b.order; };
       var ranked = scored.filter(function (r) { return r.score > 0 && r.hits > 0; }).sort(byScore).slice(0, 3);
-      /* ぴったり合うものがないときは、年代に対応していて対象外にならないサービスを候補として出す */
       var loose = false;
       if (!ranked.length) {
         ranked = scored.filter(function (r) { return r.score > 0; }).sort(byScore).slice(0, 2);
@@ -663,26 +2463,43 @@
       var picked = answers.map(function (k, qi) { return "<span>" + esc(Q[qi].options[k].label) + "</span>"; }).join("");
       var list = ranked.map(function (r, idx) {
         var o = r.offer;
-        var cta = o.url
-          ? '<a class="cta" href="' + esc(o.url) + '" target="_blank" rel="sponsored noopener">公式サイトを見る<span class="cta-pr">PR</span></a>'
-          : (o.dummy ? '<span class="cta cta-off">ダミー案件（提携後に差し替え）</span>'
-                     : '<span class="cta cta-off">公式リンクは準備中です</span>');
+        var points = (o.strengths || []).length
+          ? '<ul class="rec-points">' + o.strengths.map(function (pt) { return "<li>" + esc(pt) + "</li>"; }).join("") + "</ul>"
+          : "";
+        var actionsHtml;
+        if (o.url) {
+          actionsHtml =
+            '<a class="cta cta-live" href="' + esc(o.url) + '" target="_blank" rel="sponsored noopener">' +
+            '<span class="cta-text">公式サイトで詳細を見る</span><span class="cta-pr">PR</span>' +
+            '<svg class="ic-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>' +
+            '<a class="rec-more" href="#' + esc(o.anchor) + '">特徴と注意点を見る</a>';
+        } else {
+          var statusText = o.dummy ? "ダミー案件（提携後に差し替え）" : "公式リンク準備中";
+          actionsHtml =
+            '<a class="rec-more rec-more-primary" href="#' + esc(o.anchor) + '">特徴と注意点を詳しく見る →</a>' +
+            '<span class="rec-status-pill">' + statusText + "</span>";
+        }
         return '<article class="rec' + (idx === 0 ? " top" : "") + '">' +
-          '<div class="rec-rank"><b>' + (idx + 1) + "</b>" + (idx === 0 ? "いちばん合いそう" : "こちらも候補") + "</div>" +
+          '<div class="rec-top-row">' +
+          '<div class="rec-rank"><b>' + (idx + 1) + "</b>" + (idx === 0 ? "いちばん合いそうな候補" : "あわせて比べたい候補") + "</div>" +
+          (o.type ? '<span class="rec-type">' + esc(o.type) + "</span>" : "") +
+          "</div>" +
           '<div class="rec-name">' + esc(o.name) + "</div>" +
-          (o.type ? '<div class="rec-type">' + esc(o.type) + (o.area ? "｜" + esc(o.area) : "") + "</div>" : "") +
+          (o.area ? '<div class="rec-area">対象エリア：' + esc(o.area) + "</div>" : "") +
           '<p class="rec-target">' + esc(o.target) + "</p>" +
+          points +
           '<div class="rec-reasons">' + r.reasons.slice(0, 4).map(function (t) { return "<span>" + esc(t) + "</span>"; }).join("") + "</div>" +
-          '<div class="rec-actions">' + cta + '<a class="rec-more" href="#' + esc(o.anchor) + '">特徴と注意点を見る</a></div>' +
+          '<div class="rec-actions">' + actionsHtml + "</div>" +
           "</article>";
       }).join("");
       if (!list) {
         list = '<div class="empty" style="display:block">回答に合うサービスはまだ掲載していません。比較表から条件を変えて探してみてください。</div>';
       }
       card.innerHTML =
+        '<div class="quiz-meta"><span class="q-step en">RESULT</span><span class="q-remain">診断完了</span></div>' +
         '<div class="progress"><div class="progress-bar" style="width:100%"></div></div>' +
-        '<div class="fade-in" style="margin-top:18px">' +
-        '<div class="result-head"><h3>あなたに合いそうな転職サービス</h3></div>' +
+        '<div class="fade-in">' +
+        '<div class="result-head"><h3>あなたに合いそうな転職サービス</h3><span class="result-badge">' + ranked.length + "件をピックアップ</span></div>" +
         '<div class="result-answers">' + picked + "</div>" +
         (loose ? '<p class="result-note" style="margin:0 0 12px">回答にぴったり合うサービスはまだ掲載していないため、年代に対応している幅広い相談先を表示しています。</p>' : "") +
         '<div class="result-list">' + list + "</div>" +
@@ -696,21 +2513,42 @@
     if (Q.length && DATA.offers.length) { renderQuestion(); }
     else { card.innerHTML = '<p class="result-note">診断は準備中です。</p>'; }
 
-    /* 比較表・カードのフィルタ */
-    var state = { cat: "all", age: "all" };
+    /* 比較表・カードのフィルタ（悩み × 年代 × こだわり条件） */
+    var state = { cat: "all", age: "all", tag: "all" };
     var items = document.querySelectorAll(".filterable");
     var services = document.querySelectorAll(".service");
     var empty = document.getElementById("emptyState");
+    var tableWrap = document.getElementById("compareTableWrap");
+    var hitCount = document.getElementById("hitCount");
+    var resetBtn = document.getElementById("filterReset");
+    var emptyResetBtn = document.getElementById("emptyReset");
+
     function applyFilter() {
       var visible = 0;
       items.forEach(function (el) {
         var okCat = state.cat === "all" || el.dataset.cat === state.cat;
         var okAge = state.age === "all" || (el.dataset.ages || "").split(" ").indexOf(state.age) !== -1;
-        el.hidden = !(okCat && okAge);
+        var okTag = state.tag === "all" || (el.dataset.tags || "").split(" ").indexOf(state.tag) !== -1;
+        el.hidden = !(okCat && okAge && okTag);
       });
       services.forEach(function (el) { if (!el.hidden) visible++; });
-      empty.style.display = visible ? "none" : "block";
+      if (hitCount) hitCount.textContent = String(visible);
+      var filtered = state.cat !== "all" || state.age !== "all" || state.tag !== "all";
+      if (resetBtn) resetBtn.hidden = !filtered;
+      if (tableWrap) tableWrap.style.display = visible ? "" : "none";
+      if (empty) empty.style.display = visible ? "none" : "block";
     }
+
+    function resetAllFilters() {
+      state.cat = "all";
+      state.age = "all";
+      state.tag = "all";
+      document.querySelectorAll(".chip").forEach(function (c) {
+        c.classList.toggle("active", c.dataset.value === "all");
+      });
+      applyFilter();
+    }
+
     document.querySelectorAll(".chip").forEach(function (chip) {
       chip.addEventListener("click", function () {
         var key = chip.dataset.filter;
@@ -720,18 +2558,30 @@
         applyFilter();
       });
     });
+    if (resetBtn) resetBtn.addEventListener("click", resetAllFilters);
+    if (emptyResetBtn) emptyResetBtn.addEventListener("click", resetAllFilters);
     applyFilter();
 
-    /* 診断エリアが見えている間は追従ボタンを隠す */
+    /* 診断エリアやフッターが見えている間は追従ボタンを隠して文字被りを防ぐ */
     var fab = document.getElementById("fab");
-    var target = document.getElementById("diagnosis");
+    var diagEl = document.getElementById("diagnosis");
+    var footerEl = document.getElementById("siteFooter");
     var diagVisible = false;
-    function updateFab() { fab.classList.toggle("hide", diagVisible || window.scrollY < 400); }
+    var footerVisible = false;
+    function updateFab() {
+      fab.classList.toggle("hide", diagVisible || footerVisible || window.scrollY < 460);
+    }
     if ("IntersectionObserver" in window) {
       new IntersectionObserver(function (entries) {
         diagVisible = entries[0].isIntersecting;
         updateFab();
-      }, { threshold: 0.1 }).observe(target);
+      }, { threshold: 0.08 }).observe(diagEl);
+      if (footerEl) {
+        new IntersectionObserver(function (entries) {
+          footerVisible = entries[0].isIntersecting;
+          updateFab();
+        }, { threshold: 0.01, rootMargin: "0px 0px 140px 0px" }).observe(footerEl);
+      }
     }
     window.addEventListener("scroll", updateFab, { passive: true });
     updateFab();

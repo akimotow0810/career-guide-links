@@ -3,7 +3,7 @@
     "name": "わきも｜元車営業→ITコンサル",
     "threads_handle": "@wakimo_consultant",
     "threads_url": "https://www.threads.com/@wakimo_consultant",
-    "tagline": "自動車営業9年→30歳で未経験SE→ITコンサル。遠回りした経験から、30代の転職で後悔しないための考え方を発信しています。",
+    "tagline": "自動車営業9年→30歳で未経験SE→ITコンサル。遠回りした経験から、転職で後悔しないための考え方を発信しています。",
     "tone": "落ち着いた等身大の口調。煽らず、断定しすぎず、読み手の状況に寄り添う。転職を無理に勧めず「今の職場に残る」選択肢も否定しない。",
     "real_experience_notes": [
       "新卒から約9年、自動車販売会社で営業職として働いた",
@@ -32,7 +32,7 @@
   },
   "site": {
     "url": "https://akimotow0810.github.io/career-guide-links/",
-    "title": "30代の転職、遠回りしないための比較メモ",
+    "title": "転職で遠回りしないための比較メモ",
     "description": "悩み別・年代別に転職エージェント／転職サービスの特徴を整理した比較まとめです。",
     "asp_names": [
       "A8.net",
@@ -123,6 +123,10 @@
     {
       "id": "remote",
       "label": "リモート可の求人も扱う"
+    },
+    {
+      "id": "major",
+      "label": "大手の総合型・求人が幅広い"
     }
   ],
   "diagnosis": {
@@ -251,6 +255,7 @@
             "weights": {
               "tags": {
                 "broad": 3,
+                "major": 1,
                 "coaching": 1
               }
             }
