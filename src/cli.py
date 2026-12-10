@@ -215,13 +215,14 @@ def cmd_pick_morning_topic(_args: argparse.Namespace) -> int:
         "persona": {
             "tone": persona.get("tone", ""),
             "real_experience_notes": persona.get("real_experience_notes", []),
+            "embellishment_policy": persona.get("embellishment_policy", {}),
             "max_chars": persona.get("max_chars", 480),
         },
         "draft_path": "data/morning_draft.txt",
         "rules": [
             "リンク・URL・サービス名は入れない（共感・気づきだけの投稿）",
             "200〜350文字程度、最大でも max_chars 以内",
-            "real_experience_notes にない個人体験は書かない",
+            "体験談は real_experience_notes の骨格に沿い、embellishment_policy の範囲で描写を膨らませてよい",
             "NGワード（config/topics.json の ng_words.common）を使わない",
         ],
     }
@@ -262,6 +263,7 @@ def cmd_pick_offer(args: argparse.Namespace) -> int:
         "persona": {
             "tone": persona.get("tone", ""),
             "real_experience_notes": persona.get("real_experience_notes", []),
+            "embellishment_policy": persona.get("embellishment_policy", {}),
             "used_offer_ids": persona.get("used_offer_ids", []),
             "max_chars": persona.get("max_chars", 480),
         },
@@ -273,6 +275,7 @@ def cmd_pick_offer(args: argparse.Namespace) -> int:
             "本文は400文字以内（末尾の案内行を足しても max_chars 以内に収める）",
             "offer の strengths / target_audience / cautions に書かれた公開情報だけで説明する",
             "used_offer_ids に含まれない案件について『使ってみた』等の体験談を書かない",
+            "自分の体験談は real_experience_notes の骨格に沿い、embellishment_policy の範囲でのみ脚色する",
             "NGワード（共通・広告・案件ごとの ng_words）を使わない",
         ],
     }
