@@ -1,0 +1,10 @@
+# 機密情報・履歴（公開リポジトリへ絶対にpushしない）
+.env
+data/
+logs/
+config/offer_queue.json
+HANDOFF_*.md
+.claude/settings.local.json
+
+__pycache__/
+*.pyc

@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>30代の転職、遠回りしないための比較メモ</title>
+  <meta name="description" content="悩み別・年代別に転職エージェント／転職サービスの特徴を整理した比較まとめです。" />
+  <meta property="og:title" content="30代の転職、遠回りしないための比較メモ" />
+  <meta property="og:description" content="悩み別・年代別に転職エージェント／転職サービスの特徴を整理した比較まとめです。" />
+  <meta property="og:type" content="website" />
+  <style>
+    :root {
+      --bg: #f5f7f9;
+      --surface: #ffffff;
+      --navy: #1d3557;
+      --teal: #2a7d74;
+      --teal-dark: #1f625b;
+      --soft: #e8f1f0;
+      --text: #22303c;
+      --muted: #5f6f7c;
+      --border: #dde4ea;
+      --warn: #8a5a14;
+      --warn-bg: #fdf4e3;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      font-size: 15px;
+    }
+    a { color: var(--teal-dark); }
+    .pr-bar {
+      background: var(--navy);
+      color: #fff;
+      font-size: 12px;
+      text-align: center;
+      padding: 7px 12px;
+    }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 0 16px 56px; }
+    .hero { padding: 28px 0 8px; }
+    .hero h1 { font-size: 22px; line-height: 1.45; margin: 0 0 10px; color: var(--navy); }
+    .hero p { margin: 0 0 12px; color: var(--muted); font-size: 14px; }
+    .operator {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px 14px; font-size: 13px; color: var(--muted);
+    }
+    .operator strong { color: var(--text); }
+    .threads-link {
+      margin-left: auto; text-decoration: none; font-weight: 600;
+      background: var(--soft); padding: 4px 12px; border-radius: 999px;
+    }
+    .notice {
+      margin-top: 14px; background: var(--warn-bg); color: var(--warn);
+      border-radius: 10px; padding: 10px 14px; font-size: 13px;
+    }
+    .section { margin-top: 32px; }
+    .section h2 {
+      font-size: 18px; color: var(--navy); margin: 0 0 12px;
+      padding-left: 10px; border-left: 4px solid var(--teal);
+    }
+    .filters {
+      position: sticky; top: 0; z-index: 5; background: var(--bg);
+      padding: 10px 0; border-bottom: 1px solid var(--border);
+    }
+    .filter-row { display: flex; gap: 8px; overflow-x: auto; padding: 3px 0; align-items: center; }
+    .filter-label { font-size: 12px; color: var(--muted); white-space: nowrap; min-width: 3.5em; }
+    .chip {
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      padding: 6px 13px; border-radius: 999px; font-size: 13px; white-space: nowrap; cursor: pointer;
+      font-family: inherit;
+    }
+    .chip.active { background: var(--teal); border-color: var(--teal); color: #fff; font-weight: 600; }
+    .table-scroll { overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 560px; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    thead th { background: var(--soft); color: var(--navy); font-size: 12px; white-space: nowrap; }
+    tbody tr:last-child th, tbody tr:last-child td { border-bottom: none; }
+    tbody th a { font-weight: 700; text-decoration: none; }
+    .cards { display: grid; gap: 14px; }
+    .offer-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 18px; scroll-margin-top: 110px;
+    }
+    .offer-card:target { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(42, 125, 116, 0.18); }
+    .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+    .badge { font-size: 11px; background: var(--soft); color: var(--teal-dark); padding: 2px 9px; border-radius: 999px; font-weight: 600; }
+    .badge-age { background: #eef1f6; color: var(--navy); }
+    .badge-dummy { background: var(--warn-bg); color: var(--warn); }
+    .offer-card h3 { margin: 0 0 8px; font-size: 17px; color: var(--navy); }
+    .target { margin: 0 0 12px; font-size: 14px; }
+    .card-sub { font-size: 12px; color: var(--muted); font-weight: 700; margin: 10px 0 4px; }
+    .strengths, .cautions { margin: 0; padding-left: 0; list-style: none; font-size: 14px; }
+    .strengths li, .cautions li { position: relative; padding-left: 1.4em; margin: 3px 0; }
+    .strengths li::before { content: "✓"; position: absolute; left: 0; color: var(--teal); font-weight: 700; }
+    .cautions li::before { content: "!"; position: absolute; left: 0.3em; color: var(--warn); font-weight: 700; }
+    .cta {
+      display: block; margin-top: 16px; text-align: center; background: var(--teal); color: #fff;
+      text-decoration: none; padding: 12px; border-radius: 10px; font-weight: 700; font-size: 14px;
+    }
+    .cta:hover { background: var(--teal-dark); }
+    .cta-disabled { background: #c9d2d9; color: #4d5b66; cursor: not-allowed; }
+    .asp-banner { margin-top: 12px; text-align: center; overflow: hidden; }
+    .empty {
+      display: none; text-align: center; color: var(--muted); background: var(--surface);
+      border: 1px dashed var(--border); border-radius: 12px; padding: 24px 16px; font-size: 14px;
+    }
+    .articles { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+    .article { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+    .article-meta { font-size: 12px; color: var(--muted); }
+    .article-title { font-weight: 700; margin: 2px 0 4px; }
+    .article-summary { margin: 0 0 6px; font-size: 13px; color: var(--muted); }
+    .article-link { font-size: 13px; font-weight: 600; }
+    .howto { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 18px; font-size: 14px; }
+    .howto ol { margin: 0; padding-left: 1.3em; }
+    footer { margin-top: 40px; font-size: 12px; color: var(--muted); border-top: 1px solid var(--border); padding-top: 16px; }
+    footer h2 { font-size: 13px; color: var(--text); margin: 14px 0 4px; }
+    footer p { margin: 0 0 6px; }
+  </style>
+</head>
+<body>
+  <div class="pr-bar">PR｜本ページはアフィリエイト広告（A8.net・afb・もしもアフィリエイト・アクセストレード）を利用しています</div>
+  <div class="wrap">
+    <header class="hero">
+      <h1>30代の転職、遠回りしないための比較メモ</h1>
+      <p>悩み別・年代別に転職エージェント／転職サービスの特徴を整理した比較まとめです。</p>
+      <div class="operator">
+        <span>運営：<strong>【要設定】表示名｜30代で転職を経験</strong></span>
+        <a class="threads-link" href="https://www.threads.com/@your_career_account" target="_blank" rel="noopener">Threads @your_career_account</a>
+      </div>
+      <div class="notice">※ 現在は表示確認用のダミー案件（5件）を掲載しています。提携審査後に公式情報へ差し替えます。</div>
+    </header>
+
+    <section class="section">
+      <h2>このページの使い方</h2>
+      <div class="howto">
+        <ol>
+          <li>下のボタンで「悩み」と「年代」を選ぶと、合いそうなサービスだけが表示されます。</li>
+          <li>比較表で候補をしぼってから、各サービスの特徴・注意点を確認してください。</li>
+          <li>掲載内容は各社が公開している情報をもとに整理しています。最新の条件は必ず公式サイトでご確認ください。</li>
+        </ol>
+      </div>
+    </section>
+
+    <div class="filters" id="filters">
+      <div class="filter-row"><span class="filter-label">悩み</span>
+        <button class="chip active" type="button" data-filter="cat" data-value="all">すべて</button><button class="chip" type="button" data-filter="cat" data-value="career_up">年収アップ・キャリアアップ</button><button class="chip" type="button" data-filter="cat" data-value="first_change">初めての転職・未経験職種</button><button class="chip" type="button" data-filter="cat" data-value="it_web">IT・Web業界への転職</button><button class="chip" type="button" data-filter="cat" data-value="work_style">働き方改善（残業・リモート・両立）</button><button class="chip" type="button" data-filter="cat" data-value="high_class">管理職・ハイクラス転職</button>
+      </div>
+      <div class="filter-row"><span class="filter-label">年代</span>
+        <button class="chip active" type="button" data-filter="age" data-value="all">すべて</button><button class="chip" type="button" data-filter="age" data-value="20s">20代</button><button class="chip" type="button" data-filter="age" data-value="30s">30代</button><button class="chip" type="button" data-filter="age" data-value="40s">40代</button>
+      </div>
+    </div>
+
+    <section class="section">
+      <h2>サービス比較表</h2>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>サービス</th><th>得意な悩み</th><th>対応年代</th><th>向いている人</th></tr></thead>
+          <tbody>
+          <tr class="filterable" data-cat="career_up" data-ages="20s 30s">
+            <th scope="row"><a href="#a8-general-01">【ダミー】Aキャリア転職エージェント</a></th>
+            <td>年収アップ・キャリアアップ</td>
+            <td>20代・30代</td>
+            <td>今の経験を活かして年収アップを狙いたい20代後半〜30代</td>
+          </tr>
+          <tr class="filterable" data-cat="first_change" data-ages="20s 30s">
+            <th scope="row"><a href="#afb-first-01">【ダミー】Bはじめて転職サポート</a></th>
+            <td>初めての転職・未経験職種</td>
+            <td>20代・30代</td>
+            <td>初めての転職で、何から始めればいいか分からない人</td>
+          </tr>
+          <tr class="filterable" data-cat="it_web" data-ages="20s 30s 40s">
+            <th scope="row"><a href="#moshimo-it-01">【ダミー】C IT・Webキャリア</a></th>
+            <td>IT・Web業界への転職</td>
+            <td>20代・30代・40代</td>
+            <td>異業種からIT・Web業界の職種を目指したい人</td>
+          </tr>
+          <tr class="filterable" data-cat="work_style" data-ages="30s 40s">
+            <th scope="row"><a href="#at-workstyle-01">【ダミー】D働き方サーチ</a></th>
+            <td>働き方改善（残業・リモート・両立）</td>
+            <td>30代・40代</td>
+            <td>残業を減らしたい・リモートや時短で働きたい人</td>
+          </tr>
+          <tr class="filterable" data-cat="high_class" data-ages="30s 40s">
+            <th scope="row"><a href="#a8-highclass-01">【ダミー】Eハイクラススカウト</a></th>
+            <td>管理職・ハイクラス転職</td>
+            <td>30代・40代</td>
+            <td>マネジメント経験・専門性を活かして次のポジションを探したい30代後半〜40代</td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>各サービスの特徴</h2>
+      <div class="cards">
+      <article class="offer-card filterable" id="a8-general-01" data-cat="career_up" data-ages="20s 30s">
+        <div class="badges">
+          <span class="badge">年収アップ・キャリアアップ</span>
+          <span class="badge badge-age">20代・30代</span>
+          <span class="badge badge-dummy">ダミー案件</span>
+        </div>
+        <h3>【ダミー】Aキャリア転職エージェント</h3>
+        <p class="target"><strong>向いている人：</strong>今の経験を活かして年収アップを狙いたい20代後半〜30代</p>
+        <div class="card-sub">公開されている主な特徴</div>
+        <ul class="strengths"><li>非公開求人が多い（ダミー）</li><li>書類添削・面接対策が無料（ダミー）</li><li>年収交渉を代行してくれる（ダミー）</li></ul>
+        <div class="card-sub">注意しておきたい点</div><ul class="cautions"><li>求人紹介のペースが早めなので、希望条件を先に伝えておくとよい（ダミー）</li></ul>
+        <span class="cta cta-disabled">ダミー案件（提携後に公式リンクへ差し替え）</span>
+        
+      </article>
+      <article class="offer-card filterable" id="afb-first-01" data-cat="first_change" data-ages="20s 30s">
+        <div class="badges">
+          <span class="badge">初めての転職・未経験職種</span>
+          <span class="badge badge-age">20代・30代</span>
+          <span class="badge badge-dummy">ダミー案件</span>
+        </div>
+        <h3>【ダミー】Bはじめて転職サポート</h3>
+        <p class="target"><strong>向いている人：</strong>初めての転職で、何から始めればいいか分からない人</p>
+        <div class="card-sub">公開されている主な特徴</div>
+        <ul class="strengths"><li>キャリアの棚卸しから相談できる（ダミー）</li><li>LINEで気軽にやりとりできる（ダミー）</li><li>未経験歓迎の求人を扱う（ダミー）</li></ul>
+        <div class="card-sub">注意しておきたい点</div><ul class="cautions"><li>専門職・ハイクラス求人は少なめ（ダミー）</li></ul>
+        <span class="cta cta-disabled">ダミー案件（提携後に公式リンクへ差し替え）</span>
+        
+      </article>
+      <article class="offer-card filterable" id="moshimo-it-01" data-cat="it_web" data-ages="20s 30s 40s">
+        <div class="badges">
+          <span class="badge">IT・Web業界への転職</span>
+          <span class="badge badge-age">20代・30代・40代</span>
+          <span class="badge badge-dummy">ダミー案件</span>
+        </div>
+        <h3>【ダミー】C IT・Webキャリア</h3>
+        <p class="target"><strong>向いている人：</strong>異業種からIT・Web業界の職種を目指したい人</p>
+        <div class="card-sub">公開されている主な特徴</div>
+        <ul class="strengths"><li>IT業界出身のアドバイザーが在籍（ダミー）</li><li>職種ごとの求人を比較しやすい（ダミー）</li><li>ポートフォリオの相談ができる（ダミー）</li></ul>
+        <div class="card-sub">注意しておきたい点</div><ul class="cautions"><li>IT以外の業界の求人はほぼ扱っていない（ダミー）</li></ul>
+        <span class="cta cta-disabled">ダミー案件（提携後に公式リンクへ差し替え）</span>
+        
+      </article>
+      <article class="offer-card filterable" id="at-workstyle-01" data-cat="work_style" data-ages="30s 40s">
+        <div class="badges">
+          <span class="badge">働き方改善（残業・リモート・両立）</span>
+          <span class="badge badge-age">30代・40代</span>
+          <span class="badge badge-dummy">ダミー案件</span>
+        </div>
+        <h3>【ダミー】D働き方サーチ</h3>
+        <p class="target"><strong>向いている人：</strong>残業を減らしたい・リモートや時短で働きたい人</p>
+        <div class="card-sub">公開されている主な特徴</div>
+        <ul class="strengths"><li>リモート・時短などの条件で絞り込める（ダミー）</li><li>企業の働き方情報を事前に確認できる（ダミー）</li></ul>
+        <div class="card-sub">注意しておきたい点</div><ul class="cautions"><li>条件を絞りすぎると求人数が少なくなる（ダミー）</li></ul>
+        <span class="cta cta-disabled">ダミー案件（提携後に公式リンクへ差し替え）</span>
+        
+      </article>
+      <article class="offer-card filterable" id="a8-highclass-01" data-cat="high_class" data-ages="30s 40s">
+        <div class="badges">
+          <span class="badge">管理職・ハイクラス転職</span>
+          <span class="badge badge-age">30代・40代</span>
+          <span class="badge badge-dummy">ダミー案件</span>
+        </div>
+        <h3>【ダミー】Eハイクラススカウト</h3>
+        <p class="target"><strong>向いている人：</strong>マネジメント経験・専門性を活かして次のポジションを探したい30代後半〜40代</p>
+        <div class="card-sub">公開されている主な特徴</div>
+        <ul class="strengths"><li>登録するとスカウトが届く（ダミー）</li><li>自分の市場価値を確かめやすい（ダミー）</li></ul>
+        <div class="card-sub">注意しておきたい点</div><ul class="cautions"><li>経験が浅い段階だとスカウトが届きにくい（ダミー）</li></ul>
+        <span class="cta cta-disabled">ダミー案件（提携後に公式リンクへ差し替え）</span>
+        
+      </article>
+      </div>
+      <div class="empty" id="emptyState">この条件に合うサービスはまだ掲載していません。条件を変えてお試しください。</div>
+    </section>
+
+
+    <footer>
+      <h2>広告について</h2>
+      <p>当ページはアフィリエイトプログラムを利用しており、掲載リンク経由でサービスに登録・利用があった場合、運営者が報酬を受け取ることがあります。掲載順や内容は報酬額だけで決めていません。</p>
+      <h2>掲載情報について</h2>
+      <p>各サービスの特徴は、公式サイト等で公開されている情報をもとに整理したものです。内定・年収アップ等の結果を保証するものではありません。</p>
+      <p>最終更新：2026/12/10</p>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var state = { cat: "all", age: "all" };
+      var chips = document.querySelectorAll(".chip");
+      var items = document.querySelectorAll(".filterable");
+      var cards = document.querySelectorAll(".offer-card");
+      var empty = document.getElementById("emptyState");
+
+      function apply() {
+        var visibleCards = 0;
+        items.forEach(function (el) {
+          var okCat = state.cat === "all" || el.dataset.cat === state.cat;
+          var ages = (el.dataset.ages || "").split(" ");
+          var okAge = state.age === "all" || ages.indexOf(state.age) !== -1;
+          el.hidden = !(okCat && okAge);
+        });
+        cards.forEach(function (el) { if (!el.hidden) visibleCards++; });
+        empty.style.display = visibleCards ? "none" : "block";
+      }
+
+      chips.forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          var key = chip.dataset.filter;
+          document.querySelectorAll('.chip[data-filter="' + key + '"]').forEach(function (c) {
+            c.classList.remove("active");
+          });
+          chip.classList.add("active");
+          state[key] = chip.dataset.value;
+          apply();
+        });
+      });
+      apply();
+    })();
+  </script>
+</body>
+</html>
