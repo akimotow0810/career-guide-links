@@ -38,8 +38,12 @@ if (-not $IgnoreWindow -and ($hour -lt $window[0] -or $hour -ge $window[1])) {
     exit 0
 }
 
-$claude = if ($env:CLAUDE_EXE) { $env:CLAUDE_EXE } else { "claude" }
-if (-not (Get-Command $claude -ErrorAction SilentlyContinue)) {
+# claude の場所：環境変数 CLAUDE_EXE → PATH → 公式インストーラーの既定の場所 の順に探す
+$claude = $null
+foreach ($candidate in @($env:CLAUDE_EXE, "claude", (Join-Path $env:USERPROFILE ".local\bin\claude.exe"))) {
+    if ($candidate -and (Get-Command $candidate -ErrorAction SilentlyContinue)) { $claude = $candidate; break }
+}
+if (-not $claude) {
     Write-Log "claude コマンドが見つかりません。Claude Code CLI をインストールするか、環境変数 CLAUDE_EXE にパスを設定してください。"
     exit 1
 }
