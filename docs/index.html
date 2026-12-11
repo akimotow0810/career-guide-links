@@ -376,6 +376,7 @@
       text-decoration: none;
     }
     .operator-link:hover { text-decoration: underline; }
+    .operator-links { display: flex; flex-wrap: wrap; gap: 0 16px; }
 
     .notice {
       max-width: 1044px;
@@ -1412,6 +1413,9 @@
     @media (min-width: 720px) { .footer-grid { grid-template-columns: 1fr 1fr; gap: 28px; } }
     footer h2 { font-size: 13px; color: var(--ink); margin: 0 0 6px; font-weight: 800; }
     footer p { margin: 0 0 8px; line-height: 1.7; }
+    .info-links { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 18px; }
+    .info-links a { color: var(--ink-2); font-weight: 700; text-decoration: none; }
+    .info-links a:hover { color: var(--teal); text-decoration: underline; }
     .footer-updated { margin-top: 16px; font-size: 12px; color: #7c8796; }
 
     .fab {
@@ -1495,7 +1499,7 @@
             <div class="operator-role">運営者プロフィール</div>
             <div class="operator-name">わきも｜元車営業→ITコンサル</div>
             <div class="operator-tag">自動車営業9年→30歳で未経験SE→ITコンサル。遠回りした経験から、転職で後悔しないための考え方を発信しています。</div>
-            <a class="operator-link" href="https://www.threads.com/@wakimo_consultant" target="_blank" rel="noopener">Threadsの投稿を見る →</a>
+            <div class="operator-links"><a class="operator-link" href="https://www.threads.com/@wakimo_consultant" target="_blank" rel="noopener">Threadsの投稿を見る →</a><a class="operator-link" href="./about.html">運営者情報 →</a></div>
           </div>
         </div>
       </div>
@@ -2284,6 +2288,7 @@
           <p>各サービスの特徴は、公式サイト等で公開されている情報をもとに整理したものです。診断結果は回答内容と公開情報の相性を目安として示すもので、内定・年収アップ等の結果を保証するものではありません。最新の条件は必ず公式サイトでご確認ください。</p>
         </div>
       </div>
+      <nav class="info-links" aria-label="サイト情報"><a href="./about.html">運営者情報</a><a href="./privacy.html">プライバシーポリシー・免責事項</a><a href="./contact.html">お問い合わせ</a></nav>
       <p class="footer-updated en">Last updated 2026.12.11</p>
     </footer>
   </main>

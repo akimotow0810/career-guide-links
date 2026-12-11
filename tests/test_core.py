@@ -136,3 +136,21 @@ class ListingTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class InfoPagesTest(unittest.TestCase):
+    def test_contact_methods_without_personal_email(self):
+        from info_pages import _contact_body, _privacy_body, _about_body
+        persona = {"name": "わきも｜元車営業→ITコンサル", "threads_handle": "@x", "threads_url": "https://www.threads.com/@x",
+                   "real_experience_notes": ["営業をした"]}
+        site = {"title": "比較メモ", "url": "https://example.github.io/", "asp_names": ["A8.net"]}
+        contact = _contact_body(persona, site)
+        self.assertIn("https://www.threads.com/@x", contact)
+        self.assertNotIn("@gmail", contact)
+        self.assertNotIn("フォームを開く", contact)
+        site["contact_form_url"] = "https://forms.gle/abc"
+        self.assertIn("https://forms.gle/abc", _contact_body(persona, site))
+        self.assertIn("Cookie", _privacy_body(persona, site))
+        about = _about_body(persona, site)
+        self.assertIn("わきも", about)
+        self.assertNotIn("元車営業", about.split("運営者</dt>")[1].split("</dd>")[0])

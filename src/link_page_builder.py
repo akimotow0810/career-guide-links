@@ -11,6 +11,7 @@ from datetime import datetime, timezone
 from typing import Any
 
 from env_utils import PROJECT_ROOT, load_history, load_offers, load_topics
+from info_pages import build_info_pages, footer_links_html
 from offers import is_listed
 
 DOCS_DIR = PROJECT_ROOT / "docs"
@@ -388,6 +389,7 @@ def build_link_page() -> dict[str, Any]:
         "__PERSONA_TAGLINE__": _e(persona.get("tagline", "")),
         "__THREADS_LINK__": threads_link,
         "__DUMMY_NOTICE__": dummy_notice,
+        "__INFO_LINKS__": footer_links_html(),
         "__Q_COUNT__": str(len(questions)),
         "__OFFER_COUNT__": str(len(offers)),
         "__CAT_CHIPS__": cat_chips,
@@ -403,7 +405,9 @@ def build_link_page() -> dict[str, Any]:
     for key, value in replacements.items():
         html_doc = html_doc.replace(key, value)
     SITE_HTML_PATH.write_text(html_doc, encoding="utf-8")
+    info_pages = build_info_pages(persona, site)
     return {
+        "info_pages": info_pages,
         "html_path": str(SITE_HTML_PATH),
         "offer_count": len(offers),
         "dummy_offer_count": dummy_count,
@@ -830,6 +834,7 @@ PAGE_TEMPLATE = r"""<!DOCTYPE html>
       text-decoration: none;
     }
     .operator-link:hover { text-decoration: underline; }
+    .operator-links { display: flex; flex-wrap: wrap; gap: 0 16px; }
 
     .notice {
       max-width: 1044px;
@@ -1866,6 +1871,9 @@ PAGE_TEMPLATE = r"""<!DOCTYPE html>
     @media (min-width: 720px) { .footer-grid { grid-template-columns: 1fr 1fr; gap: 28px; } }
     footer h2 { font-size: 13px; color: var(--ink); margin: 0 0 6px; font-weight: 800; }
     footer p { margin: 0 0 8px; line-height: 1.7; }
+    .info-links { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 18px; }
+    .info-links a { color: var(--ink-2); font-weight: 700; text-decoration: none; }
+    .info-links a:hover { color: var(--teal); text-decoration: underline; }
     .footer-updated { margin-top: 16px; font-size: 12px; color: #7c8796; }
 
     .fab {
@@ -1949,7 +1957,7 @@ PAGE_TEMPLATE = r"""<!DOCTYPE html>
             <div class="operator-role">運営者プロフィール</div>
             <div class="operator-name">__PERSONA_NAME__</div>
             <div class="operator-tag">__PERSONA_TAGLINE__</div>
-            __THREADS_LINK__
+            <div class="operator-links">__THREADS_LINK__<a class="operator-link" href="./about.html">運営者情報 →</a></div>
           </div>
         </div>
       </div>
@@ -2049,6 +2057,7 @@ __ARTICLES__
           <p>各サービスの特徴は、公式サイト等で公開されている情報をもとに整理したものです。診断結果は回答内容と公開情報の相性を目安として示すもので、内定・年収アップ等の結果を保証するものではありません。最新の条件は必ず公式サイトでご確認ください。</p>
         </div>
       </div>
+      __INFO_LINKS__
       <p class="footer-updated en">Last updated __UPDATED__</p>
     </footer>
   </main>
