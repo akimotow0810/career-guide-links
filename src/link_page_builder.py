@@ -166,10 +166,16 @@ def _cta(offer: dict[str, Any], *, compact: bool = False) -> str:
             f'<span class="{cls} cta-off">'
             f'<span class="cta-dot" aria-hidden="true"></span>公式リンクは現在準備中です</span>'
         )
+    # ASPが広告リンクと一緒に発行する表示計測用の1x1画像（A8.netの0.gifなど）。あれば無改変で添える。
+    pixel = offer.get("impression_pixel_url") or ""
+    pixel_html = (
+        f'<img class="asp-pixel" src="{_e(pixel)}" width="1" height="1" alt="" />'
+        if pixel else ""
+    )
     return (
         f'<a class="{cls} cta-live" href="{_e(offer["affiliate_url"])}" target="_blank" rel="sponsored noopener">'
         f'<span class="cta-text">公式サイトで詳細を見る</span>'
-        f'<span class="cta-pr">PR</span>{ARROW_SVG}</a>'
+        f'<span class="cta-pr">PR</span>{ARROW_SVG}</a>{pixel_html}'
     )
 
 
@@ -1762,6 +1768,7 @@ PAGE_TEMPLATE = r"""<!DOCTYPE html>
       font-size: 15px;
       transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
     }
+    .asp-pixel { position: absolute; width: 1px; height: 1px; border: 0; opacity: 0; pointer-events: none; }
     .cta-live {
       background: linear-gradient(135deg, var(--accent-2), var(--accent));
       color: #fff;
