@@ -252,7 +252,7 @@ def cmd_pick_offer(args: argparse.Namespace) -> int:
     worry = pick_topic(
         category.get("worry_topics") or [category.get("label", "転職の悩み")],
         history["recent_night_topics"],
-        cooldown_count=int(rotation.get("topic_cooldown_count", 6)),
+        cooldown_count=int(rotation.get("night_topic_cooldown_count", rotation.get("topic_cooldown_count", 6))),
     )
     persona = topics.get("persona", {})
     site_url = topics.get("site", {}).get("url", "")

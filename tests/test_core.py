@@ -120,6 +120,16 @@ class RotationTest(unittest.TestCase):
         for seed in range(10):
             self.assertEqual(pick_topic(["x", "y", "z"], ["x", "y"], rng=random.Random(seed)), "z")
 
+    def test_pick_topic_uses_oldest_when_all_recent(self):
+        """テーマを使い切っても、直前と同じものではなく最も間隔が空いたものを選ぶ。"""
+        self.assertEqual(pick_topic(["x", "y", "z"], ["y", "x", "z", "x"], cooldown_count=14), "y")
+
+    def test_relaxed_rotation_is_even(self):
+        """全件クールダウン中でも、別カテゴリの1件だけが1日おきに出ない。"""
+        hist = self._hist({"a": 1, "b": 2, "c": 3}, cats=["c1"])
+        chosen, _ = select_offer(self.offers, hist, cooldown_days=7, now=self.now)
+        self.assertEqual(chosen["offer_id"], "c")
+
 
 
 class ListingTest(unittest.TestCase):

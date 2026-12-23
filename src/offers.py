@@ -54,9 +54,12 @@ def select_offer(
     relaxed = not eligible
     pool = eligible or candidates
 
-    recent_cats = history.get("recent_categories", [])
-    last_cat = recent_cats[-1] if recent_cats else None
-    pool = [o for o in pool if o.get("category_id") != last_cat] or pool
+    # 案件が少なく全件クールダウン中のときは、カテゴリより「間隔が空いている順」を優先する
+    # （カテゴリの連続回避を効かせると、別カテゴリの1件だけが1日おきに出てしまうため）
+    if not relaxed:
+        recent_cats = history.get("recent_categories", [])
+        last_cat = recent_cats[-1] if recent_cats else None
+        pool = [o for o in pool if o.get("category_id") != last_cat] or pool
 
     oldest = min(_last_posted(o["offer_id"], history) for o in pool)
     finalists = [o for o in pool if _last_posted(o["offer_id"], history) == oldest]
@@ -77,13 +80,19 @@ def pick_topic(
     cooldown_count: int = 6,
     rng: random.Random | None = None,
 ) -> str:
-    """直近 cooldown_count 回に使ったテーマを避けてテーマを1件選ぶ。"""
+    """直近 cooldown_count 回に使ったテーマを避けてテーマを1件選ぶ。
+
+    全テーマが直近に使われている場合は、最後に使ってから最も間隔が空いているテーマを選ぶ。
+    """
     if not topics:
         raise ValueError("テーマが設定されていません。")
     rng = rng or random.Random()
     blocked = set(recent[-cooldown_count:]) if cooldown_count > 0 else set()
-    pool = [t for t in topics if t not in blocked] or topics
-    return rng.choice(pool)
+    pool = [t for t in topics if t not in blocked]
+    if pool:
+        return rng.choice(pool)
+    last_used = {t: i for i, t in enumerate(recent)}
+    return min(topics, key=lambda t: last_used.get(t, -1))
 
 
 def find_category(categories: list[dict[str, Any]], category_id: str) -> dict[str, Any]:
