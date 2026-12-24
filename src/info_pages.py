@@ -18,6 +18,9 @@ DOCS_DIR = PROJECT_ROOT / "docs"
 POLICY_ESTABLISHED = "2026年12月11日"
 SITE_OPENED = "2026年12月"
 
+# real_experience_notes のうち公開してよい職歴の骨格だけを載せる（5件目以降は投稿作成用の内部メモ）。
+PUBLIC_CAREER_COUNT = 4
+
 INFO_PAGES = [
     ("about.html", "運営者情報"),
     ("privacy.html", "プライバシーポリシー・免責事項"),
@@ -145,7 +148,7 @@ def _about_body(persona: dict[str, Any], site: dict[str, Any]) -> str:
     name = persona.get("name", "").split("｜")[0] or "運営者"
     handle = persona.get("threads_handle", "")
     threads_url = persona.get("threads_url", "")
-    career = "".join(f"<li>{_e(n)}</li>" for n in persona.get("real_experience_notes", []))
+    career = "".join(f"<li>{_e(n)}</li>" for n in persona.get("real_experience_notes", [])[:PUBLIC_CAREER_COUNT])
     asp_names = "・".join(site.get("asp_names", []))
     threads_dd = (
         f'<a href="{_e(threads_url)}" target="_blank" rel="noopener">{_e(handle)}</a>' if threads_url else "—"
